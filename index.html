@@ -6,39 +6,53 @@
 <title>MOOV | Men's Sportswear</title>
 <style>
 body{margin:0;font-family:Arial,sans-serif;color:#1c1430}
-nav{position:sticky;top:0;background:#fff;padding:16px;text-align:center;font-size:30px;font-weight:900;letter-spacing:5px;color:#4b2e7e;border-bottom:1px solid #eee}
-header{background:linear-gradient(135deg,#1c1430,#6d4aa8);color:#fff;padding:70px 24px}
-h1{font-size:46px;margin:0;animation:up 1s}
-@keyframes up{from{opacity:0;transform:translateY(30px)}}
-h2{padding:0 16px}
+nav{position:sticky;top:0;z-index:2;background:#fff;height:68px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #eee}
+#open{position:absolute;right:12px;top:12px;font-size:28px;border:0;background:none;color:#4b2e7e}
+#menu{position:fixed;top:0;right:0;bottom:0;width:80%;max-width:320px;background:#fff;z-index:3;overflow-y:auto;transform:translateX(100%);visibility:hidden;transition:.3s;box-shadow:-4px 0 20px #0004}
+#menu.show{transform:none;visibility:visible}
+#menu button{display:block;width:100%;text-align:left;padding:15px 20px;border:0;border-bottom:1px solid #eee;background:none;font-size:16px;color:#1c1430}
+header{position:relative;aspect-ratio:1080/1600;max-height:88vh;width:100%;color:#fff;background:linear-gradient(#0000 55%,#000a),url("cover.jpg") center 60%/cover,#4b2e7e}
+.lock{position:absolute;top:13%;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:14px;filter:drop-shadow(0 2px 6px #0009)}
+.lock i{width:2px;height:48px;background:#fff}
+.lock b{font-size:20px;letter-spacing:1px}
+.bottom{position:absolute;bottom:22px;left:16px;right:16px;text-align:right}
+.shop{display:inline-flex;gap:60px;margin-top:16px;padding:16px 22px;background:#fff;color:#1c1430;font-weight:bold;text-decoration:none;outline:1px solid #fff;outline-offset:5px;margin-right:5px}
+h1{font-size:36px;margin:0;line-height:1.1;text-shadow:0 2px 8px #0008}
+h2{padding:0 16px;scroll-margin-top:80px}
 #list{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px 40px}
-button{min-height:120px;border:0;border-radius:16px;background:#f3eefb;color:#4b2e7e;font-size:16px;font-weight:bold;padding:12px}
-button.on{background:#4b2e7e;color:#fff}
+#list button{min-height:120px;border:0;border-radius:16px;background:#f3eefb;color:#4b2e7e;font-size:16px;font-weight:bold;padding:12px}
 footer{background:#1c1430;color:#fff;text-align:center;padding:30px}
 </style>
 </head>
 <body>
-<nav>MOOV</nav>
+<nav><svg width="120" viewBox="0 -24 652 188" fill="none" stroke="#4b2e7e" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="MOOV"><path d="M14 146V14L85 98L156 14V146"/><circle cx="278" cy="80" r="66"/><circle cx="388" cy="80" r="66" stroke="#9a78d0"/><path d="M498 14L562 146L636 -8"/></svg><button id="open" aria-label="Menu">&#9776;</button></nav>
+<div id="menu"><button id="close">&#10005; Close</button></div>
 <header>
-<h1>MOVE YOUR WAY</h1>
-<p>Men's Sportswear</p>
+<div class="lock"><svg width="110" viewBox="0 -24 652 188" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="MOOV"><path d="M14 146V14L85 98L156 14V146"/><circle cx="278" cy="80" r="66"/><circle cx="388" cy="80" r="66" stroke="#d6c4f2"/><path d="M498 14L562 146L636 -8"/></svg><i></i><b>NO DAYS OFF</b></div>
+<div class="bottom">
+<h1>MOOV X<br>MOVE YOUR WAY</h1>
+<a class="shop" href="#title"><span>SHOP NOW</span><span>&#8594;</span></a>
+</div>
 </header>
 <h2 id="title">Shop by Category</h2>
 <div id="list"></div>
 <footer>MOOV © 2026</footer>
 <script>
 const cats=["Tracksuits","Hoodies","Sweatshirts","T-Shirts","Pants","Shorts","Compression Tops","Leggings","Club Jerseys - Player Edition","National Team Jerseys - Player Edition","Club Jerseys - Fan Version","Football Tracksuits","Sneakers","Slides","Socks","Caps","Sports Equipment"];
-const list=document.getElementById("list");
+const menu=document.getElementById("menu"),title=document.getElementById("title");
+document.getElementById("open").onclick=()=>menu.classList.add("show");
+document.getElementById("close").onclick=()=>menu.classList.remove("show");
 cats.forEach(name=>{
-  const b=document.createElement("button");
-  b.textContent=name;
-  b.onclick=()=>{
-    document.querySelectorAll("button").forEach(x=>x.classList.remove("on"));
-    b.classList.add("on");
-    document.getElementById("title").textContent=name+" - Coming Soon";
-    document.getElementById("title").scrollIntoView({behavior:"smooth",block:"center"});
-  };
-  list.appendChild(b);
+  ["list","menu"].forEach(id=>{
+    const b=document.createElement("button");
+    b.textContent=name;
+    b.onclick=()=>{
+      menu.classList.remove("show");
+      title.textContent=name+" - Coming Soon";
+      title.scrollIntoView({behavior:"smooth"});
+    };
+    document.getElementById(id).appendChild(b);
+  });
 });
 </script>
 </body>
