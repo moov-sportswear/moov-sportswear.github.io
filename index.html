@@ -1,227 +1,434 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MOOV | Men's Sportswear</title>
-<style>
-body{margin:0;font-family:Arial,sans-serif;color:#1c1430;background:#fff}
-nav{position:sticky;top:0;z-index:2;background:#fff;height:68px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #eee}
-#adminBtn{display:none !important}
-#open{position:absolute;right:12px;top:12px;font-size:28px;border:0;background:none;color:#4b2e7e}
-#menu{position:fixed;top:0;right:0;bottom:0;width:80%;max-width:320px;background:#fff;z-index:3;overflow-y:auto;transform:translateX(100%);visibility:hidden;transition:.3s;box-shadow:-4px 0 20px #0004}
-#menu.show{transform:none;visibility:visible}
-#menu button{display:block;width:100%;text-align:left;padding:15px 20px;border:0;border-bottom:1px solid #eee;background:none;font-size:16px;color:#1c1430}
-header{position:relative;aspect-ratio:1080/1600;max-height:88vh;width:100%;color:#fff;background:linear-gradient(#0000 55%,#000a),url("Cover.jpg") center 60%/cover,#4b2e7e}
-.lock{position:absolute;top:13%;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:14px;filter:drop-shadow(0 2px 6px #0009)}
-.lock i{width:2px;height:48px;background:#fff}
-.lock b{font-size:20px;letter-spacing:1px}
-.bottom{position:absolute;bottom:22px;left:16px;right:16px;text-align:right}
-.shop{display:inline-flex;gap:60px;margin-top:16px;padding:16px 22px;background:#fff;color:#1c1430;font-weight:bold;text-decoration:none;outline:1px solid #fff;outline-offset:5px;margin-right:5px}
-h1{font-size:36px;margin:0;line-height:1.1;text-shadow:0 2px 8px #0008}
-h2{padding:0 16px;scroll-margin-top:80px}
-#list{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px 24px}
-#list button{min-height:120px;border:0;border-radius:16px;background:#f3eefb;color:#4b2e7e;font-size:16px;font-weight:bold;padding:12px;cursor:pointer}
-#products{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;padding:0 12px 40px}
-.card{border:1px solid #ece6f7;border-radius:14px;overflow:hidden;background:#fff}
-.card img{width:100%;height:180px;object-fit:cover;display:block;background:#f3eefb}
-.card-body{padding:10px}
-.price{color:#4b2e7e;font-weight:bold;margin:6px 0}
-.wa{display:inline-block;padding:8px 12px;border-radius:8px;background:#1c1430;color:#fff;text-decoration:none;font-size:13px}
-#adminPanel{display:none;max-width:520px;margin:16px auto;padding:16px;border:1px solid #d6c4f2;border-radius:14px;background:#faf8fe}
-#adminPanel input,#adminPanel select,#adminPanel button{width:100%;box-sizing:border-box;padding:10px;margin:6px 0;border-radius:8px;border:1px solid #cbbbe8}
-#adminPanel button{background:#4b2e7e;color:#fff;border:0;font-weight:bold;cursor:pointer}
-footer{background:#1c1430;color:#fff;text-align:center;padding:30px}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOOV — متجر الملابس الرجالي</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #111111;
+      --muted: #666666;
+      --line: #e5e5e5;
+      --soft: #f5f5f5;
+      --accent: #c62828;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--ink); line-height: 1.5; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+
+    /* Header */
+    .topbar { background: var(--ink); color: #fff; font-size: 13px; padding: 8px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    header { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid var(--line); padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .header-left, .header-right { display: flex; align-items: center; gap: 14px; }
+    .brand { font-size: 24px; font-weight: 900; letter-spacing: 2px; }
+    .icon-btn { position: relative; background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .badge { position: absolute; top: -6px; inset-inline-end: -4px; background: var(--accent); color: #fff; font-size: 11px; font-weight: 700; min-width: 20px; height: 20px; border-radius: 999px; display: grid; place-items: center; padding: 0 5px; }
+
+    /* Drawer & Search */
+    .drawer { display: none; background: var(--soft); border-bottom: 1px solid var(--line); padding: 16px 20px; gap: 12px; flex-wrap: wrap; }
+    .drawer.open { display: flex; }
+    .search-bar { display: none; padding: 12px 20px; border-bottom: 1px solid var(--line); background: #fafafa; }
+    .search-bar.open { display: block; }
+    .search-bar input { width: 100%; padding: 10px 14px; border: 1px solid #ccc; border-radius: 8px; }
+
+    /* Hero + 6-Photo Layered Motion Stage + Center Shoe Slot */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 460px;
+      padding: 40px 20px 52px;
+      background: radial-gradient(circle at center, #262626 0%, #0d0d0d 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+    .hero-copy { position: relative; z-index: 5; text-align: center; max-width: 680px; }
+    .hero h1 { font-size: clamp(28px, 4vw, 44px); margin-bottom: 8px; }
+    .hero p { color: #e2e2e2; }
+
+    .motion-stage {
+      position: relative;
+      width: min(920px, 100%);
+      height: 300px;
+      display: grid;
+      place-items: center;
+      z-index: 2;
+    }
+    .bg-stack {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .stack-tile {
+      position: absolute;
+      width: 210px;
+      height: 155px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.22);
+      box-shadow: 0 18px 40px rgba(0,0,0,.45);
+      opacity: 0;
+      animation: stackCycle 18s infinite ease-in-out;
+    }
+    .stack-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .stack-tile:nth-child(1) { animation-delay: 0s; }
+    .stack-tile:nth-child(2) { animation-delay: -3s; }
+    .stack-tile:nth-child(3) { animation-delay: -6s; }
+    .stack-tile:nth-child(4) { animation-delay: -9s; }
+    .stack-tile:nth-child(5) { animation-delay: -12s; }
+    .stack-tile:nth-child(6) { animation-delay: -15s; }
+
+    @keyframes stackCycle {
+      0%   { opacity: 0; transform: translate(-240px, 28px) rotate(-10deg) scale(.86); z-index: 1; }
+      10%  { opacity: .88; transform: translate(-110px, 8px) rotate(-4deg) scale(.98); z-index: 2; }
+      20%  { opacity: .45; transform: translate(115px, -12px) rotate(5deg) scale(.92); z-index: 1; }
+      33%  { opacity: 0; transform: translate(240px, -28px) rotate(10deg) scale(.84); z-index: 0; }
+      100% { opacity: 0; transform: translate(240px, -28px) rotate(10deg) scale(.84); z-index: 0; }
+    }
+
+    /* Single centered slot for the sneaker / featured item */
+    .center-shoe-slot {
+      position: relative;
+      z-index: 6;
+      width: 220px;
+      height: 220px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      display: grid;
+      place-items: center;
+      padding: 12px;
+      animation: floatShoe 3.6s ease-in-out infinite;
+    }
+    .center-shoe-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 16px;
+      filter: drop-shadow(0 14px 20px rgba(0,0,0,.55));
+    }
+    .slot-tag {
+      position: absolute;
+      bottom: -12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    @keyframes floatShoe {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50%      { transform: translateY(-10px) scale(1.03); }
+    }
+
+    /* Sections */
+    .section { max-width: 1200px; margin: 0 auto; padding: 36px 20px; }
+    .section-head { display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }
+    .filter-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
+
+    /* Cards */
+    .card { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
+    .card img { width: 100%; height: 220px; object-fit: cover; background: var(--soft); }
+    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .prices { display: flex; align-items: center; gap: 8px; }
+    .price-now { font-weight: 800; color: var(--accent); }
+    .price-old { color: var(--muted); text-decoration: line-through; font-size: 14px; }
+    .btn { background: var(--ink); color: #fff; border: none; border-radius: 8px; padding: 10px 12px; cursor: pointer; margin-top: auto; }
+    .btn-outline { background: #fff; color: var(--ink); border: 1px solid var(--ink); border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+    .btn-outline.active { background: var(--ink); color: #fff; }
+
+    /* Strip */
+    .strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .banner { border: 1px solid var(--line); border-radius: 12px; padding: 22px; background: var(--soft); }
+
+    /* Modal */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: none; place-items: center; z-index: 50; padding: 16px; }
+    .modal-backdrop.open { display: grid; }
+    .modal { background: #fff; border-radius: 14px; max-width: 440px; width: 100%; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+    .oauth-btn { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ccc; background: #fff; cursor: pointer; font-weight: 600; }
+
+    footer { background: var(--ink); color: #ddd; padding: 32px 20px; margin-top: 40px; }
+    .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+  </style>
 </head>
 <body>
-<nav>
-  <svg width="120" viewBox="0 -24 652 188" fill="none" stroke="#4b2e7e" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="MOOV"><path d="M14 146V14L85 98L156 14V146"/><circle cx="278" cy="80" r="66"/><circle cx="388" cy="80" r="66" stroke="#9a78d0"/><path d="M498 14L562 146L636 -8"/></svg>
-  <button id="open" aria-label="Menu">&#9776;</button>
-</nav>
-<div id="menu"><button id="close">&#10005; Close</button></div>
-<header>
-<div class="lock"><svg width="110" viewBox="0 -24 652 188" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="MOOV"><path d="M14 146V14L85 98L156 14V146"/><circle cx="278" cy="80" r="66"/><circle cx="388" cy="80" r="66" stroke="#d6c4f2"/><path d="M498 14L562 146L636 -8"/></svg><i></i><b>NO DAYS OFF</b></div>
-<div class="bottom">
-<h1>MOOV X<br>MOVE YOUR WAY</h1>
-<a class="shop" href="#title"><span>SHOP NOW</span><span>&#8594;</span></a>
-</div>
-</header>
-
-<section id="adminPanel">
-  <h3>لوحة تحكم MOOV</h3>
-  <div id="authBox">
-    <input id="email" type="email" placeholder="Admin Email">
-    <input id="password" type="password" placeholder="Password">
-    <button id="loginBtn" type="button">تسجيل الدخول</button>
+  <div class="topbar">
+    <span>عروض حصرية على تشكيلة الرجال — توصيل سريع</span>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <select id="country-select">
+        <option value="EG">مصر (EG)</option>
+        <option value="SA">السعودية (SA)</option>
+        <option value="AE">الإمارات (AE)</option>
+      </select>
+      <select id="lang-select">
+        <option value="ar">العربية</option>
+        <option value="en">English</option>
+      </select>
+    </div>
   </div>
-  <div id="manageBox" style="display:none">
-    <input id="pName" placeholder="اسم المنتج">
-    <select id="pCat"></select>
-    <input id="pPrice" type="number" placeholder="السعر">
-    <input id="pImg" type="file" accept="image/*">
-    <button id="addProdBtn" type="button">إضافة منتج</button>
-    <hr>
-    <input id="waPhone" placeholder="رقم الواتساب (مثال: 201000000000)">
-    <button id="saveWaBtn" type="button">حفظ رقم الواتساب</button>
-    <button id="logoutBtn" type="button">تسجيل الخروج</button>
+
+  <header>
+    <div class="header-left">
+      <button class="icon-btn" id="menu-btn" aria-label="Menu">☰</button>
+      <a href="#products" class="brand">MOOV</a>
+    </div>
+    <div class="header-right">
+      <button class="icon-btn" id="search-btn" aria-label="Search">🔍</button>
+      <button class="icon-btn" id="account-btn" aria-label="Account">👤 <span id="account-label">حسابي</span></button>
+      <button class="icon-btn" id="cart-btn" aria-label="Cart">🛒 <span class="badge" id="cart-count">0</span></button>
+    </div>
+  </header>
+
+  <nav class="drawer" id="nav-drawer">
+    <button class="btn-outline active" data-filter="all">كل المنتجات الرجالي</button>
+    <button class="btn-outline" data-filter="sale">التخفيضات</button>
+    <button class="btn-outline" data-filter="hoodies">الهوديز</button>
+    <button class="btn-outline" data-filter="jerseys">تيشيرتات الأندية</button>
+    <button class="btn-outline" data-filter="pants">البنطلونات</button>
+    <a class="btn-outline" href="#gifts">الهدايا</a>
+    <a class="btn-outline" href="#orders-returns">الطلبات والإرجاع</a>
+  </nav>
+
+  <div class="search-bar" id="search-bar">
+    <input type="search" id="search-input" placeholder="ابحث عن منتج رجالي..." />
   </div>
-  <p id="statusMsg"></p>
-</section>
 
-<h2 id="title">Shop by Category</h2>
-<div id="list"></div>
-<div id="products"></div>
-<footer>MOOV © 2026</footer>
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>MOOV — تشكيلة الرجال</h1>
+      <p>حركة انتقالية لـ 6 صور في الخلفية مع مكان مركزي مخصص لصورة الكوتشي.</p>
+    </div>
 
-<script type="module">
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+    <div class="motion-stage" aria-label="عرض متحرك للصور">
+      <div class="bg-stack" id="motion-stack"></div>
 
-const SUPABASE_URL = "https://enidwwpskrucmdrmedzg.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_fs3rvJaGkPRmMWMpNX_SVQ-JlRp0s42";
-const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-const cats = [
-  "Tracksuits","Hoodies","Sweatshirts","T-Shirts","Pants","Shorts",
-  "Compression Tops","Leggings","Club Jerseys - Player Edition",
-  "National Team Jerseys - Player Edition","Club Jerseys - Fan Version",
-  "Football Tracksuits","Sneakers","Slides","Socks","Caps","Sports Equipment"
-];
-
-const menu = document.getElementById("menu");
-const title = document.getElementById("title");
-const productsEl = document.getElementById("products");
-const adminPanel = document.getElementById("adminPanel");
-const statusMsg = document.getElementById("statusMsg");
-const pCat = document.getElementById("pCat");
-
-let activeCategory = null;
-let whatsappPhone = "201000000000";
-
-document.getElementById("open").onclick = () => menu.classList.add("show");
-document.getElementById("close").onclick = () => menu.classList.remove("show");
-
-cats.forEach(name => {
-  const opt = document.createElement("option");
-  opt.value = name;
-  opt.textContent = name;
-  pCat.appendChild(opt);
-
-  ["list", "menu"].forEach(id => {
-    const b = document.createElement("button");
-    b.textContent = name;
-    b.onclick = () => {
-      menu.classList.remove("show");
-      activeCategory = name;
-      title.textContent = name;
-      title.scrollIntoView({ behavior: "smooth" });
-      loadProducts();
-    };
-    document.getElementById(id).appendChild(b);
-  });
-});
-
-async function loadSettings() {
-  const { data } = await supabase.from("moov_settings").select("whatsapp_phone").eq("id", 1).single();
-  if (data?.whatsapp_phone) {
-    whatsappPhone = data.whatsapp_phone;
-    document.getElementById("waPhone").value = whatsappPhone;
-  }
-}
-
-async function loadProducts() {
-  let query = supabase.from("moov_products").select("*").order("id", { ascending: false });
-  if (activeCategory) query = query.eq("category", activeCategory);
-  const { data, error } = await query;
-  if (error) {
-    productsEl.innerHTML = "<p>تعذر تحميل المنتجات.</p>";
-    return;
-  }
-  if (!data?.length) {
-    productsEl.innerHTML = "<p>لا توجد منتجات في هذا القسم حالياً.</p>";
-    return;
-  }
-  productsEl.innerHTML = data.map(p => {
-    const imgUrl = p.img?.startsWith("http") ? p.img : "Cover.jpg";
-    const msg = encodeURIComponent(`مرحباً MOOV، أريد طلب: ${p.name} (${p.price})`);
-    return `
-      <div class="card">
-        <img src="${imgUrl}" alt="${p.name}">
-        <div class="card-body">
-          <div>${p.name}</div>
-          <div class="price">${p.price} EGP</div>
-          <a class="wa" target="_blank" href="https://wa.me/${whatsappPhone}?text=${msg}">طلب واتساب</a>
-        </div>
+      <!-- المكان الواحد في النص لصورة الكوتشي -->
+      <div class="center-shoe-slot">
+        <img id="center-shoe-img" src="https://via.placeholder.com/400x400/ffffff/111111?text=SHOE+SLOT" alt="صورة الكوتشي" />
+        <span class="slot-tag">إصدار مميز</span>
       </div>
-    `;
-  }).join("");
-}
+    </div>
+  </section>
 
-async function refreshAuthUI() {
-  const { data: { session } } = await supabase.auth.getSession();
-  document.getElementById("authBox").style.display = session ? "none" : "block";
-  document.getElementById("manageBox").style.display = session ? "block" : "none";
-}
+  <section class="section" id="gifts">
+    <div class="strip">
+      <div class="banner">
+        <h3>هدايا تناسب ذوقه</h3>
+        <p>اختيارات جاهزة للتغليف والإهداء للرجال فقط.</p>
+      </div>
+      <div class="banner">
+        <h3>تسوق للرجال فقط</h3>
+        <p>المتجر مخصص بالكامل للتشكيلة الرجالية الحالية.</p>
+      </div>
+    </div>
+  </section>
 
-document.getElementById("loginBtn").onclick = async () => {
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-  const { error } = await supabase.auth.signInWithPassword({ email, password });
-  statusMsg.textContent = error ? error.message : "تم تسجيل الدخول.";
-  refreshAuthUI();
-};
+  <section class="section" id="products">
+    <div class="section-head">
+      <h2>المنتجات والتخفيضات</h2>
+      <div class="filter-group">
+        <button class="btn-outline active" data-filter="all">الكل</button>
+        <button class="btn-outline" data-filter="sale">تخفيضات فقط</button>
+        <button class="btn-outline" data-filter="hoodies">هوديز</button>
+        <button class="btn-outline" data-filter="jerseys">تيشيرتات الأندية</button>
+        <button class="btn-outline" data-filter="pants">بنطلونات</button>
+      </div>
+    </div>
+    <div class="grid" id="product-grid"></div>
+  </section>
 
-document.getElementById("logoutBtn").onclick = async () => {
-  await supabase.auth.signOut();
-  statusMsg.textContent = "تم تسجيل الخروج.";
-  refreshAuthUI();
-};
+  <section class="section" id="orders-returns">
+    <div class="banner">
+      <h2>الطلبات والإرجاع</h2>
+      <p>يمكنك متابعة طلباتك أو طلب إرجاع.</p>
+      <div id="orders-list" style="margin-top:10px;font-size:14px;color:#444;">لا توجد طلبات مسجلة بعد.</div>
+    </div>
+  </section>
 
-document.getElementById("addProdBtn").onclick = async () => {
-  const name = document.getElementById("pName").value.trim();
-  const category = pCat.value;
-  const price = Number(document.getElementById("pPrice").value || 0);
-  const file = document.getElementById("pImg").files[0];
-  if (!name) return;
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom:8px;">MOOV</div>
+        <p>متجر رجالي متكامل.</p>
+      </div>
+      <div>
+        <h4>خدمة العملاء</h4>
+        <p><a href="#orders-returns">الطلبات والإرجاع</a></p>
+      </div>
+    </div>
+  </footer>
 
-  let imgUrl = "Cover.jpg";
-  if (file) {
-    const path = `${Date.now()}-${file.name}`;
-    const { error: upErr } = await supabase.storage.from("moov-products").upload(path, file, { upsert: true });
-    if (upErr) {
-      statusMsg.textContent = "فشل رفع الصورة: " + upErr.message;
-      return;
+  <!-- Auth Modal -->
+  <div class="modal-backdrop" id="auth-modal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3>تسجيل الدخول / حسابي</h3>
+        <button class="btn-outline" id="close-auth">✕</button>
+      </div>
+      <div id="user-status" style="font-size:14px;color:#444;">غير مسجل دخول</div>
+      <button class="oauth-btn" data-provider="Google">المتابعة عبر Google</button>
+      <button class="oauth-btn" data-provider="Apple">المتابعة عبر Apple</button>
+      <button class="oauth-btn" data-provider="Facebook">المتابعة عبر Facebook</button>
+      <button class="oauth-btn" data-provider="X / Twitter">المتابعة عبر Twitter / X</button>
+      <button class="btn-outline" id="logout-btn" style="display:none;">تسجيل الخروج</button>
+    </div>
+  </div>
+
+  <!-- Cart Modal -->
+  <div class="modal-backdrop" id="cart-modal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3>سلة التسوق</h3>
+        <button class="btn-outline" id="close-cart">✕</button>
+      </div>
+      <div id="cart-items"></div>
+      <button class="btn" id="checkout-btn">إتمام الطلب</button>
+    </div>
+  </div>
+
+  <script>
+    // 1) الـ 6 صور المتحركة في الخلفية (غيّر الروابط أو حط مسار صورك المحلية مثل "./images/pic1.jpg")
+    const HERO_MOTION_IMAGES = [
+      "https://via.placeholder.com/500x360/1f1f1f/ffffff?text=Slide+1",
+      "https://via.placeholder.com/500x360/2b2b2b/ffffff?text=Slide+2",
+      "https://via.placeholder.com/500x360/383838/ffffff?text=Slide+3",
+      "https://via.placeholder.com/500x360/454545/ffffff?text=Slide+4",
+      "https://via.placeholder.com/500x360/525252/ffffff?text=Slide+5",
+      "https://via.placeholder.com/500x360/606060/ffffff?text=Slide+6"
+    ];
+
+    // 2) الصورة الواحدة في النص (الكوتشي)
+    const CENTER_SHOE_IMAGE = "https://via.placeholder.com/400x400/ffffff/111111?text=Your+Shoe";
+
+    const PRODUCTS = [
+      { id: 1, name: "هودي رجالي أساسي", category: "hoodies", oldPrice: 1500, price: 1150, sale: true, img: "https://via.placeholder.com/400x300?text=MOOV+Hoodie" },
+      { id: 2, name: "تيشيرت نادي بلاير إديشن", category: "jerseys", oldPrice: 2200, price: 1650, sale: true, img: "https://via.placeholder.com/400x300?text=Jersey" },
+      { id: 3, name: "بنطلون تشينو رجالي", category: "pants", oldPrice: 1850, price: 1390, sale: true, img: "https://via.placeholder.com/400x300?text=Pants" },
+      { id: 4, name: "تيشيرت أساسي", category: "jerseys", oldPrice: null, price: 650, sale: false, img: "https://via.placeholder.com/400x300?text=Tee" }
+    ];
+
+    function initHeroMotion() {
+      const stack = document.getElementById("motion-stack");
+      stack.innerHTML = HERO_MOTION_IMAGES.slice(0, 6).map((src, i) => `
+        <div class="stack-tile"><img src="${src}" alt="صورة متحركة ${i + 1}" /></div>
+      `).join("");
+      document.getElementById("center-shoe-img").src = CENTER_SHOE_IMAGE;
     }
-    imgUrl = supabase.storage.from("moov-products").getPublicUrl(path).data.publicUrl;
-  }
 
-  const { error } = await supabase.from("moov_products").insert({ name, category, price, img: imgUrl });
-  statusMsg.textContent = error ? error.message : "تمت إضافة المنتج.";
-  if (!error) {
-    document.getElementById("pName").value = "";
-    document.getElementById("pPrice").value = "";
-    document.getElementById("pImg").value = "";
-    loadProducts();
-  }
-};
+    let state = JSON.parse(localStorage.getItem("moov_state") || '{"cart":[],"user":null,"orders":[],"filter":"all"}');
 
-document.getElementById("saveWaBtn").onclick = async () => {
-  const phone = document.getElementById("waPhone").value.trim();
-  const { error } = await supabase.from("moov_settings").update({ whatsapp_phone: phone }).eq("id", 1);
-  statusMsg.textContent = error ? error.message : "تم حفظ رقم الواتساب.";
-  if (!error) {
-    whatsappPhone = phone;
-    loadProducts();
-  }
-};
+    function saveState() {
+      localStorage.setItem("moov_state", JSON.stringify(state));
+      render();
+    }
 
-if (window.location.hash === "#adminPanel") {
-  adminPanel.style.display = "block";
-}
+    function renderProducts() {
+      const q = (document.getElementById("search-input").value || "").trim().toLowerCase();
+      const grid = document.getElementById("product-grid");
+      const list = PRODUCTS.filter(p => {
+        const matchesFilter = state.filter === "sale" ? p.sale : (state.filter === "all" ? true : p.category === state.filter);
+        const matchesQuery = !q || p.name.toLowerCase().includes(q);
+        return matchesFilter && matchesQuery;
+      });
 
-await loadSettings();
-await loadProducts();
-await refreshAuthUI();
-</script>
+      grid.innerHTML = list.map(p => `
+        <article class="card">
+          <img src="${p.img}" alt="${p.name}" />
+          <div class="card-body">
+            <h3>${p.name}</h3>
+            <div class="prices">
+              <span class="price-now">${p.price} EGP</span>
+              ${p.oldPrice ? `<span class="price-old">${p.oldPrice} EGP</span>` : ""}
+            </div>
+            <button class="btn" onclick="addToCart(${p.id})">أضف إلى السلة</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function addToCart(id) {
+      const item = PRODUCTS.find(p => p.id === id);
+      if (!item) return;
+      const found = state.cart.find(c => c.id === id);
+      if (found) found.qty += 1;
+      else state.cart.push({ id: item.id, name: item.name, price: item.price, qty: 1 });
+      saveState();
+    }
+
+    function renderActiveFilters() {
+      document.querySelectorAll("[data-filter]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.filter === state.filter);
+      });
+    }
+
+    function render() {
+      const count = state.cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById("cart-count").textContent = count;
+
+      document.getElementById("account-label").textContent = state.user ? state.user.provider : "حسابي";
+      document.getElementById("user-status").textContent = state.user ? `مسجل دخول عبر ${state.user.provider}` : "غير مسجل دخول";
+      document.getElementById("logout-btn").style.display = state.user ? "block" : "none";
+
+      document.getElementById("cart-items").innerHTML = state.cart.length
+        ? state.cart.map(i => `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #eee;"><span>${i.name} × ${i.qty}</span><strong>${i.price * i.qty} EGP</strong></div>`).join("")
+        : "<p>السلة فارغة.</p>";
+
+      document.getElementById("orders-list").innerHTML = state.orders.length
+        ? state.orders.map(o => `<div>طلب #${o.id} — ${o.total} EGP (${o.status})</div>`).join("")
+        : "لا توجد طلبات مسجلة بعد.";
+
+      renderProducts();
+      renderActiveFilters();
+    }
+
+    document.getElementById("menu-btn").onclick = () => document.getElementById("nav-drawer").classList.toggle("open");
+    document.getElementById("search-btn").onclick = () => document.getElementById("search-bar").classList.toggle("open");
+    document.getElementById("search-input").oninput = renderProducts;
+
+    document.querySelectorAll("[data-filter]").forEach(b => {
+      b.onclick = () => {
+        state.filter = b.dataset.filter;
+        saveState();
+      };
+    });
+
+    document.getElementById("account-btn").onclick = () => document.getElementById("auth-modal").classList.add("open");
+    document.getElementById("close-auth").onclick = () => document.getElementById("auth-modal").classList.remove("open");
+    document.querySelectorAll("[data-provider]").forEach(btn => {
+      btn.onclick = () => {
+        state.user = { provider: btn.dataset.provider };
+        saveState();
+        document.getElementById("auth-modal").classList.remove("open");
+      };
+    });
+    document.getElementById("logout-btn").onclick = () => { state.user = null; saveState(); };
+
+    document.getElementById("cart-btn").onclick = () => document.getElementById("cart-modal").classList.add("open");
+    document.getElementById("close-cart").onclick = () => document.getElementById("cart-modal").classList.remove("open");
+    document.getElementById("checkout-btn").onclick = () => {
+      if (!state.cart.length) return;
+      const total = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      state.orders.unshift({ id: Date.now().toString().slice(-5), total, status: "قيد التجهيز" });
+      state.cart = [];
+      saveState();
+      document.getElementById("cart-modal").classList.remove("open");
+    };
+
+    initHeroMotion();
+    render();
+  </script>
 </body>
 </html>
