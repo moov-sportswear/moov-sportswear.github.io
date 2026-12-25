@@ -20,12 +20,19 @@ button,input,select,textarea{font-family:inherit}
 
 /* Nav */
 nav{position:sticky;top:0;z-index:30;background:#fff;padding:15px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.brand{margin:0 auto;font-size:28px;font-weight:900;letter-spacing:5px;color:var(--brand)}
+.brand{margin:0 auto;font-size:28px;font-weight:900;letter-spacing:5px;color:var(--brand);cursor:pointer;user-select:none}
 .nav-actions{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:6px}
 .nav-left{position:absolute;left:12px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:6px}
 .icon-btn{position:relative;border:1px solid var(--line);background:var(--soft);color:var(--brand);border-radius:10px;padding:7px 10px;font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
 .icon-btn:hover{background:#e9e0f8}
 .cart-badge{background:var(--brand);color:#fff;border-radius:999px;padding:1px 6px;font-size:11px;min-width:18px;text-align:center}
+
+/* Developer-only elements */
+.dev-only{display:none !important}
+body.is-dev .dev-only{display:flex !important}
+body.is-dev section.dev-only,body.is-dev div.dev-only{display:flex !important}
+body.is-dev button.dev-only{display:inline-flex !important}
+.dev-badge{background:#1c1430;color:#fff;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:800;cursor:pointer;border:0}
 
 /* Slide Menu */
 #backdrop{position:fixed;inset:0;background:#1c143088;z-index:40;opacity:0;visibility:hidden;transition:.25s}
@@ -38,14 +45,14 @@ nav{position:sticky;top:0;z-index:30;background:#fff;padding:15px 18px;display:f
 #menu button.cat-item{display:block;width:100%;text-align:left;padding:14px 20px;border:0;border-bottom:1px solid #f0ecf7;background:none;font-size:15px;color:var(--ink);cursor:pointer}
 #menu button.cat-item:hover,#menu button.cat-item.active{background:var(--soft);color:var(--brand);font-weight:700}
 
-/* Hero with Cat Photo Background + Adidas-style MOOV Copy */
-header{position:relative;overflow:hidden;min-height:470px;display:flex;flex-direction:column;justify-content:space-between;padding:24px;color:#fff;background:linear-gradient(180deg,#1c143088,#1c1430d9),url("1001076158.jpg") center/cover no-repeat,var(--brand)}
+/* Hero with Cat Photo Background + Clean MOOV Copy */
+header{position:relative;overflow:hidden;min-height:430px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:24px;color:#fff;background:linear-gradient(180deg,#1c143088,#1c1430d9),url("1001076158.jpg") center/cover no-repeat,var(--brand)}
 .hero-head{position:relative;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .hero-pill{background:#ffffff24;border:1px solid #ffffff44;backdrop-filter:blur(6px);padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.6px}
 
-.hero-stage{position:relative;z-index:3;height:185px;display:grid;place-items:center;margin:10px 0}
-.hero-stack{position:relative;width:min(760px,100%);height:165px;display:grid;place-items:center}
-.hero-tile{position:absolute;width:165px;height:118px;border-radius:14px;overflow:hidden;border:1px dashed #ffffff55;background:#1c143044;box-shadow:0 12px 24px #00000040;opacity:0;animation:moovStack 18s infinite ease-in-out}
+.hero-stage{position:relative;z-index:3;height:145px;display:grid;place-items:center}
+.hero-stack{position:relative;width:min(760px,100%);height:140px;display:grid;place-items:center}
+.hero-tile{position:absolute;width:165px;height:112px;border-radius:14px;overflow:hidden;border:1px dashed #ffffff55;background:#1c143044;box-shadow:0 12px 24px #00000040;opacity:0;animation:moovStack 18s infinite ease-in-out}
 .hero-tile img{width:100%;height:100%;object-fit:cover;display:block}
 .hero-tile:nth-child(1){animation-delay:0s}
 .hero-tile:nth-child(2){animation-delay:-3s}
@@ -61,13 +68,8 @@ header{position:relative;overflow:hidden;min-height:470px;display:flex;flex-dire
   100%{opacity:0;transform:translate(190px,-18px) rotate(9deg) scale(.84)}
 }
 
-.hero-mid-lockup{position:relative;z-index:6;display:flex;align-items:center;gap:14px;padding:10px 18px;border-radius:14px;background:#1c143075;backdrop-filter:blur(4px);border:1px solid #ffffff38}
-.hero-mid-brand{font-size:28px;font-weight:900;letter-spacing:4px;color:#fff}
-.hero-mid-divider{width:2px;height:30px;background:#fff}
-.hero-mid-phrase{font-size:24px;font-weight:900;letter-spacing:1.5px;color:#fff}
-
 .hero-copy{position:relative;z-index:4;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
-h1{font-size:36px;margin:0;line-height:1.08;letter-spacing:1px;text-transform:uppercase;text-shadow:0 6px 20px #00000088}
+h1{font-size:36px;margin:0;line-height:1.12;letter-spacing:1px;text-transform:uppercase;text-shadow:0 6px 20px #00000088}
 .hero-copy p{margin:6px 0 0;color:#efe9fa;font-size:15px}
 .hero-cta{border:2px solid #fff;background:#fff;color:var(--ink);padding:12px 20px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:5px 5px 0 var(--brand);display:inline-flex;align-items:center;gap:10px;direction:rtl}
 .hero-cta:hover{background:var(--soft)}
@@ -240,8 +242,9 @@ footer{background:var(--ink);color:#fff;text-align:center;padding:30px}
 <nav>
   <div class="nav-left">
     <button class="icon-btn" id="auth-open" type="button">Account</button>
+    <button class="dev-badge dev-only" id="dev-exit-btn" type="button" title="Exit Developer Mode">DEV ON</button>
   </div>
-  <div class="brand">MOOV</div>
+  <div class="brand" id="brand-logo" title="MOOV">MOOV</div>
   <div class="nav-actions">
     <button class="icon-btn" id="cart-open" type="button">Cart <span class="cart-badge" id="cart-count">0</span></button>
     <button class="icon-btn" id="open" aria-label="Menu" type="button">&#9776;</button>
@@ -265,11 +268,6 @@ footer{background:var(--ink);color:#fff;text-align:center;padding:30px}
 
   <div class="hero-stage">
     <div class="hero-stack" id="hero-stack" aria-hidden="true"></div>
-    <div class="hero-mid-lockup">
-      <span class="hero-mid-brand">MOOV</span>
-      <span class="hero-mid-divider"></span>
-      <span class="hero-mid-phrase">IN YOUR SHOE</span>
-    </div>
   </div>
 
   <div class="hero-copy">
@@ -277,7 +275,7 @@ footer{background:var(--ink);color:#fff;text-align:center;padding:30px}
       <h1>MOOV X IN YOUR SHOE</h1>
       <p>Men's Sportswear</p>
     </div>
-    <button class="hero-cta" id="shop-now-cta" type="button">&#8592; تسوقوا الآن</button>
+    <button class="hero-cta" id="shop-now-cta" type="button">&#8592; تسوق الآن</button>
   </div>
 </header>
 
@@ -303,8 +301,8 @@ footer{background:var(--ink);color:#fff;text-align:center;padding:30px}
   <div class="products-grid" id="products-grid"></div>
 </div>
 
-<!-- Simple Add / Edit Product & Stock Form -->
-<section class="admin-box" id="product-form-section" aria-label="Add or Edit Product">
+<!-- Developer-only Add / Edit Product & Stock Form -->
+<section class="admin-box dev-only" id="product-form-section" aria-label="Add or Edit Product">
   <div class="admin-head">
     <h3 id="form-title">Add New Product &amp; Stock</h3>
     <span style="font-size:12px;color:var(--muted);">Click Edit on any product card to update its stock</span>
@@ -355,8 +353,8 @@ footer{background:var(--ink);color:#fff;text-align:center;padding:30px}
   </form>
 </section>
 
-<!-- Quick JSON Export / Import & Stock Manager -->
-<section class="catalog-box" aria-label="Catalog Export and Import">
+<!-- Developer-only JSON Export / Import & Stock Manager -->
+<section class="catalog-box dev-only" aria-label="Catalog Export and Import">
   <div class="catalog-head">
     <h3>Catalog Export / Import (JSON + Stock)</h3>
     <div class="catalog-actions">
@@ -376,7 +374,7 @@ footer{background:var(--ink);color:#fff;text-align:center;padding:30px}
 <div class="orders-box" id="orders-section">
   <div class="orders-head">
     <h3>Recent Orders (قائمة الطلبات)</h3>
-    <button class="tool-btn primary" id="export-orders-csv" type="button">Export CSV</button>
+    <button class="tool-btn primary dev-only" id="export-orders-csv" type="button">Export CSV</button>
   </div>
   <div class="catalog-msg" id="order-msg"></div>
   <div id="orders-list">No orders placed yet.</div>
@@ -511,6 +509,7 @@ const WHATSAPP_NUMBER = "201061143917"; // 00201061143917
 const INSTAPAY_NUMBER = "01112930716";
 const VODAFONE_CASH_NUMBER = "01061143917";
 const SHIPPING_FEE = 80;
+const DEV_PIN = "MOOV2026"; // Change this PIN to your own developer passcode
 
 const cats = [
   "Tracksuits",
@@ -539,7 +538,6 @@ const PROMO_CODES = {
   MOOV150: { type: "fixed", value: 150 }
 };
 
-// Cat photo moved up to Hero background; its previous slot is intentionally left empty
 const HERO_COVER_IMAGE = "1001076158.jpg";
 const HERO_MOTION_IMAGES = [
   "",
@@ -612,7 +610,58 @@ let state = savedRaw ? {
   products: normalizeProducts(DEFAULT_PRODUCTS)
 };
 
+let isDev = sessionStorage.getItem("moov_dev_unlocked") === "1";
 let authMode = "login";
+let logoTapCount = 0;
+let logoTapTimer = null;
+
+function applyDevMode() {
+  document.body.classList.toggle("is-dev", isDev);
+}
+
+function promptDevUnlock() {
+  const entered = prompt("Enter Developer PIN:");
+  if (entered === DEV_PIN) {
+    isDev = true;
+    sessionStorage.setItem("moov_dev_unlocked", "1");
+    applyDevMode();
+    renderAll();
+    orderMsg.textContent = "Developer mode enabled.";
+  } else if (entered !== null) {
+    orderMsg.textContent = "Invalid Developer PIN.";
+  }
+}
+
+const urlParams = new URLSearchParams(location.search);
+if (urlParams.get("dev") === "1" || location.hash === "#dev") {
+  promptDevUnlock();
+}
+
+document.getElementById("brand-logo").onclick = () => {
+  logoTapCount += 1;
+  clearTimeout(logoTapTimer);
+  logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1600);
+  if (logoTapCount >= 5) {
+    logoTapCount = 0;
+    if (isDev) {
+      isDev = false;
+      sessionStorage.removeItem("moov_dev_unlocked");
+      applyDevMode();
+      renderAll();
+      orderMsg.textContent = "Developer mode locked.";
+    } else {
+      promptDevUnlock();
+    }
+  }
+};
+
+document.getElementById("dev-exit-btn").onclick = () => {
+  isDev = false;
+  sessionStorage.removeItem("moov_dev_unlocked");
+  applyDevMode();
+  renderAll();
+  orderMsg.textContent = "Developer mode locked.";
+};
 
 const menu = document.getElementById("menu");
 const backdrop = document.getElementById("backdrop");
@@ -744,6 +793,7 @@ function setSize(productId, size) {
 }
 
 function startEditProduct(id) {
+  if (!isDev) return;
   const prod = state.products.find(p => p.id === id);
   if (!prod) return;
   editIdInput.value = String(prod.id);
@@ -770,6 +820,7 @@ function resetProductForm() {
 }
 
 function deleteProduct(id) {
+  if (!isDev) return;
   state.products = state.products.filter(p => p.id !== id);
   state.cart = state.cart.filter(ci => ci.id !== id);
   if (editIdInput.value === String(id)) resetProductForm();
@@ -812,6 +863,11 @@ function renderProducts() {
       ? `<img src="${p.img}" alt="${p.name}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{style:'height:175px;background:var(--soft)'}))">`
       : `<div style="height:175px;background:var(--soft);display:grid;place-items:center;color:var(--muted);font-size:12px;">Empty Slot</div>`;
 
+    const devBtns = isDev
+      ? `<button class="mini-btn" type="button" onclick="startEditProduct(${p.id})">Edit</button>
+         <button class="mini-btn del" type="button" onclick="deleteProduct(${p.id})">Del</button>`
+      : "";
+
     return `
       <article class="p-card">
         ${imgBlock}
@@ -825,8 +881,7 @@ function renderProducts() {
           <div class="size-row" aria-label="Sizes for ${p.name}">${sizeButtons}</div>
           <div class="card-actions">
             <button class="add-btn" type="button" ${sizeQty <= 0 ? "disabled" : ""} onclick="addToCart(${p.id})">${sizeQty <= 0 ? "Out of Stock" : `Add (${activeSize})`}</button>
-            <button class="mini-btn" type="button" onclick="startEditProduct(${p.id})">Edit</button>
-            <button class="mini-btn del" type="button" onclick="deleteProduct(${p.id})">Del</button>
+            ${devBtns}
           </div>
         </div>
       </article>
@@ -1068,6 +1123,7 @@ function markShippingTransferred(orderId) {
 }
 
 function updateOrderStatus(orderId, newStatus) {
+  if (!isDev) return;
   const order = state.orders.find(o => String(o.id) === String(orderId));
   if (!order) return;
   const oldStatus = order.status || "Processing";
@@ -1153,13 +1209,16 @@ function renderAuthAndOrders() {
         const shipBtn = o.paymentMethod === "COD"
           ? `<button class="order-ship-btn${o.shippingPaid ? " paid" : ""}" type="button" onclick="markShippingTransferred('${o.id}')">${o.shippingPaid ? "شحن محوّل ✓" : "تأكيد تحويل الشحن"}</button>`
           : "";
+        const statusControl = isDev
+          ? `<select class="${selCls}" aria-label="Status for order ${o.id}" onchange="updateOrderStatus('${o.id}', this.value)">${opts}</select>`
+          : `<span class="stock-pill">${o.status || "Processing"}</span>`;
         return `
           <div class="order-row">
             <div class="order-meta"><strong>#${o.id}</strong> &mdash; ${o.total} EGP${promoTxt}${payTxt}${shipTxt} (${o.customer || "Guest"}${custTxt}${addrTxt})${itemsTxt}</div>
             <div class="order-actions">
               ${shipBtn}
               <button class="order-wa-btn" type="button" onclick="sendOrderWhatsApp('${o.id}', false)">واتساب</button>
-              <select class="${selCls}" aria-label="Status for order ${o.id}" onchange="updateOrderStatus('${o.id}', this.value)">${opts}</select>
+              ${statusControl}
             </div>
           </div>
         `;
@@ -1173,7 +1232,7 @@ function csvEscape(v) {
 }
 
 exportOrdersCsvBtn.onclick = () => {
-  if (!state.orders.length) return;
+  if (!isDev || !state.orders.length) return;
   const header = ["Order ID", "Date", "Customer", "Phone", "Address", "Payment Method", "Shipping Fee", "Shipping Method", "Shipping Paid", "Due On Delivery", "Status", "Promo Code", "Discount (EGP)", "Total (EGP)", "Items"];
   const rows = state.orders.map(o => {
     const itemsStr = Array.isArray(o.items)
@@ -1208,6 +1267,7 @@ exportOrdersCsvBtn.onclick = () => {
 };
 
 function renderAll() {
+  applyDevMode();
   renderCategories();
   renderSizeFilterBar();
   renderProducts();
@@ -1219,6 +1279,7 @@ function renderAll() {
 // Product Form Events
 productForm.onsubmit = e => {
   e.preventDefault();
+  if (!isDev) return;
   const stock = {};
   SIZES.forEach(sz => {
     const n = Number(document.getElementById("stock-" + sz).value);
@@ -1251,11 +1312,13 @@ cancelEditBtn.onclick = resetProductForm;
 
 // Catalog JSON Export / Import
 document.getElementById("load-json-btn").onclick = () => {
+  if (!isDev) return;
   catalogJson.value = JSON.stringify(state.products, null, 2);
   catalogMsg.textContent = `Loaded ${state.products.length} products.`;
 };
 
 document.getElementById("download-json-btn").onclick = () => {
+  if (!isDev) return;
   const blob = new Blob([JSON.stringify(state.products, null, 2)], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
@@ -1267,6 +1330,7 @@ document.getElementById("download-json-btn").onclick = () => {
 };
 
 document.getElementById("upload-json-input").onchange = e => {
+  if (!isDev) return;
   const file = e.target.files?.[0];
   if (!file) return;
   const reader = new FileReader();
@@ -1278,6 +1342,7 @@ document.getElementById("upload-json-input").onchange = e => {
 };
 
 document.getElementById("apply-json-btn").onclick = () => {
+  if (!isDev) return;
   try {
     const parsed = JSON.parse(catalogJson.value.trim());
     if (!Array.isArray(parsed)) throw new Error("JSON must be an array");
@@ -1443,6 +1508,7 @@ document.getElementById("logout-btn").onclick = () => {
 
 initCategorySelect();
 initHero();
+applyDevMode();
 renderAll();
 </script>
 </body>
