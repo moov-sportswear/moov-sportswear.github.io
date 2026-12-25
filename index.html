@@ -7,8 +7,8 @@
 <style>
 body{margin:0;font-family:Arial,sans-serif;color:#1c1430;background:#fff}
 nav{position:sticky;top:0;z-index:2;background:#fff;height:68px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #eee}
+#adminBtn{display:none !important}
 #open{position:absolute;right:12px;top:12px;font-size:28px;border:0;background:none;color:#4b2e7e}
-#adminBtn{position:absolute;left:12px;top:16px;border:1px solid #4b2e7e;border-radius:10px;background:#f3eefb;color:#4b2e7e;padding:8px 12px;font-weight:bold;cursor:pointer}
 #menu{position:fixed;top:0;right:0;bottom:0;width:80%;max-width:320px;background:#fff;z-index:3;overflow-y:auto;transform:translateX(100%);visibility:hidden;transition:.3s;box-shadow:-4px 0 20px #0004}
 #menu.show{transform:none;visibility:visible}
 #menu button{display:block;width:100%;text-align:left;padding:15px 20px;border:0;border-bottom:1px solid #eee;background:none;font-size:16px;color:#1c1430}
@@ -36,11 +36,10 @@ footer{background:#1c1430;color:#fff;text-align:center;padding:30px}
 </head>
 <body>
 <nav>
-  <button id="adminBtn" type="button">⚙️ التحكم</button>
   <svg width="120" viewBox="0 -24 652 188" fill="none" stroke="#4b2e7e" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="MOOV"><path d="M14 146V14L85 98L156 14V146"/><circle cx="278" cy="80" r="66"/><circle cx="388" cy="80" r="66" stroke="#9a78d0"/><path d="M498 14L562 146L636 -8"/></svg>
   <button id="open" aria-label="Menu">&#9776;</button>
 </nav>
-<div id="menu"><"close">&#10005; Close</button></div>
+<div id="menu"><button id="close">&#10005; Close</button></div>
 <header>
 <div class="lock"><svg width="110" viewBox="0 -24 652 188" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="MOOV"><path d="M14 146V14L85 98L156 14V146"/><circle cx="278" cy="80" r="66"/><circle cx="388" cy="80" r="66" stroke="#d6c4f2"/><path d="M498 14L562 146L636 -8"/></svg><i></i><b>NO DAYS OFF</b></div>
 <div class="bottom">
@@ -79,7 +78,7 @@ footer{background:#1c1430;color:#fff;text-align:center;padding:30px}
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const SUPABASE_URL = "https://enidwwpskrucmdrmedzg.supabase.co";
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVuaWR3d3Bza3J1Y21kcm1lZHpnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyMTMzNjksImV4cCI6MjExMzc4OTM2OX0.pCkrqq3RrtFj8Dy3kolWmiarkODsASMJhp8bO_ZmD0Y";
+const SUPABASE_ANON_KEY = "sb_publishable_fs3rvJaGkPRmMWMpNX_SVQ-JlRp0s42";
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const cats = [
@@ -101,9 +100,6 @@ let whatsappPhone = "201000000000";
 
 document.getElementById("open").onclick = () => menu.classList.add("show");
 document.getElementById("close").onclick = () => menu.classList.remove("show");
-document.getElementById("adminBtn").onclick = () => {
-  adminPanel.style.display = adminPanel.style.display === "block" ? "none" : "block";
-};
 
 cats.forEach(name => {
   const opt = document.createElement("option");
@@ -218,6 +214,10 @@ document.getElementById("saveWaBtn").onclick = async () => {
     loadProducts();
   }
 };
+
+if (window.location.hash === "#adminPanel") {
+  adminPanel.style.display = "block";
+}
 
 await loadSettings();
 await loadProducts();
