@@ -29,9 +29,17 @@ nav{position:sticky;top:0;z-index:30;background:#fff;padding:15px 18px;display:f
 
 /* Developer-only elements */
 .dev-only{display:none !important}
-body.is-dev .dev-only{display:flex !important}
-body.is-dev section.dev-only,body.is-dev div.dev-only{display:flex !important;flex-direction:column}
 body.is-dev button.dev-only{display:inline-flex !important}
+.drawer-dev-section{display:none;border-top:2px solid var(--line);margin-top:10px;padding:12px 16px 24px;background:#faf8fe;flex-direction:column;gap:12px}
+body.is-dev .drawer-dev-section{display:flex}
+.drawer-dev-title{font-size:12px;font-weight:900;color:var(--brand);letter-spacing:.6px;text-transform:uppercase}
+.drawer-dev-btn{width:100%;text-align:left;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:10px 12px;font-size:13px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.drawer-dev-btn:hover,.drawer-dev-btn.active{background:var(--soft);color:var(--brand);border-color:var(--brand)}
+.drawer-panel{display:none;flex-direction:column;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}
+.drawer-panel.open{display:flex}
+.drawer-panel .form-grid{grid-template-columns:1fr}
+.drawer-panel .color-editor-row{grid-template-columns:1fr}
+.drawer-panel textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:10px;padding:8px;font-size:11px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .dev-badge{background:#1c1430;color:#fff;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:800;cursor:pointer;border:0}
 
 /* Slide Menu */
@@ -131,8 +139,14 @@ h2{margin:0;scroll-margin-top:80px;font-size:22px;color:var(--ink)}
 .f-field input,.f-field select{border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13px;background:#fff;color:var(--ink);outline:none}
 .f-field input:focus,.f-field select:focus{border-color:var(--brand)}
 .color-editor-list{display:flex;flex-direction:column;gap:8px}
-.color-editor-row{display:grid;grid-template-columns:1.2fr 80px 1.3fr repeat(4,72px) auto;gap:6px;align-items:end;background:#fff;padding:10px;border-radius:12px;border:1px solid var(--line)}
-@media (max-width:900px){.color-editor-row{grid-template-columns:1fr 1fr}}
+.color-editor-row{display:grid;grid-template-columns:1.1fr 68px 1.5fr repeat(4,66px) auto;gap:6px;align-items:end;background:#fff;padding:10px;border-radius:12px;border:1px solid var(--line)}
+.img-input-group{display:flex;flex-direction:column;gap:4px}
+.img-input-row{display:flex;gap:4px;align-items:center}
+.img-input-row input{flex:1;min-width:0}
+.upload-mini-btn{border:1px solid var(--brand);background:var(--soft);color:var(--brand);border-radius:8px;padding:7px 8px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
+.color-preview-strip{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+.color-preview-thumb{width:34px;height:34px;border-radius:7px;object-fit:cover;border:1px solid var(--line);background:var(--soft)}
+@media (max-width:980px){.color-editor-row{grid-template-columns:1fr 1fr}}
 .form-actions,.catalog-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .tool-btn{border:1px solid var(--brand);background:#fff;color:var(--brand);border-radius:9px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer}
 .tool-btn.primary{background:var(--brand);color:#fff}
@@ -140,7 +154,7 @@ h2{margin:0;scroll-margin-top:80px;font-size:22px;color:var(--ink)}
 .catalog-box textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);background:#fff;resize:vertical}
 .catalog-msg{font-size:12px;font-weight:700;color:var(--brand);min-height:16px}
 
-/* Product Detail Modal (Details + Similar Products only here) */
+/* Product Detail Modal */
 .detail-card{width:100%;max-width:780px;max-height:90vh;overflow-y:auto;background:#fff;border-radius:20px;border:1px solid var(--line);box-shadow:0 24px 60px #1c14304d}
 .detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;padding:20px}
 .detail-img{width:100%;height:320px;object-fit:cover;border-radius:14px;background:var(--soft)}
@@ -219,10 +233,17 @@ h2{margin:0;scroll-margin-top:80px;font-size:22px;color:var(--ink)}
 .order-meta{flex:1;min-width:220px;line-height:1.5}
 .order-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .order-wa-btn{border:0;background:#1b873f;color:#fff;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer}
-.order-ship-btn{border:1px solid var(--brand);background:#fff;color:var(--brand);border-radius:8px;padding:5px 9px;font-size:12px;font-weight:700;cursor:pointer}
-.order-ship-btn.paid{background:#e7f7ed;color:#146a31;border-color:#9bd6b0}
 .order-status-select{border:1px solid var(--line);background:#fff;color:var(--brand);border-radius:8px;padding:5px 8px;font-size:12px;font-weight:700;cursor:pointer}
 .order-status-select.cancelled{color:#9b2c2c;border-color:#f3c6c6;background:#fff5f5}
+
+
+/* Delete Confirm Modal */
+.confirm-card{width:100%;max-width:400px;background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px #1c14304d;direction:rtl;text-align:right}
+.confirm-body{padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+.confirm-msg{margin:0;font-size:14px;line-height:1.6;color:var(--ink)}
+.confirm-actions{display:flex;gap:8px;justify-content:flex-end}
+.confirm-cancel{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:9px 16px;font-size:13px;font-weight:700;cursor:pointer}
+.confirm-del{border:0;background:#9b2c2c;color:#fff;border-radius:10px;padding:9px 16px;font-size:13px;font-weight:700;cursor:pointer}
 
 footer{background:var(--ink);color:#fff;text-align:center;padding:30px}
 </style>
@@ -248,6 +269,105 @@ footer{background:var(--ink);color:#fff;text-align:center;padding:30px}
     <strong>MOOV CATEGORIES</strong>
     <button id="close" type="button">&#10005; Close</button>
   </div>
+
+<div class="drawer-dev-section" id="menu-dev-tools">
+  <div class="drawer-dev-title">إدارة المتجر (المطور)</div>
+  <button class="drawer-dev-btn" type="button" data-panel="panel-hero">صور الهيرو <span>+</span></button>
+  <div id="panel-hero" class="drawer-panel-wrap"><!-- Developer-only Hero & Catalog Media Manager -->
+<section class="drawer-panel" style="margin:0;padding:10px;border:0;background:transparent" id="hero-media-section" aria-label="Hero and Catalog Media">
+  <div class="admin-head">
+    <h3>Hero &amp; Catalog Images (صور الهيرو والكتالوج)</h3>
+    <span style="font-size:12px;color:var(--muted);">Upload cover, motion slides, or bulk-assign images to products</span>
+  </div>
+  <div class="form-grid">
+    <div class="f-field img-input-group">
+      <label for="hero-cover-input">Hero Cover Image (URL or Upload)</label>
+      <div class="img-input-row">
+        <input id="hero-cover-input" type="text" placeholder="1001076158.jpg or https://...">
+        <label class="upload-mini-btn">Upload<input id="hero-cover-file" type="file" accept="image/*" hidden></label>
+      </div>
+      <div class="color-preview-strip">
+        <img class="color-preview-thumb" id="hero-cover-thumb" src="" alt="cover preview" onerror="this.style.visibility='hidden'" onload="this.style.visibility='visible'">
+        <span id="hero-cover-status">Cover image</span>
+      </div>
+    </div>
+  </div>
+  <div class="admin-head" style="margin-top:4px;">
+    <strong style="font-size:13px;color:var(--brand);">Hero Motion Slides (6 slots)</strong>
+    <button class="tool-btn" id="reset-hero-media-btn" type="button">Reset Hero Defaults</button>
+  </div>
+  <div class="form-grid" id="hero-slides-editor"></div>
+  <div class="form-actions">
+    <button class="tool-btn primary" id="save-hero-media-btn" type="button">Save Hero Images</button>
+    <span class="catalog-msg" id="hero-media-msg"></span>
+  </div>
+</section></div>
+  <button class="drawer-dev-btn" type="button" data-panel="panel-product">إضافة / تعديل منتج <span>+</span></button>
+  <div id="panel-product" class="drawer-panel-wrap"><!-- Developer-only Add / Edit Product, Colors & Stock Form -->
+<section class="drawer-panel" style="margin:0;padding:10px;border:0;background:transparent" id="product-form-section" aria-label="Add or Edit Product">
+  <div class="admin-head">
+    <h3 id="form-title">Add New Product, Colors &amp; Stock</h3>
+    <span style="font-size:12px;color:var(--muted);">Upload image from device or paste URL/filename per color</span>
+  </div>
+  <form id="product-form" style="display:flex;flex-direction:column;gap:10px;">
+    <input id="edit-id" type="hidden">
+    <div class="form-grid">
+      <div class="f-field">
+        <label for="p-name">Product Name</label>
+        <input id="p-name" type="text" required placeholder="e.g. MOOV Tech Hoodie">
+      </div>
+      <div class="f-field">
+        <label for="p-category">Category</label>
+        <select id="p-category" required></select>
+      </div>
+      <div class="f-field">
+        <label for="p-price">Price (EGP)</label>
+        <input id="p-price" type="number" min="0" required placeholder="1250">
+      </div>
+    </div>
+
+    <div class="admin-head" style="margin-top:4px;">
+      <strong style="font-size:13px;color:var(--brand);">Color Variants (Name, Hex, Image Upload/URL, Stock M/L/XL/2XL)</strong>
+      <button class="tool-btn" id="add-color-row-btn" type="button">+ Add Color</button>
+    </div>
+    <div class="color-editor-list" id="color-editor-list"></div>
+
+    <div class="form-actions">
+      <button class="tool-btn primary" id="save-product-btn" type="submit">Save Product</button>
+      <button class="tool-btn" id="cancel-edit-btn" type="button" style="display:none;">Cancel Edit</button>
+      <span class="catalog-msg" id="form-msg"></span>
+    </div>
+  </form>
+</section></div>
+  <button class="drawer-dev-btn" type="button" data-panel="panel-json">JSON الكتالوج <span>+</span></button>
+  <div id="panel-json" class="drawer-panel-wrap"><!-- Developer-only JSON Export / Import -->
+<section class="drawer-panel" style="margin:0;padding:10px;border:0;background:transparent" aria-label="Catalog Export and Import">
+  <div class="catalog-head">
+    <h3>Catalog Export / Import (JSON + Colors + Stock)</h3>
+    <div class="catalog-actions">
+      <button class="tool-btn" id="load-json-btn" type="button">Load Current JSON</button>
+      <button class="tool-btn" id="download-json-btn" type="button">Download .json</button>
+      <label class="tool-btn" style="display:inline-flex;align-items:center;gap:4px;">
+        Upload .json
+        <input id="upload-json-input" type="file" accept="application/json,.json" hidden>
+      </label>
+      <button class="tool-btn primary" id="apply-json-btn" type="button">Apply JSON</button>
+    </div>
+  </div>
+  <textarea id="catalog-json" placeholder="Paste products JSON array here"></textarea>
+  <div class="catalog-msg" id="catalog-msg"></div>
+</section></div>
+  <button class="drawer-dev-btn" type="button" data-panel="panel-orders">الطلبات <span>+</span></button>
+  <div id="panel-orders" class="drawer-panel-wrap"><!-- Developer-only Orders List -->
+<section class="drawer-panel" style="margin:0;padding:10px;border:0;background:transparent" id="orders-section">
+  <div class="orders-head">
+    <h3>Recent Orders (قائمة الطلبات - DEV)</h3>
+    <button class="tool-btn primary" id="export-orders-csv" type="button">Export CSV</button>
+  </div>
+  <div class="catalog-msg" id="order-msg"></div>
+  <div id="orders-list">No orders placed yet.</div>
+</section></div>
+</div>
 </div>
 
 <header id="hero-banner">
@@ -289,74 +409,17 @@ footer{background:var(--ink);color:#fff;text-align:center;padding:30px}
   <div class="products-grid" id="products-grid"></div>
 </div>
 
-<!-- Developer-only Add / Edit Product, Colors & Stock Form -->
-<section class="admin-box dev-only" id="product-form-section" aria-label="Add or Edit Product">
-  <div class="admin-head">
-    <h3 id="form-title">Add New Product, Colors &amp; Stock</h3>
-    <span style="font-size:12px;color:var(--muted);">Click Edit on any product card to manage color variants &amp; stock</span>
-  </div>
-  <form id="product-form" style="display:flex;flex-direction:column;gap:10px;">
-    <input id="edit-id" type="hidden">
-    <div class="form-grid">
-      <div class="f-field">
-        <label for="p-name">Product Name</label>
-        <input id="p-name" type="text" required placeholder="e.g. MOOV Tech Hoodie">
-      </div>
-      <div class="f-field">
-        <label for="p-category">Category</label>
-        <select id="p-category" required></select>
-      </div>
-      <div class="f-field">
-        <label for="p-price">Price (EGP)</label>
-        <input id="p-price" type="number" min="0" required placeholder="1250">
-      </div>
-    </div>
 
-    <div class="admin-head" style="margin-top:4px;">
-      <strong style="font-size:13px;color:var(--brand);">Color Variants (Name, Hex, Image, Stock M/L/XL/2XL)</strong>
-      <button class="tool-btn" id="add-color-row-btn" type="button">+ Add Color</button>
-    </div>
-    <div class="color-editor-list" id="color-editor-list"></div>
 
-    <div class="form-actions">
-      <button class="tool-btn primary" id="save-product-btn" type="submit">Save Product</button>
-      <button class="tool-btn" id="cancel-edit-btn" type="button" style="display:none;">Cancel Edit</button>
-      <span class="catalog-msg" id="form-msg"></span>
-    </div>
-  </form>
-</section>
 
-<!-- Developer-only JSON Export / Import -->
-<section class="catalog-box dev-only" aria-label="Catalog Export and Import">
-  <div class="catalog-head">
-    <h3>Catalog Export / Import (JSON + Colors + Stock)</h3>
-    <div class="catalog-actions">
-      <button class="tool-btn" id="load-json-btn" type="button">Load Current JSON</button>
-      <button class="tool-btn" id="download-json-btn" type="button">Download .json</button>
-      <label class="tool-btn" style="display:inline-flex;align-items:center;gap:4px;">
-        Upload .json
-        <input id="upload-json-input" type="file" accept="application/json,.json" hidden>
-      </label>
-      <button class="tool-btn primary" id="apply-json-btn" type="button">Apply JSON</button>
-    </div>
-  </div>
-  <textarea id="catalog-json" placeholder="Paste products JSON array here"></textarea>
-  <div class="catalog-msg" id="catalog-msg"></div>
-</section>
 
-<!-- Developer-only Orders List -->
-<section class="orders-box dev-only" id="orders-section">
-  <div class="orders-head">
-    <h3>Recent Orders (قائمة الطلبات - DEV)</h3>
-    <button class="tool-btn primary" id="export-orders-csv" type="button">Export CSV</button>
-  </div>
-  <div class="catalog-msg" id="order-msg"></div>
-  <div id="orders-list">No orders placed yet.</div>
-</section>
+
+
+
 
 <footer>MOOV &copy; 2026</footer>
 
-<!-- Product Detail Modal (Opened on click; shows details & similar items only here) -->
+<!-- Product Detail Modal -->
 <div class="modal-wrap" id="detail-modal" aria-modal="true" role="dialog">
   <div class="detail-card">
     <div class="auth-top">
@@ -429,6 +492,23 @@ footer{background:var(--ink);color:#fff;text-align:center;padding:30px}
     </div>
   </div>
 </aside>
+
+<!-- Delete Confirm Modal -->
+<div class="modal-wrap" id="confirm-modal" aria-modal="true" role="dialog" aria-labelledby="confirm-title">
+  <div class="confirm-card">
+    <div class="auth-top">
+      <h3 id="confirm-title" style="letter-spacing:0;font-size:17px;">تأكيد حذف المنتج</h3>
+      <button id="confirm-close" type="button">&#10005;</button>
+    </div>
+    <div class="confirm-body">
+      <p class="confirm-msg" id="confirm-msg"></p>
+      <div class="confirm-actions">
+        <button class="confirm-cancel" id="confirm-cancel-btn" type="button">إلغاء</button>
+        <button class="confirm-del" id="confirm-ok-btn" type="button">حذف المنتج</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- Auth Modal -->
 <div class="modal-wrap" id="auth-modal" aria-modal="true" role="dialog">
@@ -508,9 +588,7 @@ const DEFAULT_PRODUCTS = [
   },
   {
     id: 3, name: "Club Jersey - Player Edition", category: "Club Jerseys - Player Edition", price: 1850,
-    colors: [
-      { name: "Home", hex: "#4b2e7e", img: "bg3.jpg", stock: { M: 4, L: 5, XL: 3, "2XL": 0 } }
-    ]
+    colors: [{ name: "Home", hex: "#4b2e7e", img: "bg3.jpg", stock: { M: 4, L: 5, XL: 3, "2XL": 0 } }]
   },
   {
     id: 4, name: "Tapered Training Pants", category: "Pants", price: 1290,
@@ -521,15 +599,11 @@ const DEFAULT_PRODUCTS = [
   },
   {
     id: 5, name: "MOOV Runner V1", category: "Sneakers", price: 2450,
-    colors: [
-      { name: "White/Purple", hex: "#7c58b8", img: "shoe.png", stock: { M: 2, L: 4, XL: 3, "2XL": 1 } }
-    ]
+    colors: [{ name: "White/Purple", hex: "#7c58b8", img: "shoe.png", stock: { M: 2, L: 4, XL: 3, "2XL": 1 } }]
   },
   {
     id: 6, name: "Pro Tracksuit Set", category: "Tracksuits", price: 2100,
-    colors: [
-      { name: "Obsidian", hex: "#23202d", img: "bg1.jpg", stock: { M: 0, L: 4, XL: 3, "2XL": 2 } }
-    ]
+    colors: [{ name: "Obsidian", hex: "#23202d", img: "bg1.jpg", stock: { M: 0, L: 4, XL: 3, "2XL": 2 } }]
   }
 ];
 
@@ -554,17 +628,16 @@ function normalizeProducts(list) {
       img: String(c.img ?? ""),
       stock: normalizeStock(c.stock)
     }));
-    return {
-      id: p.id ?? idx + 1,
-      name: String(p.name || "MOOV Item"),
-      category: String(p.category || "Hoodies"),
-      price: Number(p.price) || 0,
-      colors
-    };
+    return { id: p.id ?? idx + 1, name: String(p.name || "MOOV Item"), category: String(p.category || "Hoodies"), price: Number(p.price) || 0, colors };
   });
 }
 
-const savedRaw = JSON.parse(localStorage.getItem("moov_v16_state") || localStorage.getItem("moov_v15_state") || "null");
+const DEFAULT_HERO_MEDIA = {
+  cover: HERO_COVER_IMAGE,
+  slides: [...HERO_MOTION_IMAGES]
+};
+
+const savedRaw = JSON.parse(localStorage.getItem("moov_v17_state") || localStorage.getItem("moov_v16_state") || "null");
 let state = savedRaw ? {
   category: savedRaw.category || null,
   sizeFilter: savedRaw.sizeFilter || null,
@@ -578,11 +651,16 @@ let state = savedRaw ? {
   shippingMethod: ["InstaPay", "Vodafone Cash"].includes(savedRaw.shippingMethod) ? savedRaw.shippingMethod : "InstaPay",
   user: savedRaw.user || null,
   orders: Array.isArray(savedRaw.orders) ? savedRaw.orders : [],
+  heroMedia: {
+    cover: typeof savedRaw.heroMedia?.cover === "string" ? savedRaw.heroMedia.cover : DEFAULT_HERO_MEDIA.cover,
+    slides: Array.isArray(savedRaw.heroMedia?.slides) ? savedRaw.heroMedia.slides.slice(0, 6).map(s => String(s ?? "")) : [...DEFAULT_HERO_MEDIA.slides]
+  },
   products: normalizeProducts(savedRaw.products)
 } : {
   category: null, sizeFilter: null, search: "", selectedColors: {}, selectedSizes: {}, cart: [],
   customer: { name: "", phone: "", address: "" }, promoCode: "", paymentMethod: "InstaPay",
-  shippingMethod: "InstaPay", user: null, orders: [], products: normalizeProducts(DEFAULT_PRODUCTS)
+  shippingMethod: "InstaPay", user: null, orders: [], heroMedia: { ...DEFAULT_HERO_MEDIA, slides: [...DEFAULT_HERO_MEDIA.slides] },
+  products: normalizeProducts(DEFAULT_PRODUCTS)
 };
 
 let isDev = sessionStorage.getItem("moov_dev_unlocked") === "1";
@@ -596,22 +674,15 @@ function applyDevMode() { document.body.classList.toggle("is-dev", isDev); }
 function promptDevUnlock() {
   const entered = prompt("Enter Developer PIN:");
   if (entered === DEV_PIN) {
-    isDev = true;
-    sessionStorage.setItem("moov_dev_unlocked", "1");
-    applyDevMode();
-    renderAll();
-    orderMsg.textContent = "Developer mode enabled.";
-  } else if (entered !== null) {
-    orderMsg.textContent = "Invalid Developer PIN.";
-  }
+    isDev = true; sessionStorage.setItem("moov_dev_unlocked", "1"); applyDevMode(); renderAll(); orderMsg.textContent = "Developer mode enabled.";
+  } else if (entered !== null) orderMsg.textContent = "Invalid Developer PIN.";
 }
 
 const urlParams = new URLSearchParams(location.search);
 if (urlParams.get("dev") === "1" || location.hash === "#dev") promptDevUnlock();
 
 document.getElementById("brand-logo").onclick = () => {
-  logoTapCount += 1;
-  clearTimeout(logoTapTimer);
+  logoTapCount += 1; clearTimeout(logoTapTimer);
   logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1600);
   if (logoTapCount >= 5) {
     logoTapCount = 0;
@@ -621,134 +692,156 @@ document.getElementById("brand-logo").onclick = () => {
 };
 document.getElementById("dev-exit-btn").onclick = () => { isDev = false; sessionStorage.removeItem("moov_dev_unlocked"); applyDevMode(); renderAll(); };
 
-const menu = document.getElementById("menu");
-const backdrop = document.getElementById("backdrop");
-const cartDrawer = document.getElementById("cart-drawer");
-const authModal = document.getElementById("auth-modal");
-const detailModal = document.getElementById("detail-modal");
-const title = document.getElementById("title");
-const resetBtn = document.getElementById("reset-cat");
-const searchInput = document.getElementById("search-input");
-const clearSearchBtn = document.getElementById("clear-search");
-const sizeFilterBar = document.getElementById("size-filter-bar");
-const catalogJson = document.getElementById("catalog-json");
-const catalogMsg = document.getElementById("catalog-msg");
-const exportOrdersCsvBtn = document.getElementById("export-orders-csv");
-const orderMsg = document.getElementById("order-msg");
-const promoInput = document.getElementById("promo-input");
-const promoMsg = document.getElementById("promo-msg");
-const payInfo = document.getElementById("pay-info");
-const paymentSection = document.getElementById("payment-section");
-const custNameInput = document.getElementById("cust-name");
-const custPhoneInput = document.getElementById("cust-phone");
-const custAddressInput = document.getElementById("cust-address");
-const payNowBtn = document.getElementById("pay-now-btn");
-const checkoutBtn = document.getElementById("checkout-btn");
-const whatsappBtn = document.getElementById("whatsapp-btn");
+const menu = document.getElementById("menu"), backdrop = document.getElementById("backdrop"), cartDrawer = document.getElementById("cart-drawer"), authModal = document.getElementById("auth-modal"), detailModal = document.getElementById("detail-modal");
+const title = document.getElementById("title"), resetBtn = document.getElementById("reset-cat"), searchInput = document.getElementById("search-input"), clearSearchBtn = document.getElementById("clear-search"), sizeFilterBar = document.getElementById("size-filter-bar");
+const catalogJson = document.getElementById("catalog-json"), catalogMsg = document.getElementById("catalog-msg"), exportOrdersCsvBtn = document.getElementById("export-orders-csv"), orderMsg = document.getElementById("order-msg");
+const promoInput = document.getElementById("promo-input"), promoMsg = document.getElementById("promo-msg"), payInfo = document.getElementById("pay-info"), paymentSection = document.getElementById("payment-section");
+const custNameInput = document.getElementById("cust-name"), custPhoneInput = document.getElementById("cust-phone"), custAddressInput = document.getElementById("cust-address");
+const payNowBtn = document.getElementById("pay-now-btn"), checkoutBtn = document.getElementById("checkout-btn"), whatsappBtn = document.getElementById("whatsapp-btn");
+const productForm = document.getElementById("product-form"), formTitle = document.getElementById("form-title"), editIdInput = document.getElementById("edit-id"), pNameInput = document.getElementById("p-name"), pCategorySelect = document.getElementById("p-category"), pPriceInput = document.getElementById("p-price"), colorEditorList = document.getElementById("color-editor-list"), cancelEditBtn = document.getElementById("cancel-edit-btn"), formMsg = document.getElementById("form-msg");
 
-const productForm = document.getElementById("product-form");
-const formTitle = document.getElementById("form-title");
-const editIdInput = document.getElementById("edit-id");
-const pNameInput = document.getElementById("p-name");
-const pCategorySelect = document.getElementById("p-category");
-const pPriceInput = document.getElementById("p-price");
-const colorEditorList = document.getElementById("color-editor-list");
-const cancelEditBtn = document.getElementById("cancel-edit-btn");
-const formMsg = document.getElementById("form-msg");
-
-function initCategorySelect() {
-  pCategorySelect.innerHTML = cats.map(c => `<option value="${c}">${c}</option>`).join("");
-}
+function initCategorySelect() { pCategorySelect.innerHTML = cats.map(c => `<option value="${c}">${c}</option>`).join(""); }
 
 function save() {
-  localStorage.setItem("moov_v16_state", JSON.stringify(state));
+  try { localStorage.setItem("moov_v17_state", JSON.stringify(state)); }
+  catch (e) { formMsg.textContent = "تحذير: حجم الصور المرفوعة كبير على LocalStorage، استخدم رابط صورة أو صغّر حجمها."; }
   renderAll();
-  if (detailModal.classList.contains("show") && activeDetailProductId != null) {
-    renderProductDetail(activeDetailProductId);
-  }
+  if (detailModal.classList.contains("show") && activeDetailProductId != null) renderProductDetail(activeDetailProductId);
 }
 
 function closeOverlays() {
-  menu.classList.remove("show");
-  cartDrawer.classList.remove("show");
-  authModal.classList.remove("show");
-  detailModal.classList.remove("show");
-  backdrop.classList.remove("show");
-  activeDetailProductId = null;
+  menu.classList.remove("show"); cartDrawer.classList.remove("show"); authModal.classList.remove("show"); detailModal.classList.remove("show"); confirmModal.classList.remove("show"); backdrop.classList.remove("show"); activeDetailProductId = null;
 }
 
 function initHero() {
-  const hero = document.getElementById("hero-banner");
-  hero.style.backgroundImage = `linear-gradient(180deg,#1c143088,#1c1430d9),url("${HERO_COVER_IMAGE}")`;
-  const stack = document.getElementById("hero-stack");
-  stack.innerHTML = HERO_MOTION_IMAGES.slice(0, 6).map((src, i) =>
-    src ? `<div class="hero-tile"><img src="${src}" alt="MOOV motion ${i + 1}" onerror="this.remove()"></div>`
-        : `<div class="hero-tile" aria-label="Empty slot"></div>`
+  const cover = state.heroMedia?.cover || HERO_COVER_IMAGE;
+  const slides = Array.isArray(state.heroMedia?.slides) ? state.heroMedia.slides : HERO_MOTION_IMAGES;
+  const heroEl = document.getElementById("hero-banner");
+  heroEl.style.backgroundImage = cover
+    ? `linear-gradient(180deg,#1c143088,#1c1430d9),url("${cover}")`
+    : `linear-gradient(180deg,#1c143088,#1c1430d9),var(--brand)`;
+  document.getElementById("hero-stack").innerHTML = slides.slice(0, 6).map((src, i) =>
+    src ? `<div class="hero-tile"><img src="${src}" alt="MOOV motion ${i + 1}" onerror="this.remove()"></div>` : `<div class="hero-tile" aria-label="Empty slot"></div>`
   ).join("");
 }
 
-function selectCategory(name) {
-  state.category = name;
-  closeOverlays();
-  save();
-  title.scrollIntoView({ behavior: "smooth" });
+function renderHeroMediaEditor() {
+  const coverInput = document.getElementById("hero-cover-input");
+  const coverThumb = document.getElementById("hero-cover-thumb");
+  const coverStatus = document.getElementById("hero-cover-status");
+  const slidesWrap = document.getElementById("hero-slides-editor");
+  if (!coverInput || !slidesWrap) return;
+
+  const cover = state.heroMedia?.cover || "";
+  coverInput.value = cover;
+  coverThumb.src = cover;
+  coverThumb.style.visibility = cover ? "visible" : "hidden";
+  coverStatus.textContent = cover.startsWith("data:") ? "Uploaded cover ready" : (cover || "No cover");
+
+  const slides = Array.isArray(state.heroMedia?.slides) ? state.heroMedia.slides : [...DEFAULT_HERO_MEDIA.slides];
+  slidesWrap.innerHTML = Array.from({ length: 6 }, (_, i) => {
+    const val = slides[i] || "";
+    return `
+      <div class="f-field img-input-group">
+        <label>Slide ${i + 1}</label>
+        <div class="img-input-row">
+          <input class="hero-slide-input" data-slide="${i}" type="text" value="${val}" placeholder="bg${i + 1}.jpg or URL">
+          <label class="upload-mini-btn">Upload<input class="hero-slide-file" data-slide="${i}" type="file" accept="image/*" hidden></label>
+        </div>
+        <div class="color-preview-strip">
+          <img class="color-preview-thumb hero-slide-thumb" src="${val}" alt="slide ${i + 1}" onerror="this.style.visibility='hidden'" onload="this.style.visibility='visible'">
+          <span class="hero-slide-status">${val.startsWith("data:") ? "Uploaded" : (val || "Empty")}</span>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  document.getElementById("hero-cover-file").onchange = async e => {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    try {
+      const dataUrl = await compressImageToDataUrl(f, 1280, 0.82);
+      coverInput.value = dataUrl;
+      coverThumb.src = dataUrl;
+      coverThumb.style.visibility = "visible";
+      coverStatus.textContent = `Uploaded: ${f.name}`;
+    } catch {
+      coverStatus.textContent = "Failed";
+    }
+  };
+  coverInput.oninput = () => {
+    coverThumb.src = coverInput.value.trim();
+    coverStatus.textContent = coverInput.value.trim() ? "URL set" : "No cover";
+  };
+
+  slidesWrap.querySelectorAll(".hero-slide-file").forEach(inp => {
+    inp.onchange = async () => {
+      const f = inp.files?.[0];
+      if (!f) return;
+      const idx = Number(inp.dataset.slide);
+      const row = inp.closest(".img-input-group");
+      const txt = row.querySelector(".hero-slide-input");
+      const thumb = row.querySelector(".hero-slide-thumb");
+      const st = row.querySelector(".hero-slide-status");
+      try {
+        const dataUrl = await compressImageToDataUrl(f, 900, 0.8);
+        txt.value = dataUrl;
+        thumb.src = dataUrl;
+        thumb.style.visibility = "visible";
+        st.textContent = `Uploaded (${idx + 1})`;
+      } catch {
+        st.textContent = "Failed";
+      }
+    };
+  });
 }
 
+document.getElementById("save-hero-media-btn").onclick = () => {
+  if (!isDev) return;
+  const cover = document.getElementById("hero-cover-input").value.trim();
+  const slides = Array.from(document.querySelectorAll(".hero-slide-input")).map(i => i.value.trim());
+  state.heroMedia = { cover, slides };
+  save();
+  document.getElementById("hero-media-msg").textContent = "Saved hero cover & slides.";
+};
+
+document.getElementById("reset-hero-media-btn").onclick = () => {
+  if (!isDev) return;
+  state.heroMedia = { cover: DEFAULT_HERO_MEDIA.cover, slides: [...DEFAULT_HERO_MEDIA.slides] };
+  save();
+  document.getElementById("hero-media-msg").textContent = "Reset to defaults.";
+};
+
+function selectCategory(name) { state.category = name; closeOverlays(); save(); title.scrollIntoView({ behavior: "smooth" }); }
 function getColorIndex(product) {
   const idx = Number(state.selectedColors[product.id]);
   if (Number.isInteger(idx) && idx >= 0 && idx < product.colors.length) return idx;
   const availIdx = product.colors.findIndex(c => SIZES.some(sz => (c.stock?.[sz] || 0) > 0));
   return availIdx >= 0 ? availIdx : 0;
 }
-
-function getActiveColor(product) {
-  return product.colors[getColorIndex(product)] || product.colors[0];
-}
-
-function totalStock(product) {
-  return product.colors.reduce((sum, c) => sum + SIZES.reduce((s, sz) => s + (c.stock?.[sz] || 0), 0), 0);
-}
-
-function setColor(productId, colorIdx) {
-  state.selectedColors[productId] = colorIdx;
-  save();
-}
-
+function getActiveColor(product) { return product.colors[getColorIndex(product)] || product.colors[0]; }
+function totalStock(product) { return product.colors.reduce((sum, c) => sum + SIZES.reduce((s, sz) => s + (c.stock?.[sz] || 0), 0), 0); }
+function setColor(productId, colorIdx) { state.selectedColors[productId] = colorIdx; save(); }
 function getSize(product) {
   const color = getActiveColor(product);
-  const key = `${product.id}_${color.name}`;
-  const chosen = state.selectedSizes[key];
+  const chosen = state.selectedSizes[`${product.id}_${color.name}`];
   if (chosen && (color.stock?.[chosen] || 0) > 0) return chosen;
   return SIZES.find(sz => (color.stock?.[sz] || 0) > 0) || "L";
 }
-
 function setSize(productId, size) {
   const prod = state.products.find(p => p.id === productId);
   if (!prod) return;
-  const color = getActiveColor(prod);
-  state.selectedSizes[`${productId}_${color.name}`] = size;
+  state.selectedSizes[`${productId}_${getActiveColor(prod).name}`] = size;
   save();
 }
 
 function renderCategories() {
-  const list = document.getElementById("list");
-  list.innerHTML = "";
+  const list = document.getElementById("list"); list.innerHTML = "";
   Array.from(menu.querySelectorAll("button.cat-item")).forEach(el => el.remove());
   cats.forEach(name => {
     const active = state.category === name ? " active" : "";
-    const card = document.createElement("button");
-    card.type = "button";
-    card.className = "cat-card" + active;
-    card.textContent = name;
-    card.onclick = () => selectCategory(name);
-    list.appendChild(card);
-
-    const drawerBtn = document.createElement("button");
-    drawerBtn.type = "button";
-    drawerBtn.className = "cat-item" + active;
-    drawerBtn.textContent = name;
-    drawerBtn.onclick = () => selectCategory(name);
-    menu.appendChild(drawerBtn);
+    const card = document.createElement("button"); card.type = "button"; card.className = "cat-card" + active; card.textContent = name; card.onclick = () => selectCategory(name); list.appendChild(card);
+    const drawerBtn = document.createElement("button"); drawerBtn.type = "button"; drawerBtn.className = "cat-item" + active; drawerBtn.textContent = name; drawerBtn.onclick = () => selectCategory(name); menu.appendChild(drawerBtn);
   });
   title.textContent = state.category ? state.category : "Shop by Category";
   resetBtn.classList.toggle("show", Boolean(state.category || state.sizeFilter));
@@ -756,161 +849,83 @@ function renderCategories() {
 
 function renderSizeFilterBar() {
   const allBtn = `<button class="filter-size-btn${!state.sizeFilter ? " active" : ""}" type="button" onclick="setSizeFilter(null)">All Sizes</button>`;
-  const sizeBtns = SIZES.map(sz =>
-    `<button class="filter-size-btn${state.sizeFilter === sz ? " active" : ""}" type="button" onclick="setSizeFilter('${sz}')">${sz}</button>`
-  ).join("");
+  const sizeBtns = SIZES.map(sz => `<button class="filter-size-btn${state.sizeFilter === sz ? " active" : ""}" type="button" onclick="setSizeFilter('${sz}')">${sz}</button>`).join("");
   sizeFilterBar.innerHTML = `<span class="size-filter-label">Size Filter:</span>` + allBtn + sizeBtns;
 }
 
 function setSizeFilter(sz) {
   state.sizeFilter = sz;
-  if (sz) {
-    state.products.forEach(p => {
-      const ci = p.colors.findIndex(c => (c.stock?.[sz] || 0) > 0);
-      if (ci >= 0) {
-        state.selectedColors[p.id] = ci;
-        state.selectedSizes[`${p.id}_${p.colors[ci].name}`] = sz;
-      }
-    });
-  }
+  if (sz) state.products.forEach(p => { const ci = p.colors.findIndex(c => (c.stock?.[sz] || 0) > 0); if (ci >= 0) { state.selectedColors[p.id] = ci; state.selectedSizes[`${p.id}_${p.colors[ci].name}`] = sz; } });
   save();
 }
 
 function renderProducts() {
-  const grid = document.getElementById("products-grid");
-  const q = (state.search || "").trim().toLowerCase();
-  searchInput.value = state.search || "";
-  clearSearchBtn.classList.toggle("show", Boolean(q));
-
-  const filtered = state.products.filter(p => {
-    const matchesCat = state.category ? p.category === state.category : true;
-    const matchesSize = state.sizeFilter ? p.colors.some(c => (c.stock?.[state.sizeFilter] || 0) > 0) : true;
-    const matchesSearch = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.colors.some(c => c.name.toLowerCase().includes(q));
-    return matchesCat && matchesSize && matchesSearch;
-  });
-
-  if (!filtered.length) {
-    grid.innerHTML = `<div class="p-card"><div class="p-body"><span class="p-cat">${state.category || "ALL"}</span><h4 class="p-title">No matching products</h4></div></div>`;
-    return;
-  }
-
+  const grid = document.getElementById("products-grid"), q = (state.search || "").trim().toLowerCase();
+  searchInput.value = state.search || ""; clearSearchBtn.classList.toggle("show", Boolean(q));
+  const filtered = state.products.filter(p => (!state.category || p.category === state.category) && (!state.sizeFilter || p.colors.some(c => (c.stock?.[state.sizeFilter] || 0) > 0)) && (!q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.colors.some(c => c.name.toLowerCase().includes(q))));
+  if (!filtered.length) { grid.innerHTML = `<div class="p-card"><div class="p-body"><span class="p-cat">${state.category || "ALL"}</span><h4 class="p-title">No matching products</h4></div></div>`; return; }
   grid.innerHTML = filtered.map(p => {
-    const cIdx = getColorIndex(p);
-    const color = p.colors[cIdx];
-    const activeSize = getSize(p);
-    const sizeQty = color.stock?.[activeSize] || 0;
-    const sumQty = totalStock(p);
+    const cIdx = getColorIndex(p), color = p.colors[cIdx], activeSize = getSize(p), sizeQty = color.stock?.[activeSize] || 0, sumQty = totalStock(p);
     const stockClass = sumQty === 0 ? "out" : (sizeQty <= 2 ? "low" : "");
-    const stockText = sumQty === 0 ? "Out of Stock" : `${sizeQty} in ${color.name} ${activeSize}`;
-
-    const swatches = p.colors.map((c, idx) =>
-      `<button class="swatch-btn${idx === cIdx ? " active" : ""}" type="button" title="${c.name}" style="background:${c.hex}" onclick="setColor(${p.id},${idx})"></button>`
-    ).join("");
-
-    const sizeButtons = SIZES.map(sz => {
-      const qty = color.stock?.[sz] || 0;
-      const disabled = qty <= 0;
-      return `<button class="size-btn${sz === activeSize ? " active" : ""}" type="button" ${disabled ? "disabled style='opacity:.35;cursor:not-allowed'" : `onclick="setSize(${p.id},'${sz}')"`}>${sz}</button>`;
-    }).join("");
-
-    const imgBlock = color.img
-      ? `<img src="${color.img}" alt="${p.name} - ${color.name}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{style:'height:185px;background:var(--soft)'}))">`
-      : `<div style="height:185px;background:var(--soft);display:grid;place-items:center;color:var(--muted);font-size:12px;">${color.name}</div>`;
-
-    const devBtns = isDev
-      ? `<button class="mini-btn" type="button" onclick="startEditProduct(${p.id})">Edit</button>
-         <button class="mini-btn del" type="button" onclick="deleteProduct(${p.id})">Del</button>`
-      : "";
-
-    return `
-      <article class="p-card">
-        <div class="p-img-wrap" onclick="openProductDetail(${p.id})">${imgBlock}</div>
-        <div class="p-body">
-          <div class="p-top">
-            <span class="p-cat">${p.category}</span>
-            <span class="stock-pill ${stockClass}">${stockText}</span>
-          </div>
-          <h4 class="p-title" onclick="openProductDetail(${p.id})">${p.name}</h4>
-          <div class="p-price">${p.price} EGP</div>
-          <div class="swatch-row">${swatches}<span class="swatch-label">${color.name}</span></div>
-          <div class="size-row">${sizeButtons}</div>
-          <div class="card-actions">
-            <button class="add-btn" type="button" ${sizeQty <= 0 ? "disabled" : ""} onclick="addToCart(${p.id})">${sizeQty <= 0 ? "Out of Stock" : `Add (${color.name} · ${activeSize})`}</button>
-            ${devBtns}
-          </div>
-        </div>
-      </article>
-    `;
+    const swatches = p.colors.map((c, idx) => `<button class="swatch-btn${idx === cIdx ? " active" : ""}" type="button" title="${c.name}" style="background:${c.hex}" onclick="setColor(${p.id},${idx})"></button>`).join("");
+    const sizeButtons = SIZES.map(sz => { const qty = color.stock?.[sz] || 0; return `<button class="size-btn${sz === activeSize ? " active" : ""}" type="button" ${qty <= 0 ? "disabled style='opacity:.35;cursor:not-allowed'" : `onclick="setSize(${p.id},'${sz}')"`}>${sz}</button>`; }).join("");
+    const imgBlock = color.img ? `<img src="${color.img}" alt="${p.name} - ${color.name}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{style:'height:185px;background:var(--soft)'}))">` : `<div style="height:185px;background:var(--soft);display:grid;place-items:center;color:var(--muted);font-size:12px;">${color.name}</div>`;
+    const devBtns = isDev ? `<button class="mini-btn" type="button" onclick="startEditProduct(${p.id})">Edit</button><button class="mini-btn del" type="button" onclick="deleteProduct(${p.id})">Del</button>` : "";
+    return `<article class="p-card"><div class="p-img-wrap" onclick="openProductDetail(${p.id})">${imgBlock}</div><div class="p-body"><div class="p-top"><span class="p-cat">${p.category}</span><span class="stock-pill ${stockClass}">${sumQty === 0 ? "Out of Stock" : `${sizeQty} in ${color.name} ${activeSize}`}</span></div><h4 class="p-title" onclick="openProductDetail(${p.id})">${p.name}</h4><div class="p-price">${p.price} EGP</div><div class="swatch-row">${swatches}<span class="swatch-label">${color.name}</span></div><div class="size-row">${sizeButtons}</div><div class="card-actions"><button class="add-btn" type="button" ${sizeQty <= 0 ? "disabled" : ""} onclick="addToCart(${p.id})">${sizeQty <= 0 ? "Out of Stock" : `Add (${color.name} · ${activeSize})`}</button>${devBtns}</div></div></article>`;
   }).join("");
 }
 
-function openProductDetail(id) {
-  activeDetailProductId = id;
-  renderProductDetail(id);
-  closeOverlays();
-  activeDetailProductId = id;
-  detailModal.classList.add("show");
-  backdrop.classList.add("show");
-}
-
+function openProductDetail(id) { activeDetailProductId = id; renderProductDetail(id); closeOverlays(); activeDetailProductId = id; detailModal.classList.add("show"); backdrop.classList.add("show"); }
 function renderProductDetail(id) {
-  const prod = state.products.find(p => p.id === id);
-  if (!prod) return;
-  const cIdx = getColorIndex(prod);
-  const color = prod.colors[cIdx];
-  const activeSize = getSize(prod);
-  const sizeQty = color.stock?.[activeSize] || 0;
-
+  const prod = state.products.find(p => p.id === id); if (!prod) return;
+  const cIdx = getColorIndex(prod), color = prod.colors[cIdx], activeSize = getSize(prod), sizeQty = color.stock?.[activeSize] || 0;
   document.getElementById("detail-title").textContent = prod.name;
-
-  const swatches = prod.colors.map((c, idx) =>
-    `<button class="swatch-btn${idx === cIdx ? " active" : ""}" type="button" title="${c.name}" style="background:${c.hex};width:28px;height:28px" onclick="setColor(${prod.id},${idx})"></button>`
-  ).join("");
-
-  const sizeButtons = SIZES.map(sz => {
-    const qty = color.stock?.[sz] || 0;
-    return `<button class="size-btn${sz === activeSize ? " active" : ""}" type="button" ${qty <= 0 ? "disabled style='opacity:.35'" : `onclick="setSize(${prod.id},'${sz}')"`}>${sz} (${qty})</button>`;
-  }).join("");
-
+  const swatches = prod.colors.map((c, idx) => `<button class="swatch-btn${idx === cIdx ? " active" : ""}" type="button" title="${c.name}" style="background:${c.hex};width:28px;height:28px" onclick="setColor(${prod.id},${idx})"></button>`).join("");
+  const sizeButtons = SIZES.map(sz => { const qty = color.stock?.[sz] || 0; return `<button class="size-btn${sz === activeSize ? " active" : ""}" type="button" ${qty <= 0 ? "disabled style='opacity:.35'" : `onclick="setSize(${prod.id},'${sz}')"`}>${sz} (${qty})</button>`; }).join("");
   const similar = state.products.filter(p => p.id !== prod.id && p.category === prod.category).slice(0, 4);
-  const similarHtml = similar.length ? `
-    <div class="similar-wrap">
-      <h4 style="margin:14px 0 0;color:var(--brand);">منتجات مشابهة (${prod.category})</h4>
-      <div class="similar-grid">
-        ${similar.map(s => {
-          const sc = s.colors[0];
-          return `<div class="sim-card" onclick="openProductDetail(${s.id})">
-            ${sc?.img ? `<img src="${sc.img}" alt="${s.name}" onerror="this.remove()">` : `<div style="height:110px;background:var(--soft)"></div>`}
-            <div class="sim-b"><strong>${s.name}</strong><div style="color:var(--brand);font-weight:700">${s.price} EGP</div></div>
-          </div>`;
-        }).join("")}
-      </div>
-    </div>` : "";
-
-  document.getElementById("detail-body").innerHTML = `
-    <div class="detail-grid">
-      <div>${color.img ? `<img class="detail-img" src="${color.img}" alt="${prod.name}" onerror="this.remove()">` : `<div class="detail-img" style="display:grid;place-items:center;color:var(--muted)">${color.name}</div>`}</div>
-      <div style="display:flex;flex-direction:column;gap:12px;">
-        <span class="p-cat">${prod.category}</span>
-        <h3 style="margin:0;font-size:22px;">${prod.name}</h3>
-        <div style="font-size:20px;font-weight:800;color:var(--brand);">${prod.price} EGP</div>
-        <div class="swatch-row">${swatches}<span class="swatch-label">اللون: ${color.name}</span></div>
-        <div class="size-row">${sizeButtons}</div>
-        <button class="add-btn" type="button" ${sizeQty <= 0 ? "disabled" : ""} onclick="addToCart(${prod.id})">${sizeQty <= 0 ? "Out of Stock" : `Add to Cart (${color.name} · ${activeSize})`}</button>
-      </div>
-    </div>
-    ${similarHtml}
-  `;
+  const similarHtml = similar.length ? `<div class="similar-wrap"><h4 style="margin:14px 0 0;color:var(--brand);">منتجات مشابهة (${prod.category})</h4><div class="similar-grid">${similar.map(s => { const sc = s.colors[0]; return `<div class="sim-card" onclick="openProductDetail(${s.id})">${sc?.img ? `<img src="${sc.img}" alt="${s.name}" onerror="this.remove()">` : `<div style="height:110px;background:var(--soft)"></div>`}<div class="sim-b"><strong>${s.name}</strong><div style="color:var(--brand);font-weight:700">${s.price} EGP</div></div></div>`; }).join("")}</div></div>` : "";
+  document.getElementById("detail-body").innerHTML = `<div class="detail-grid"><div>${color.img ? `<img class="detail-img" src="${color.img}" alt="${prod.name}" onerror="this.remove()">` : `<div class="detail-img" style="display:grid;place-items:center;color:var(--muted)">${color.name}</div>`}</div><div style="display:flex;flex-direction:column;gap:12px;"><span class="p-cat">${prod.category}</span><h3 style="margin:0;font-size:22px;">${prod.name}</h3><div style="font-size:20px;font-weight:800;color:var(--brand);">${prod.price} EGP</div><div class="swatch-row">${swatches}<span class="swatch-label">اللون: ${color.name}</span></div><div class="size-row">${sizeButtons}</div><button class="add-btn" type="button" ${sizeQty <= 0 ? "disabled" : ""} onclick="addToCart(${prod.id})">${sizeQty <= 0 ? "Out of Stock" : `Add to Cart (${color.name} · ${activeSize})`}</button></div></div>${similarHtml}`;
 }
 
-/* Developer Color Editor */
+/* Developer Color Editor + Device Image Upload */
+function compressImageToDataUrl(file, maxSide = 900, quality = 0.82) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL("image/jpeg", quality));
+      };
+      img.onerror = reject;
+      img.src = String(reader.result || "");
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
 function renderColorEditor(colors) {
   const list = colors && colors.length ? colors : [{ name: "Black", hex: "#1c1430", img: "", stock: { M: 0, L: 0, XL: 0, "2XL": 0 } }];
   colorEditorList.innerHTML = list.map((c, i) => `
     <div class="color-editor-row" data-c-row="${i}">
       <div class="f-field"><label>Color Name</label><input class="c-name" type="text" value="${c.name}" required></div>
       <div class="f-field"><label>Hex</label><input class="c-hex" type="color" value="${/^#[0-9a-fA-F]{6}$/.test(c.hex) ? c.hex : "#4b2e7e"}"></div>
-      <div class="f-field"><label>Image URL</label><input class="c-img" type="text" value="${c.img || ""}" placeholder="bg2.jpg"></div>
+      <div class="f-field img-input-group">
+        <label>Image (Upload or URL)</label>
+        <div class="img-input-row">
+          <input class="c-img" type="text" value="${c.img || ""}" placeholder="bg2.jpg or https://...">
+          <label class="upload-mini-btn">Upload<input class="c-file" type="file" accept="image/*" hidden></label>
+        </div>
+        <div class="color-preview-strip">
+          <img class="color-preview-thumb" src="${c.img || ""}" alt="preview" onerror="this.style.visibility='hidden'" onload="this.style.visibility='visible'">
+          <span class="c-status">${c.img?.startsWith("data:") ? "Uploaded image ready" : (c.img ? c.img : "No image")}</span>
+        </div>
+      </div>
       <div class="f-field"><label>M</label><input class="c-M" type="number" min="0" value="${c.stock?.M ?? 0}"></div>
       <div class="f-field"><label>L</label><input class="c-L" type="number" min="0" value="${c.stock?.L ?? 0}"></div>
       <div class="f-field"><label>XL</label><input class="c-XL" type="number" min="0" value="${c.stock?.XL ?? 0}"></div>
@@ -918,126 +933,161 @@ function renderColorEditor(colors) {
       <button class="mini-btn del" type="button" style="height:36px" onclick="this.parentElement.remove()">X</button>
     </div>
   `).join("");
+
+  colorEditorList.querySelectorAll(".color-editor-row").forEach(row => {
+    const fileInput = row.querySelector(".c-file");
+    const imgInput = row.querySelector(".c-img");
+    const thumb = row.querySelector(".color-preview-thumb");
+    const status = row.querySelector(".c-status");
+    fileInput.onchange = async () => {
+      const f = fileInput.files?.[0];
+      if (!f) return;
+      try {
+        const dataUrl = await compressImageToDataUrl(f);
+        imgInput.value = dataUrl;
+        thumb.src = dataUrl;
+        thumb.style.visibility = "visible";
+        status.textContent = `Uploaded: ${f.name}`;
+      } catch {
+        status.textContent = "Failed to load image";
+      }
+    };
+    imgInput.oninput = () => {
+      thumb.src = imgInput.value.trim();
+      status.textContent = imgInput.value.trim() ? "URL set" : "No image";
+    };
+  });
+}
+
+function collectEditorColors() {
+  return Array.from(colorEditorList.querySelectorAll(".color-editor-row")).map((row, i) => ({
+    name: row.querySelector(".c-name").value.trim() || `Color ${i + 1}`,
+    hex: row.querySelector(".c-hex").value || "#4b2e7e",
+    img: row.querySelector(".c-img").value.trim(),
+    stock: normalizeStock({ M: row.querySelector(".c-M").value, L: row.querySelector(".c-L").value, XL: row.querySelector(".c-XL").value, "2XL": row.querySelector(".c-2XL").value })
+  }));
 }
 
 document.getElementById("add-color-row-btn").onclick = () => {
-  const current = Array.from(colorEditorList.querySelectorAll(".color-editor-row")).map(row => ({
-    name: row.querySelector(".c-name").value,
-    hex: row.querySelector(".c-hex").value,
-    img: row.querySelector(".c-img").value,
-    stock: { M: row.querySelector(".c-M").value, L: row.querySelector(".c-L").value, XL: row.querySelector(".c-XL").value, "2XL": row.querySelector(".c-2XL").value }
-  }));
+  const current = collectEditorColors();
   current.push({ name: "New Color", hex: "#4b2e7e", img: "", stock: { M: 0, L: 0, XL: 0, "2XL": 0 } });
   renderColorEditor(current);
 };
 
-function startEditProduct(id) {
-  if (!isDev) return;
-  const prod = state.products.find(p => p.id === id);
-  if (!prod) return;
-  editIdInput.value = String(prod.id);
-  pNameInput.value = prod.name;
-  pCategorySelect.value = cats.includes(prod.category) ? prod.category : cats[0];
-  pPriceInput.value = String(prod.price);
-  renderColorEditor(prod.colors);
-  formTitle.textContent = `Edit Product #${prod.id}`;
-  cancelEditBtn.style.display = "inline-block";
-  document.getElementById("product-form-section").scrollIntoView({ behavior: "smooth" });
+function openDrawerDevPanel(panelId) {
+  const btn = document.querySelector(`.drawer-dev-btn[data-panel="${panelId}"]`);
+  const wrap = document.getElementById(panelId);
+  const panel = wrap?.firstElementChild;
+  if (panel && !panel.classList.contains("open")) {
+    panel.classList.add("open");
+    if (btn) {
+      btn.classList.add("active");
+      const sp = btn.querySelector("span");
+      if (sp) sp.textContent = "-";
+    }
+  }
 }
 
-function resetProductForm() {
-  editIdInput.value = "";
-  productForm.reset();
-  renderColorEditor([{ name: "Black", hex: "#1c1430", img: "", stock: { M: 0, L: 0, XL: 0, "2XL": 0 } }]);
-  formTitle.textContent = "Add New Product, Colors & Stock";
-  cancelEditBtn.style.display = "none";
+function startEditProduct(id) {
+  if (!isDev) return;
+  const prod = state.products.find(p => p.id === id); if (!prod) return;
+  editIdInput.value = String(prod.id); pNameInput.value = prod.name; pCategorySelect.value = cats.includes(prod.category) ? prod.category : cats[0]; pPriceInput.value = String(prod.price);
+  renderColorEditor(prod.colors); formTitle.textContent = `Edit Product #${prod.id}`; cancelEditBtn.style.display = "inline-block";
+  closeOverlays();
+  menu.classList.add("show");
+  backdrop.classList.add("show");
+  openDrawerDevPanel("panel-product");
+  document.getElementById("product-form-section").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+function resetProductForm() { editIdInput.value = ""; productForm.reset(); renderColorEditor([{ name: "Black", hex: "#1c1430", img: "", stock: { M: 0, L: 0, XL: 0, "2XL": 0 } }]); formTitle.textContent = "Add New Product, Colors & Stock"; cancelEditBtn.style.display = "none"; }
+const confirmModal = document.getElementById("confirm-modal");
+const confirmMsgEl = document.getElementById("confirm-msg");
+const confirmOkBtn = document.getElementById("confirm-ok-btn");
+const confirmCancelBtn = document.getElementById("confirm-cancel-btn");
+const confirmCloseBtn = document.getElementById("confirm-close");
+let pendingDeleteId = null;
+
+function executeDeleteProduct(id) {
+  if (!isDev) return;
+  const prod = state.products.find(p => p.id === id);
+  const label = prod ? `"${prod.name}" (#${prod.id})` : `#${id}`;
+  state.products = state.products.filter(p => p.id !== id);
+  state.cart = state.cart.filter(ci => ci.id !== id);
+  const wasEditing = editIdInput.value === String(id);
+  if (wasEditing) resetProductForm();
+  save();
+  formMsg.textContent = `Deleted ${label}`;
+  if (wasEditing) {
+    closeOverlays();
+    menu.classList.add("show");
+    backdrop.classList.add("show");
+    openDrawerDevPanel("panel-product");
+  }
 }
 
 function deleteProduct(id) {
   if (!isDev) return;
-  state.products = state.products.filter(p => p.id !== id);
-  state.cart = state.cart.filter(ci => ci.id !== id);
-  if (editIdInput.value === String(id)) resetProductForm();
-  save();
+  const prod = state.products.find(p => p.id === id);
+  const label = prod ? `"${prod.name}" (#${prod.id})` : `#${id}`;
+  pendingDeleteId = id;
+  confirmMsgEl.textContent = `هل أنت متأكد من حذف المنتج ${label}؟ لا يمكن التراجع عن هذا الإجراء.`;
+  closeOverlays();
+  confirmModal.classList.add("show");
+  backdrop.classList.add("show");
 }
 
-productForm.onsubmit = e => {
-  e.preventDefault();
-  if (!isDev) return;
-  const rows = Array.from(colorEditorList.querySelectorAll(".color-editor-row"));
-  const colors = rows.map((row, i) => ({
-    name: row.querySelector(".c-name").value.trim() || `Color ${i + 1}`,
-    hex: row.querySelector(".c-hex").value || "#4b2e7e",
-    img: row.querySelector(".c-img").value.trim(),
-    stock: normalizeStock({
-      M: row.querySelector(".c-M").value,
-      L: row.querySelector(".c-L").value,
-      XL: row.querySelector(".c-XL").value,
-      "2XL": row.querySelector(".c-2XL").value
-    })
-  }));
-  const payload = {
-    name: pNameInput.value.trim(),
-    category: pCategorySelect.value,
-    price: Math.max(0, Number(pPriceInput.value) || 0),
-    colors: colors.length ? colors : [{ name: "Default", hex: "#4b2e7e", img: "", stock: normalizeStock({}) }]
-  };
-  if (editIdInput.value) {
-    const id = Number(editIdInput.value);
-    const idx = state.products.findIndex(p => p.id === id);
-    if (idx !== -1) state.products[idx] = { ...state.products[idx], ...payload };
-    formMsg.textContent = `Updated #${id}`;
-  } else {
-    const nextId = state.products.reduce((m, p) => Math.max(m, Number(p.id) || 0), 0) + 1;
-    state.products.push({ id: nextId, ...payload });
-    formMsg.textContent = `Added #${nextId}`;
+function closeConfirmModal() {
+  pendingDeleteId = null;
+  confirmModal.classList.remove("show");
+  backdrop.classList.remove("show");
+}
+
+confirmOkBtn.onclick = () => {
+  const id = pendingDeleteId;
+  closeConfirmModal();
+  if (id != null) executeDeleteProduct(id);
+};
+confirmCancelBtn.onclick = closeConfirmModal;
+confirmCloseBtn.onclick = closeConfirmModal;
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && confirmModal.classList.contains("show")) {
+    closeConfirmModal();
   }
-  resetProductForm();
-  save();
+});
+
+productForm.onsubmit = e => {
+  e.preventDefault(); if (!isDev) return;
+  const colors = collectEditorColors();
+  const payload = { name: pNameInput.value.trim(), category: pCategorySelect.value, price: Math.max(0, Number(pPriceInput.value) || 0), colors: colors.length ? colors : [{ name: "Default", hex: "#4b2e7e", img: "", stock: normalizeStock({}) }] };
+  if (editIdInput.value) { const id = Number(editIdInput.value); const idx = state.products.findIndex(p => p.id === id); if (idx !== -1) state.products[idx] = { ...state.products[idx], ...payload }; formMsg.textContent = `Updated #${id}`; }
+  else { const nextId = state.products.reduce((m, p) => Math.max(m, Number(p.id) || 0), 0) + 1; state.products.push({ id: nextId, ...payload }); formMsg.textContent = `Added #${nextId}`; }
+  resetProductForm(); save();
 };
 cancelEditBtn.onclick = resetProductForm;
 
-/* Cart */
+/* Cart & Orders */
 function addToCart(id) {
-  const prod = state.products.find(p => p.id === id);
-  if (!prod) return;
-  const color = getActiveColor(prod);
-  const size = getSize(prod);
-  const avail = color.stock?.[size] || 0;
-  if (avail <= 0) return;
+  const prod = state.products.find(p => p.id === id); if (!prod) return;
+  const color = getActiveColor(prod), size = getSize(prod), avail = color.stock?.[size] || 0; if (avail <= 0) return;
   const existing = state.cart.find(i => i.id === id && i.colorName === color.name && i.size === size);
   if ((existing?.qty || 0) + 1 > avail) return;
-  if (existing) existing.qty += 1;
-  else state.cart.push({ id: prod.id, name: prod.name, price: prod.price, img: color.img, colorName: color.name, colorHex: color.hex, size, qty: 1 });
+  if (existing) existing.qty += 1; else state.cart.push({ id: prod.id, name: prod.name, price: prod.price, img: color.img, colorName: color.name, colorHex: color.hex, size, qty: 1 });
   save();
 }
-
 function changeQty(id, colorName, size, delta) {
-  const prod = state.products.find(p => p.id === id);
-  const color = prod?.colors.find(c => c.name === colorName) || prod?.colors[0];
-  const item = state.cart.find(i => i.id === id && i.colorName === colorName && i.size === size);
-  if (!item) return;
-  const maxQty = color?.stock?.[size] ?? item.qty;
-  const nextQty = item.qty + delta;
-  if (nextQty > maxQty) return;
-  if (nextQty <= 0) state.cart = state.cart.filter(i => !(i.id === id && i.colorName === colorName && i.size === size));
-  else item.qty = nextQty;
+  const prod = state.products.find(p => p.id === id), color = prod?.colors.find(c => c.name === colorName) || prod?.colors[0];
+  const item = state.cart.find(i => i.id === id && i.colorName === colorName && i.size === size); if (!item) return;
+  const nextQty = item.qty + delta; if (nextQty > (color?.stock?.[size] ?? item.qty)) return;
+  if (nextQty <= 0) state.cart = state.cart.filter(i => !(i.id === id && i.colorName === colorName && i.size === size)); else item.qty = nextQty;
   save();
 }
-
 function calcCartTotals() {
-  const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
-  const code = (state.promoCode || "").trim().toUpperCase();
-  const rule = PROMO_CODES[code];
-  let discount = 0;
-  if (rule && subtotal > 0) discount = rule.type === "percent" ? Math.round((subtotal * rule.value) / 100) : Math.min(subtotal, rule.value);
-  const shipping = subtotal > 0 ? SHIPPING_FEE : 0;
-  const itemsAfterDiscount = Math.max(0, subtotal - discount);
+  const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0), code = (state.promoCode || "").trim().toUpperCase(), rule = PROMO_CODES[code];
+  const discount = rule && subtotal > 0 ? (rule.type === "percent" ? Math.round((subtotal * rule.value) / 100) : Math.min(subtotal, rule.value)) : 0;
+  const shipping = subtotal > 0 ? SHIPPING_FEE : 0, itemsAfterDiscount = Math.max(0, subtotal - discount);
   return { subtotal, discount, shipping, total: itemsAfterDiscount + shipping, dueOnDelivery: state.paymentMethod === "COD" ? itemsAfterDiscount : 0, validCode: rule ? code : "" };
 }
-
 function getTransferNumber(method) { return method === "Vodafone Cash" ? VODAFONE_CASH_NUMBER : INSTAPAY_NUMBER; }
-
 function renderPaymentMethod() {
   document.querySelectorAll(".pay-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.pay === state.paymentMethod));
   const disabledAttr = state.cart.length === 0 ? "disabled" : "";
@@ -1047,122 +1097,44 @@ function renderPaymentMethod() {
   } else if (state.paymentMethod === "COD") {
     const shipNum = getTransferNumber(state.shippingMethod);
     payInfo.innerHTML = `<div style="direction:rtl;text-align:right;font-weight:700;">مصاريف الشحن (${SHIPPING_FEE} ج.م) تُحوّل مقدمًا، والباقي عند الاستلام:</div><div class="ship-method-row"><button class="ship-chip${state.shippingMethod === "InstaPay" ? " active" : ""}" type="button" onclick="setShippingMethod('InstaPay')">شحن InstaPay</button><button class="ship-chip${state.shippingMethod === "Vodafone Cash" ? " active" : ""}" type="button" onclick="setShippingMethod('Vodafone Cash')">شحن Vodafone Cash</button></div><div class="pay-copy-row"><span>رقم تحويل الشحن: <strong>${shipNum}</strong></span><button class="copy-btn" type="button" onclick="copyPaymentRef('${shipNum}')">نسخ الرقم</button></div><button class="wa-screen-btn" type="button" ${disabledAttr} onclick="placeOrder(true)">حوّلت الشحن؟ تأكيد الطلب + إرسال السكرين لواتساب</button>`;
-  } else {
-    payInfo.innerHTML = `<div class="card-fields"><input class="full" type="text" placeholder="Card number (demo)"><input type="text" placeholder="MM/YY"><input type="password" placeholder="CVV"></div>`;
-  }
+  } else payInfo.innerHTML = `<div class="card-fields"><input class="full" type="text" placeholder="Card number (demo)"><input type="text" placeholder="MM/YY"><input type="password" placeholder="CVV"></div>`;
 }
-
 function setShippingMethod(method) { state.shippingMethod = method; save(); }
 function copyPaymentRef(text) { navigator.clipboard?.writeText?.(text).catch(() => {}); promoMsg.textContent = `تم نسخ الرقم: ${text}`; }
-
 function renderCart() {
-  const container = document.getElementById("cart-items");
-  const count = state.cart.reduce((s, i) => s + i.qty, 0);
-  const { subtotal, discount, shipping, total, dueOnDelivery, validCode } = calcCartTotals();
-  custNameInput.value = state.customer.name || "";
-  custPhoneInput.value = state.customer.phone || "";
-  custAddressInput.value = state.customer.address || "";
-  document.getElementById("cart-count").textContent = count;
-  document.getElementById("cart-subtotal").textContent = subtotal + " EGP";
-  document.getElementById("cart-discount").textContent = "-" + discount + " EGP";
-  document.getElementById("cart-shipping").textContent = shipping + " EGP";
+  const container = document.getElementById("cart-items"), count = state.cart.reduce((s, i) => s + i.qty, 0), { subtotal, discount, shipping, total, dueOnDelivery, validCode } = calcCartTotals();
+  custNameInput.value = state.customer.name || ""; custPhoneInput.value = state.customer.phone || ""; custAddressInput.value = state.customer.address || "";
+  document.getElementById("cart-count").textContent = count; document.getElementById("cart-subtotal").textContent = subtotal + " EGP"; document.getElementById("cart-discount").textContent = "-" + discount + " EGP"; document.getElementById("cart-shipping").textContent = shipping + " EGP";
   document.getElementById("cart-total-label").textContent = state.paymentMethod === "COD" && subtotal > 0 ? "Total (COD)" : "Total";
   document.getElementById("cart-total").textContent = state.paymentMethod === "COD" && subtotal > 0 ? `${total} EGP (شحن ${shipping} + استلام ${dueOnDelivery})` : total + " EGP";
-  const hasItems = state.cart.length > 0;
-  checkoutBtn.disabled = payNowBtn.disabled = whatsappBtn.disabled = !hasItems;
-  promoInput.value = state.promoCode || "";
-  promoMsg.textContent = validCode ? `Applied ${validCode} (-${discount} EGP)` : (state.promoCode ? "Invalid promo code" : "");
+  const hasItems = state.cart.length > 0; checkoutBtn.disabled = payNowBtn.disabled = whatsappBtn.disabled = !hasItems;
+  promoInput.value = state.promoCode || ""; promoMsg.textContent = validCode ? `Applied ${validCode} (-${discount} EGP)` : (state.promoCode ? "Invalid promo code" : "");
   renderPaymentMethod();
   if (!hasItems) { container.innerHTML = '<p style="color:var(--muted);margin:0;">Your cart is empty.</p>'; return; }
-  container.innerHTML = state.cart.map(i => `
-    <div class="cart-item">
-      <div style="width:60px;height:60px;border-radius:8px;background:var(--soft);overflow:hidden;">${i.img ? `<img src="${i.img}" alt="${i.name}" onerror="this.remove()">` : ""}</div>
-      <div>
-        <div style="font-weight:700;font-size:14px;">${i.name} <span class="size-chip">${i.colorName || ""} · ${i.size}</span></div>
-        <div style="color:var(--brand);font-weight:700;font-size:13px;">${i.price} EGP</div>
-        <div class="qty-box">
-          <button type="button" onclick="changeQty(${i.id},'${i.colorName || ""}','${i.size}',-1)">-</button>
-          <span>${i.qty}</span>
-          <button type="button" onclick="changeQty(${i.id},'${i.colorName || ""}','${i.size}',1)">+</button>
-        </div>
-      </div>
-      <button class="remove-btn" type="button" onclick="changeQty(${i.id},'${i.colorName || ""}','${i.size}',-999)">Remove</button>
-    </div>
-  `).join("");
+  container.innerHTML = state.cart.map(i => `<div class="cart-item"><div style="width:60px;height:60px;border-radius:8px;background:var(--soft);overflow:hidden;">${i.img ? `<img src="${i.img}" alt="${i.name}" onerror="this.remove()">` : ""}</div><div><div style="font-weight:700;font-size:14px;">${i.name} <span class="size-chip">${i.colorName || ""} · ${i.size}</span></div><div style="color:var(--brand);font-weight:700;font-size:13px;">${i.price} EGP</div><div class="qty-box"><button type="button" onclick="changeQty(${i.id},'${i.colorName || ""}','${i.size}',-1)">-</button><span>${i.qty}</span><button type="button" onclick="changeQty(${i.id},'${i.colorName || ""}','${i.size}',1)">+</button></div></div><button class="remove-btn" type="button" onclick="changeQty(${i.id},'${i.colorName || ""}','${i.size}',-999)">Remove</button></div>`).join("");
 }
-
-[custNameInput, custPhoneInput, custAddressInput].forEach(el => {
-  el.oninput = () => {
-    state.customer = { name: custNameInput.value, phone: custPhoneInput.value, address: custAddressInput.value };
-    localStorage.setItem("moov_v16_state", JSON.stringify(state));
-  };
-});
+[custNameInput, custPhoneInput, custAddressInput].forEach(el => { el.oninput = () => { state.customer = { name: custNameInput.value, phone: custPhoneInput.value, address: custAddressInput.value }; localStorage.setItem("moov_v17_state", JSON.stringify(state)); }; });
 document.querySelectorAll(".pay-btn").forEach(btn => { btn.onclick = () => { state.paymentMethod = btn.dataset.pay; save(); }; });
 document.getElementById("apply-promo-btn").onclick = () => { state.promoCode = promoInput.value.trim().toUpperCase(); save(); };
-
-function buildWhatsAppMessage(order, isShippingTransferNotice) {
-  const lines = [
-    isShippingTransferNotice ? `تحويل مصاريف الشحن - MOOV Order #${order.id}` : `MOOV Order #${order.id}`,
-    `الاسم: ${order.customer || "Guest"}`, `الموبايل: ${order.customerPhone || ""}`, `العنوان: ${order.customerAddress || ""}`,
-    `طريقة الدفع: ${order.paymentMethod || "InstaPay"}`,
-    ...(order.items || []).map(it => `- ${it.name} [${it.colorName || ""} · ${it.size}] x${it.qty} (${it.price * it.qty} EGP)`),
-    `Total: ${order.total} EGP`, `مرفق سكرين التحويل.`
-  ];
+function buildWhatsAppMessage(order, notice) {
+  const lines = [notice ? `تحويل مصاريف الشحن - MOOV Order #${order.id}` : `MOOV Order #${order.id}`, `الاسم: ${order.customer || "Guest"}`, `الموبايل: ${order.customerPhone || ""}`, `العنوان: ${order.customerAddress || ""}`, `طريقة الدفع: ${order.paymentMethod || "InstaPay"}`, ...(order.items || []).map(it => `- ${it.name} [${it.colorName || ""} · ${it.size}] x${it.qty} (${it.price * it.qty} EGP)`), `Total: ${order.total} EGP`, `مرفق سكرين التحويل.`];
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
 }
-
-function sendOrderWhatsApp(orderId, notice) {
-  const order = state.orders.find(o => String(o.id) === String(orderId));
-  if (order) window.open(buildWhatsAppMessage(order, notice), "_blank", "noopener,noreferrer");
-}
-
-function markShippingTransferred(orderId) {
-  const order = state.orders.find(o => String(o.id) === String(orderId));
-  if (!order) return;
-  order.shippingPaid = true;
-  save();
-  sendOrderWhatsApp(order.id, true);
-}
-
+function sendOrderWhatsApp(orderId, notice) { const order = state.orders.find(o => String(o.id) === String(orderId)); if (order) window.open(buildWhatsAppMessage(order, notice), "_blank", "noopener,noreferrer"); }
 function updateOrderStatus(orderId, newStatus) {
-  if (!isDev) return;
-  const order = state.orders.find(o => String(o.id) === String(orderId));
-  if (!order || order.status === newStatus) return;
-  const oldStatus = order.status || "Processing";
-  const items = order.items || [];
-  if (oldStatus !== "Cancelled" && newStatus === "Cancelled") {
-    items.forEach(it => {
-      const prod = state.products.find(p => p.id === it.productId || p.name === it.name);
-      const col = prod?.colors.find(c => c.name === it.colorName) || prod?.colors[0];
-      if (col?.stock && SIZES.includes(it.size)) col.stock[it.size] = (col.stock[it.size] || 0) + (Number(it.qty) || 0);
-    });
-  } else if (oldStatus === "Cancelled" && newStatus !== "Cancelled") {
-    items.forEach(it => {
-      const prod = state.products.find(p => p.id === it.productId || p.name === it.name);
-      const col = prod?.colors.find(c => c.name === it.colorName) || prod?.colors[0];
-      if (col?.stock && SIZES.includes(it.size)) col.stock[it.size] = Math.max(0, (col.stock[it.size] || 0) - (Number(it.qty) || 0));
-    });
-  }
-  order.status = newStatus;
-  orderMsg.textContent = `Order #${order.id} updated to ${newStatus}.`;
-  save();
+  if (!isDev) return; const order = state.orders.find(o => String(o.id) === String(orderId)); if (!order || order.status === newStatus) return;
+  const oldStatus = order.status || "Processing", items = order.items || [];
+  if (oldStatus !== "Cancelled" && newStatus === "Cancelled") items.forEach(it => { const prod = state.products.find(p => p.id === it.productId || p.name === it.name); const col = prod?.colors.find(c => c.name === it.colorName) || prod?.colors[0]; if (col?.stock && SIZES.includes(it.size)) col.stock[it.size] = (col.stock[it.size] || 0) + (Number(it.qty) || 0); });
+  else if (oldStatus === "Cancelled" && newStatus !== "Cancelled") items.forEach(it => { const prod = state.products.find(p => p.id === it.productId || p.name === it.name); const col = prod?.colors.find(c => c.name === it.colorName) || prod?.colors[0]; if (col?.stock && SIZES.includes(it.size)) col.stock[it.size] = Math.max(0, (col.stock[it.size] || 0) - (Number(it.qty) || 0)); });
+  order.status = newStatus; orderMsg.textContent = `Order #${order.id} updated to ${newStatus}.`; save();
 }
-
 function renderAuthAndOrders() {
   document.getElementById("account-pill").textContent = state.user ? state.user.label : "Guest";
-  document.getElementById("auth-logged-out").style.display = state.user ? "none" : "flex";
-  document.getElementById("auth-logged-in").style.display = state.user ? "flex" : "none";
+  document.getElementById("auth-logged-out").style.display = state.user ? "none" : "flex"; document.getElementById("auth-logged-in").style.display = state.user ? "flex" : "none";
   if (state.user) document.getElementById("auth-summary").textContent = "Signed in as " + state.user.label;
-
-  const ordersEl = document.getElementById("orders-list");
-  exportOrdersCsvBtn.disabled = state.orders.length === 0;
-  ordersEl.innerHTML = state.orders.length ? state.orders.map(o => {
-    const itemsTxt = (o.items || []).map(it => `${it.name} (${it.colorName || ""} · ${it.size} x${it.qty})`).join(", ");
-    const opts = ORDER_STATUSES.map(st => `<option value="${st}"${(o.status || "Processing") === st ? " selected" : ""}>${st}</option>`).join("");
-    return `<div class="order-row"><div class="order-meta"><strong>#${o.id}</strong> — ${o.total} EGP • ${o.paymentMethod} (${o.customer || "Guest"} | ${o.customerPhone || ""}) — ${itemsTxt}</div><div class="order-actions"><button class="order-wa-btn" type="button" onclick="sendOrderWhatsApp('${o.id}',false)">واتساب</button><select class="order-status-select${o.status === "Cancelled" ? " cancelled" : ""}" onchange="updateOrderStatus('${o.id}',this.value)">${opts}</select></div></div>`;
-  }).join("") : "<p>No orders placed yet.</p>";
+  const ordersEl = document.getElementById("orders-list"); exportOrdersCsvBtn.disabled = state.orders.length === 0;
+  ordersEl.innerHTML = state.orders.length ? state.orders.map(o => `<div class="order-row"><div class="order-meta"><strong>#${o.id}</strong> — ${o.total} EGP • ${o.paymentMethod} (${o.customer || "Guest"} | ${o.customerPhone || ""}) — ${(o.items || []).map(it => `${it.name} (${it.colorName || ""} · ${it.size} x${it.qty})`).join(", ")}</div><div class="order-actions"><button class="order-wa-btn" type="button" onclick="sendOrderWhatsApp('${o.id}',false)">واتساب</button><select class="order-status-select${o.status === "Cancelled" ? " cancelled" : ""}" onchange="updateOrderStatus('${o.id}',this.value)">${ORDER_STATUSES.map(st => `<option value="${st}"${(o.status || "Processing") === st ? " selected" : ""}>${st}</option>`).join("")}</select></div></div>`).join("") : "<p>No orders placed yet.</p>";
 }
-
 function csvEscape(v) { return `"${String(v ?? "").replace(/"/g, '""')}"`; }
 exportOrdersCsvBtn.onclick = () => {
   if (!isDev || !state.orders.length) return;
@@ -1171,91 +1143,52 @@ exportOrdersCsvBtn.onclick = () => {
   const blob = new Blob(["\uFEFF" + [header.map(csvEscape).join(","), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "moov-orders.csv"; a.click();
 };
-
-function renderAll() {
-  applyDevMode(); renderCategories(); renderSizeFilterBar(); renderProducts(); renderCart(); renderAuthAndOrders();
-  catalogJson.value = JSON.stringify(state.products, null, 2);
-}
-
+function renderAll() { applyDevMode(); initHero(); renderHeroMediaEditor(); renderCategories(); renderSizeFilterBar(); renderProducts(); renderCart(); renderAuthAndOrders(); catalogJson.value = JSON.stringify(state.products, null, 2); }
 document.getElementById("load-json-btn").onclick = () => { if (isDev) catalogJson.value = JSON.stringify(state.products, null, 2); };
-document.getElementById("download-json-btn").onclick = () => {
-  if (!isDev) return;
-  const blob = new Blob([JSON.stringify(state.products, null, 2)], { type: "application/json" });
-  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "moov-products.json"; a.click();
-};
-document.getElementById("upload-json-input").onchange = e => {
-  const f = e.target.files?.[0]; if (!f || !isDev) return;
-  const r = new FileReader(); r.onload = () => { catalogJson.value = String(r.result || ""); }; r.readAsText(f);
-};
-document.getElementById("apply-json-btn").onclick = () => {
-  if (!isDev) return;
-  try {
-    const parsed = JSON.parse(catalogJson.value.trim());
-    if (!Array.isArray(parsed)) throw new Error("Must be array");
-    state.products = normalizeProducts(parsed); resetProductForm(); save(); catalogMsg.textContent = "Applied JSON.";
-  } catch (err) { catalogMsg.textContent = "Invalid JSON: " + err.message; }
-};
-
+document.getElementById("download-json-btn").onclick = () => { if (!isDev) return; const blob = new Blob([JSON.stringify(state.products, null, 2)], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "moov-products.json"; a.click(); };
+document.getElementById("upload-json-input").onchange = e => { const f = e.target.files?.[0]; if (!f || !isDev) return; const r = new FileReader(); r.onload = () => { catalogJson.value = String(r.result || ""); }; r.readAsText(f); };
+document.getElementById("apply-json-btn").onclick = () => { if (!isDev) return; try { const parsed = JSON.parse(catalogJson.value.trim()); if (!Array.isArray(parsed)) throw new Error("Must be array"); state.products = normalizeProducts(parsed); resetProductForm(); save(); catalogMsg.textContent = "Applied JSON."; } catch (err) { catalogMsg.textContent = "Invalid JSON: " + err.message; } };
 document.getElementById("open").onclick = () => { closeOverlays(); menu.classList.add("show"); backdrop.classList.add("show"); };
 document.getElementById("close").onclick = closeOverlays;
 document.getElementById("cart-open").onclick = () => { closeOverlays(); cartDrawer.classList.add("show"); backdrop.classList.add("show"); };
-document.getElementById("cart-close").onclick = closeOverlays;
-document.getElementById("detail-close").onclick = closeOverlays;
-document.getElementById("continue-shopping-btn").onclick = closeOverlays;
+document.getElementById("cart-close").onclick = closeOverlays; document.getElementById("detail-close").onclick = closeOverlays; document.getElementById("continue-shopping-btn").onclick = closeOverlays;
 payNowBtn.onclick = () => paymentSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
 document.getElementById("auth-open").onclick = () => { closeOverlays(); authModal.classList.add("show"); backdrop.classList.add("show"); };
-document.getElementById("auth-close").onclick = closeOverlays;
-backdrop.onclick = closeOverlays;
-
-searchInput.oninput = () => { state.search = searchInput.value; localStorage.setItem("moov_v16_state", JSON.stringify(state)); renderProducts(); };
+document.getElementById("auth-close").onclick = closeOverlays; backdrop.onclick = closeOverlays;
+searchInput.oninput = () => { state.search = searchInput.value; localStorage.setItem("moov_v17_state", JSON.stringify(state)); renderProducts(); };
 clearSearchBtn.onclick = () => { state.search = ""; save(); };
 document.getElementById("shop-now-cta").onclick = () => title.scrollIntoView({ behavior: "smooth" });
 resetBtn.onclick = () => { state.category = null; state.sizeFilter = null; save(); };
-
-function validateCustomerInfo() {
-  const name = custNameInput.value.trim(), phone = custPhoneInput.value.trim(), address = custAddressInput.value.trim();
-  if (!name || !phone || !address) { promoMsg.textContent = "من فضلك اكتب اسم العميل ورقم الموبايل والعنوان التفصيلي."; return null; }
-  state.customer = { name, phone, address };
-  return { name, phone, address };
-}
-
+function validateCustomerInfo() { const name = custNameInput.value.trim(), phone = custPhoneInput.value.trim(), address = custAddressInput.value.trim(); if (!name || !phone || !address) { promoMsg.textContent = "من فضلك اكتب اسم العميل ورقم الموبايل والعنوان التفصيلي."; return null; } state.customer = { name, phone, address }; return { name, phone, address }; }
 function placeOrder(shippingPaidNotice) {
-  if (!state.cart.length) return;
-  const cust = validateCustomerInfo(); if (!cust) return;
+  if (!state.cart.length) return; const cust = validateCustomerInfo(); if (!cust) return;
   let subtotal = 0; const boughtItems = [];
-  state.cart.forEach(item => {
-    const prod = state.products.find(p => p.id === item.id);
-    const col = prod?.colors.find(c => c.name === item.colorName) || prod?.colors[0];
-    const avail = col?.stock?.[item.size] || 0;
-    const buyQty = Math.min(item.qty, avail);
-    if (col && buyQty > 0) {
-      col.stock[item.size] = avail - buyQty;
-      subtotal += item.price * buyQty;
-      boughtItems.push({ productId: prod.id, name: item.name, colorName: col.name, size: item.size, qty: buyQty, price: item.price });
-    }
-  });
+  state.cart.forEach(item => { const prod = state.products.find(p => p.id === item.id); const col = prod?.colors.find(c => c.name === item.colorName) || prod?.colors[0]; const avail = col?.stock?.[item.size] || 0; const buyQty = Math.min(item.qty, avail); if (col && buyQty > 0) { col.stock[item.size] = avail - buyQty; subtotal += item.price * buyQty; boughtItems.push({ productId: prod.id, name: item.name, colorName: col.name, size: item.size, qty: buyQty, price: item.price }); } });
   if (!boughtItems.length) return;
-  const { discount, shipping, total, dueOnDelivery, validCode } = calcCartTotals();
-  const orderId = Date.now().toString().slice(-5);
-  const newOrder = {
-    id: orderId, date: new Date().toISOString().slice(0, 10), customer: cust.name, customerPhone: cust.phone, customerAddress: cust.address,
-    paymentMethod: state.paymentMethod, shippingFee: shipping, shippingMethod: state.shippingMethod, shippingPaid: Boolean(shippingPaidNotice),
-    dueOnDelivery, subtotal, promoCode: validCode, discount, total, status: "Processing", items: boughtItems
-  };
-  state.orders.unshift(newOrder); state.cart = []; state.promoCode = "";
-  save(); closeOverlays();
+  const { discount, shipping, total, dueOnDelivery, validCode } = calcCartTotals(), orderId = Date.now().toString().slice(-5);
+  const newOrder = { id: orderId, date: new Date().toISOString().slice(0, 10), customer: cust.name, customerPhone: cust.phone, customerAddress: cust.address, paymentMethod: state.paymentMethod, shippingFee: shipping, shippingMethod: state.shippingMethod, shippingPaid: Boolean(shippingPaidNotice), dueOnDelivery, subtotal, promoCode: validCode, discount, total, status: "Processing", items: boughtItems };
+  state.orders.unshift(newOrder); state.cart = []; state.promoCode = ""; save(); closeOverlays();
   window.open(buildWhatsAppMessage(newOrder, Boolean(shippingPaidNotice)), "_blank", "noopener,noreferrer");
 }
-
-checkoutBtn.onclick = () => placeOrder(false);
-whatsappBtn.onclick = () => placeOrder(true);
-
+checkoutBtn.onclick = () => placeOrder(false); whatsappBtn.onclick = () => placeOrder(true);
 const tabLogin = document.getElementById("tab-login"), tabRegister = document.getElementById("tab-register"), nameField = document.getElementById("name-field"), authSubmit = document.getElementById("auth-submit");
 tabLogin.onclick = () => { authMode = "login"; tabLogin.classList.add("active"); tabRegister.classList.remove("active"); nameField.style.display = "none"; authSubmit.textContent = "Sign In"; };
 tabRegister.onclick = () => { authMode = "register"; tabRegister.classList.add("active"); tabLogin.classList.remove("active"); nameField.style.display = "flex"; authSubmit.textContent = "Create Account"; };
 document.getElementById("auth-form").onsubmit = e => { e.preventDefault(); state.user = { label: document.getElementById("auth-name").value.trim() || document.getElementById("auth-email").value.trim() || "Member" }; save(); closeOverlays(); };
 document.querySelectorAll("[data-oauth]").forEach(btn => { btn.onclick = () => { state.user = { label: btn.dataset.oauth + " User" }; save(); closeOverlays(); }; });
 document.getElementById("logout-btn").onclick = () => { state.user = null; save(); closeOverlays(); };
+
+
+document.querySelectorAll(".drawer-dev-btn").forEach(btn => {
+  btn.onclick = () => {
+    const wrap = document.getElementById(btn.dataset.panel);
+    const panel = wrap?.firstElementChild;
+    if (!panel) return;
+    const isOpen = panel.classList.toggle("open");
+    btn.classList.toggle("active", isOpen);
+    btn.querySelector("span").textContent = isOpen ? "-" : "+";
+  };
+});
 
 initCategorySelect(); initHero(); resetProductForm(); applyDevMode(); renderAll();
 </script>
