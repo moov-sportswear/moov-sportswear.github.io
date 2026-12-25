@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MOOV | Men's Sportswear</title>
 <style>
-body{margin:0;font-family:Arial,sans-serif;color:#1c1430}
+body{margin:0;font-family:Arial,sans-serif;color:#1c1430;background:#fff}
 nav{position:sticky;top:0;z-index:2;background:#fff;height:68px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #eee}
 #open{position:absolute;right:12px;top:12px;font-size:28px;border:0;background:none;color:#4b2e7e}
+#adminBtn{position:absolute;left:12px;top:16px;border:1px solid #4b2e7e;border-radius:10px;background:#f3eefb;color:#4b2e7e;padding:8px 12px;font-weight:bold;cursor:pointer}
 #menu{position:fixed;top:0;right:0;bottom:0;width:80%;max-width:320px;background:#fff;z-index:3;overflow-y:auto;transform:translateX(100%);visibility:hidden;transition:.3s;box-shadow:-4px 0 20px #0004}
 #menu.show{transform:none;visibility:visible}
 #menu button{display:block;width:100%;text-align:left;padding:15px 20px;border:0;border-bottom:1px solid #eee;background:none;font-size:16px;color:#1c1430}
@@ -19,13 +20,26 @@ header{position:relative;aspect-ratio:1080/1600;max-height:88vh;width:100%;color
 .shop{display:inline-flex;gap:60px;margin-top:16px;padding:16px 22px;background:#fff;color:#1c1430;font-weight:bold;text-decoration:none;outline:1px solid #fff;outline-offset:5px;margin-right:5px}
 h1{font-size:36px;margin:0;line-height:1.1;text-shadow:0 2px 8px #0008}
 h2{padding:0 16px;scroll-margin-top:80px}
-#list{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px 40px}
-#list button{min-height:120px;border:0;border-radius:16px;background:#f3eefb;color:#4b2e7e;font-size:16px;font-weight:bold;padding:12px}
+#list{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px 24px}
+#list button{min-height:120px;border:0;border-radius:16px;background:#f3eefb;color:#4b2e7e;font-size:16px;font-weight:bold;padding:12px;cursor:pointer}
+#products{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;padding:0 12px 40px}
+.card{border:1px solid #ece6f7;border-radius:14px;overflow:hidden;background:#fff}
+.card img{width:100%;height:180px;object-fit:cover;display:block;background:#f3eefb}
+.card-body{padding:10px}
+.price{color:#4b2e7e;font-weight:bold;margin:6px 0}
+.wa{display:inline-block;padding:8px 12px;border-radius:8px;background:#1c1430;color:#fff;text-decoration:none;font-size:13px}
+#adminPanel{display:none;max-width:520px;margin:16px auto;padding:16px;border:1px solid #d6c4f2;border-radius:14px;background:#faf8fe}
+#adminPanel input,#adminPanel select,#adminPanel button{width:100%;box-sizing:border-box;padding:10px;margin:6px 0;border-radius:8px;border:1px solid #cbbbe8}
+#adminPanel button{background:#4b2e7e;color:#fff;border:0;font-weight:bold;cursor:pointer}
 footer{background:#1c1430;color:#fff;text-align:center;padding:30px}
 </style>
 </head>
 <body>
-<nav><svg width="120" viewBox="0 -24 652 188" fill="none" stroke="#4b2e7e" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="MOOV"><path d="M14 146V14L85 98L156 14V146"/><circle cx="278" cy="80" r="66"/><circle cx="388" cy="80" r="66" stroke="#9a78d0"/><path d="M498 14L562 146L636 -8"/></svg><button id="open" aria-label="Menu">&#9776;</button></nav>
+<nav>
+  <button id="adminBtn" type="button">⚙️ التحكم</button>
+  <svg width="120" viewBox="0 -24 652 188" fill="none" stroke="#4b2e7e" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="MOOV"><path d="M14 146V14L85 98L156 14V146"/><circle cx="278" cy="80" r="66"/><circle cx="388" cy="80" r="66" stroke="#9a78d0"/><path d="M498 14L562 146L636 -8"/></svg>
+  <button id="open" aria-label="Menu">&#9776;</button>
+</nav>
 <div id="menu"><button id="close">&#10005; Close</button></div>
 <header>
 <div class="lock"><svg width="110" viewBox="0 -24 652 188" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="MOOV"><path d="M14 146V14L85 98L156 14V146"/><circle cx="278" cy="80" r="66"/><circle cx="388" cy="80" r="66" stroke="#d6c4f2"/><path d="M498 14L562 146L636 -8"/></svg><i></i><b>NO DAYS OFF</b></div>
@@ -34,26 +48,180 @@ footer{background:#1c1430;color:#fff;text-align:center;padding:30px}
 <a class="shop" href="#title"><span>SHOP NOW</span><span>&#8594;</span></a>
 </div>
 </header>
+
+<section id="adminPanel">
+  <h3>لوحة تحكم MOOV</h3>
+  <div id="authBox">
+    <input id="email" type="email" placeholder="Admin Email">
+    <input id="password" type="password" placeholder="Password">
+    <button id="loginBtn" type="button">تسجيل الدخول</button>
+  </div>
+  <div id="manageBox" style="display:none">
+    <input id="pName" placeholder="اسم المنتج">
+    <select id="pCat"></select>
+    <input id="pPrice" type="number" placeholder="السعر">
+    <input id="pImg" type="file" accept="image/*">
+    <button id="addProdBtn" type="button">إضافة منتج</button>
+    <hr>
+    <input id="waPhone" placeholder="رقم الواتساب (مثال: 201000000000)">
+    <button id="saveWaBtn" type="button">حفظ رقم الواتساب</button>
+    <button id="logoutBtn" type="button">تسجيل الخروج</button>
+  </div>
+  <p id="statusMsg"></p>
+</section>
+
 <h2 id="title">Shop by Category</h2>
 <div id="list"></div>
+<div id="products"></div>
 <footer>MOOV © 2026</footer>
-<script>
-const cats=["Tracksuits","Hoodies","Sweatshirts","T-Shirts","Pants","Shorts","Compression Tops","Leggings","Club Jerseys - Player Edition","National Team Jerseys - Player Edition","Club Jerseys - Fan Version","Football Tracksuits","Sneakers","Slides","Socks","Caps","Sports Equipment"];
-const menu=document.getElementById("menu"),title=document.getElementById("title");
-document.getElementById("open").onclick=()=>menu.classList.add("show");
-document.getElementById("close").onclick=()=>menu.classList.remove("show");
-cats.forEach(name=>{
-  ["list","menu"].forEach(id=>{
-    const b=document.createElement("button");
-    b.textContent=name;
-    b.onclick=()=>{
+
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+const SUPABASE_URL = "https://enidwwpskrucmdrmedzg.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_fs3rvJaGkPRmMWMpNX_SVQ-JlRp0s42";
+const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const cats = [
+  "Tracksuits","Hoodies","Sweatshirts","T-Shirts","Pants","Shorts",
+  "Compression Tops","Leggings","Club Jerseys - Player Edition",
+  "National Team Jerseys - Player Edition","Club Jerseys - Fan Version",
+  "Football Tracksuits","Sneakers","Slides","Socks","Caps","Sports Equipment"
+];
+
+const menu = document.getElementById("menu");
+const title = document.getElementById("title");
+const productsEl = document.getElementById("products");
+const adminPanel = document.getElementById("adminPanel");
+const statusMsg = document.getElementById("statusMsg");
+const pCat = document.getElementById("pCat");
+
+let activeCategory = null;
+let whatsappPhone = "201000000000";
+
+document.getElementById("open").onclick = () => menu.classList.add("show");
+document.getElementById("close").onclick = () => menu.classList.remove("show");
+document.getElementById("adminBtn").onclick = () => {
+  adminPanel.style.display = adminPanel.style.display === "block" ? "none" : "block";
+};
+
+cats.forEach(name => {
+  const opt = document.createElement("option");
+  opt.value = name;
+  opt.textContent = name;
+  pCat.appendChild(opt);
+
+  ["list", "menu"].forEach(id => {
+    const b = document.createElement("button");
+    b.textContent = name;
+    b.onclick = () => {
       menu.classList.remove("show");
-      title.textContent=name+" - Coming Soon";
-      title.scrollIntoView({behavior:"smooth"});
+      activeCategory = name;
+      title.textContent = name;
+      title.scrollIntoView({ behavior: "smooth" });
+      loadProducts();
     };
     document.getElementById(id).appendChild(b);
   });
 });
+
+async function loadSettings() {
+  const { data } = await supabase.from("moov_settings").select("whatsapp_phone").eq("id", 1).single();
+  if (data?.whatsapp_phone) {
+    whatsappPhone = data.whatsapp_phone;
+    document.getElementById("waPhone").value = whatsappPhone;
+  }
+}
+
+async function loadProducts() {
+  let query = supabase.from("moov_products").select("*").order("id", { ascending: false });
+  if (activeCategory) query = query.eq("category", activeCategory);
+  const { data, error } = await query;
+  if (error) {
+    productsEl.innerHTML = "<p>تعذر تحميل المنتجات.</p>";
+    return;
+  }
+  if (!data?.length) {
+    productsEl.innerHTML = "<p>لا توجد منتجات في هذا القسم حالياً.</p>";
+    return;
+  }
+  productsEl.innerHTML = data.map(p => {
+    const imgUrl = p.img?.startsWith("http") ? p.img : "Cover.jpg";
+    const msg = encodeURIComponent(`مرحباً MOOV، أريد طلب: ${p.name} (${p.price})`);
+    return `
+      <div class="card">
+        <img src="${imgUrl}" alt="${p.name}">
+        <div class="card-body">
+          <div>${p.name}</div>
+          <div class="price">${p.price} EGP</div>
+          <a class="wa" target="_blank" href="https://wa.me/${whatsappPhone}?text=${msg}">طلب واتساب</a>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+async function refreshAuthUI() {
+  const { data: { session } } = await supabase.auth.getSession();
+  document.getElementById("authBox").style.display = session ? "none" : "block";
+  document.getElementById("manageBox").style.display = session ? "block" : "none";
+}
+
+document.getElementById("loginBtn").onclick = async () => {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  statusMsg.textContent = error ? error.message : "تم تسجيل الدخول.";
+  refreshAuthUI();
+};
+
+document.getElementById("logoutBtn").onclick = async () => {
+  await supabase.auth.signOut();
+  statusMsg.textContent = "تم تسجيل الخروج.";
+  refreshAuthUI();
+};
+
+document.getElementById("addProdBtn").onclick = async () => {
+  const name = document.getElementById("pName").value.trim();
+  const category = pCat.value;
+  const price = Number(document.getElementById("pPrice").value || 0);
+  const file = document.getElementById("pImg").files[0];
+  if (!name) return;
+
+  let imgUrl = "Cover.jpg";
+  if (file) {
+    const path = `${Date.now()}-${file.name}`;
+    const { error: upErr } = await supabase.storage.from("moov-products").upload(path, file, { upsert: true });
+    if (upErr) {
+      statusMsg.textContent = "فشل رفع الصورة: " + upErr.message;
+      return;
+    }
+    imgUrl = supabase.storage.from("moov-products").getPublicUrl(path).data.publicUrl;
+  }
+
+  const { error } = await supabase.from("moov_products").insert({ name, category, price, img: imgUrl });
+  statusMsg.textContent = error ? error.message : "تمت إضافة المنتج.";
+  if (!error) {
+    document.getElementById("pName").value = "";
+    document.getElementById("pPrice").value = "";
+    document.getElementById("pImg").value = "";
+    loadProducts();
+  }
+};
+
+document.getElementById("saveWaBtn").onclick = async () => {
+  const phone = document.getElementById("waPhone").value.trim();
+  const { error } = await supabase.from("moov_settings").update({ whatsapp_phone: phone }).eq("id", 1);
+  statusMsg.textContent = error ? error.message : "تم حفظ رقم الواتساب.";
+  if (!error) {
+    whatsappPhone = phone;
+    loadProducts();
+  }
+};
+
+await loadSettings();
+await loadProducts();
+await refreshAuthUI();
 </script>
 </body>
 </html>
