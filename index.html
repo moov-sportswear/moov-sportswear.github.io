@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MOOV | Men's Sportswear</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;color:#1c1430}
+nav{position:sticky;top:0;background:#fff;padding:16px;text-align:center;font-size:30px;font-weight:900;letter-spacing:5px;color:#4b2e7e;border-bottom:1px solid #eee}
+header{background:linear-gradient(135deg,#1c1430,#6d4aa8);color:#fff;padding:70px 24px}
+h1{font-size:46px;margin:0;animation:up 1s}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+h2{padding:0 16px}
+#list{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px 40px}
+button{min-height:120px;border:0;border-radius:16px;background:#f3eefb;color:#4b2e7e;font-size:16px;font-weight:bold;padding:12px}
+button.on{background:#4b2e7e;color:#fff}
+footer{background:#1c1430;color:#fff;text-align:center;padding:30px}
+</style>
+</head>
+<body>
+<nav>MOOV</nav>
+<header>
+<h1>MOVE YOUR WAY</h1>
+<p>Men's Sportswear</p>
+</header>
+<h2 id="title">Shop by Category</h2>
+<div id="list"></div>
+<footer>MOOV © 2026</footer>
+<script>
+const cats=["Tracksuits","Hoodies","Sweatshirts","T-Shirts","Pants","Shorts","Compression Tops","Leggings","Club Jerseys - Player Edition","National Team Jerseys - Player Edition","Club Jerseys - Fan Version","Football Tracksuits","Sneakers","Slides","Socks","Caps","Sports Equipment"];
+const list=document.getElementById("list");
+cats.forEach(name=>{
+  const b=document.createElement("button");
+  b.textContent=name;
+  b.onclick=()=>{
+    document.querySelectorAll("button").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on");
+    document.getElementById("title").textContent=name+" - Coming Soon";
+    document.getElementById("title").scrollIntoView({behavior:"smooth",block:"center"});
+  };
+  list.appendChild(b);
+});
+</script>
+</body>
+</html>
