@@ -30,7 +30,7 @@ nav{position:sticky;top:0;z-index:30;background:#fff;padding:15px 18px;display:f
 /* Developer-only elements */
 .dev-only{display:none !important}
 body.is-dev .dev-only{display:flex !important}
-body.is-dev section.dev-only,body.is-dev div.dev-only{display:flex !important}
+body.is-dev section.dev-only,body.is-dev div.dev-only{display:flex !important;flex-direction:column}
 body.is-dev button.dev-only{display:inline-flex !important}
 .dev-badge{background:#1c1430;color:#fff;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:800;cursor:pointer;border:0}
 
@@ -45,11 +45,10 @@ body.is-dev button.dev-only{display:inline-flex !important}
 #menu button.cat-item{display:block;width:100%;text-align:left;padding:14px 20px;border:0;border-bottom:1px solid #f0ecf7;background:none;font-size:15px;color:var(--ink);cursor:pointer}
 #menu button.cat-item:hover,#menu button.cat-item.active{background:var(--soft);color:var(--brand);font-weight:700}
 
-/* Hero with Cat Photo Background + Clean MOOV Copy */
+/* Hero */
 header{position:relative;overflow:hidden;min-height:430px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:24px;color:#fff;background:linear-gradient(180deg,#1c143088,#1c1430d9),url("1001076158.jpg") center/cover no-repeat,var(--brand)}
 .hero-head{position:relative;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .hero-pill{background:#ffffff24;border:1px solid #ffffff44;backdrop-filter:blur(6px);padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.6px}
-
 .hero-stage{position:relative;z-index:3;height:145px;display:grid;place-items:center}
 .hero-stack{position:relative;width:min(760px,100%);height:140px;display:grid;place-items:center}
 .hero-tile{position:absolute;width:165px;height:112px;border-radius:14px;overflow:hidden;border:1px dashed #ffffff55;background:#1c143044;box-shadow:0 12px 24px #00000040;opacity:0;animation:moovStack 18s infinite ease-in-out}
@@ -67,49 +66,51 @@ header{position:relative;overflow:hidden;min-height:430px;display:flex;flex-dire
   34%{opacity:0;transform:translate(190px,-18px) rotate(9deg) scale(.84)}
   100%{opacity:0;transform:translate(190px,-18px) rotate(9deg) scale(.84)}
 }
-
 .hero-copy{position:relative;z-index:4;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
 h1{font-size:36px;margin:0;line-height:1.12;letter-spacing:1px;text-transform:uppercase;text-shadow:0 6px 20px #00000088}
 .hero-copy p{margin:6px 0 0;color:#efe9fa;font-size:15px}
 .hero-cta{border:2px solid #fff;background:#fff;color:var(--ink);padding:12px 20px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:5px 5px 0 var(--brand);display:inline-flex;align-items:center;gap:10px;direction:rtl}
 .hero-cta:hover{background:var(--soft)}
 
-/* Categories, Quick Search & Size Filter Bar */
+/* Categories, Search & Size Filter */
 .section-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:22px 16px 10px}
 h2{margin:0;scroll-margin-top:80px;font-size:22px;color:var(--ink)}
 .reset-btn{border:1px solid var(--brand);background:#fff;color:var(--brand);border-radius:9px;padding:7px 12px;font-size:13px;font-weight:700;cursor:pointer;display:none}
 .reset-btn.show{display:inline-block}
-
 #list{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px 20px}
 #list button.cat-card{min-height:112px;border:1px solid var(--line);border-radius:16px;background:var(--soft);color:var(--brand);font-size:15px;font-weight:700;padding:12px;cursor:pointer;transition:.2s}
 #list button.cat-card:hover,#list button.cat-card.active{background:var(--brand);color:#fff}
-
 .search-wrap{padding:0 12px 12px;display:flex;gap:8px;align-items:center}
 .search-box{flex:1;display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px}
 .search-box:focus-within{border-color:var(--brand)}
 .search-box input{flex:1;border:0;outline:0;font-size:14px;color:var(--ink);background:none}
 .clear-search{border:0;background:var(--soft);color:var(--brand);border-radius:8px;padding:5px 9px;font-size:12px;font-weight:700;cursor:pointer;display:none}
 .clear-search.show{display:inline-block}
-
 .size-filter-bar{padding:0 12px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .size-filter-label{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-right:4px}
 .filter-size-btn{border:1px solid var(--line);background:var(--soft);color:var(--brand);border-radius:10px;padding:7px 13px;font-size:12px;font-weight:700;cursor:pointer;transition:.15s}
 .filter-size-btn:hover{background:#e9e0f8}
 .filter-size-btn.active{background:var(--brand);color:#fff;border-color:var(--brand)}
 
-/* Products & Sizes */
+/* Products, Swatches & Sizes */
 .products-wrap{padding:0 12px 28px}
-.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:14px}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:14px}
 .p-card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
-.p-card img{width:100%;height:175px;object-fit:cover;background:var(--soft)}
+.p-img-wrap{position:relative;cursor:pointer;background:var(--soft)}
+.p-card img{width:100%;height:185px;object-fit:cover;display:block}
 .p-body{padding:12px;display:flex;flex-direction:column;gap:8px;flex:1}
 .p-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .p-cat{font-size:11px;font-weight:700;color:var(--brand);text-transform:uppercase;letter-spacing:.4px}
 .stock-pill{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--brand);border:1px solid var(--line)}
 .stock-pill.low{background:#fff3cd;color:#7a4f01;border-color:#f3d27a}
 .stock-pill.out{background:#fde8e8;color:#9b2c2c;border-color:#f5b7b7}
-.p-title{margin:0;font-size:15px;color:var(--ink)}
+.p-title{margin:0;font-size:15px;color:var(--ink);cursor:pointer}
+.p-title:hover{color:var(--brand)}
 .p-price{font-weight:800;color:var(--brand);font-size:15px}
+.swatch-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.swatch-btn{width:22px;height:22px;border-radius:999px;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--line);cursor:pointer;padding:0;transition:.15s}
+.swatch-btn.active{box-shadow:0 0 0 2.5px var(--brand);transform:scale(1.08)}
+.swatch-label{font-size:11px;color:var(--muted);font-weight:700}
 .size-row{display:flex;gap:5px;flex-wrap:wrap}
 .size-btn{flex:1;min-width:38px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:8px;padding:5px 6px;font-size:11px;font-weight:700;cursor:pointer;transition:.15s}
 .size-btn.active{background:var(--brand);color:#fff;border-color:var(--brand)}
@@ -120,31 +121,36 @@ h2{margin:0;scroll-margin-top:80px;font-size:22px;color:var(--ink)}
 .mini-btn{border:1px solid var(--line);background:var(--soft);color:var(--brand);border-radius:10px;padding:0 10px;font-size:12px;font-weight:700;cursor:pointer}
 .mini-btn.del{color:#9b2c2c;background:#fff5f5;border-color:#f3c6c6}
 
-/* Product Form Box */
-.admin-box{margin:0 12px 20px;padding:16px 18px;border-radius:16px;background:var(--soft);border:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
-.admin-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.admin-head h3{margin:0;color:var(--brand);font-size:16px}
+/* Developer Boxes */
+.admin-box,.catalog-box,.orders-box{margin:0 12px 20px;padding:16px 18px;border-radius:16px;background:var(--soft);border:1px solid var(--line);gap:12px}
+.admin-head,.catalog-head,.orders-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.admin-head h3,.catalog-head h3,.orders-box h3{margin:0;color:var(--brand);font-size:16px}
 .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
 .f-field{display:flex;flex-direction:column;gap:4px}
 .f-field label{font-size:12px;font-weight:700;color:var(--ink)}
 .f-field input,.f-field select{border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13px;background:#fff;color:var(--ink);outline:none}
 .f-field input:focus,.f-field select:focus{border-color:var(--brand)}
-.stock-grid{display:grid;grid-template-columns:repeat(4,minmax(70px,1fr));gap:8px}
-.form-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-
-/* Catalog Export / Import Box */
-.catalog-box{margin:0 12px 24px;padding:16px 18px;border-radius:16px;background:var(--soft);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
-.catalog-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.catalog-head h3{margin:0;color:var(--brand);font-size:16px}
-.catalog-actions{display:flex;gap:8px;flex-wrap:wrap}
+.color-editor-list{display:flex;flex-direction:column;gap:8px}
+.color-editor-row{display:grid;grid-template-columns:1.2fr 80px 1.3fr repeat(4,72px) auto;gap:6px;align-items:end;background:#fff;padding:10px;border-radius:12px;border:1px solid var(--line)}
+@media (max-width:900px){.color-editor-row{grid-template-columns:1fr 1fr}}
+.form-actions,.catalog-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .tool-btn{border:1px solid var(--brand);background:#fff;color:var(--brand);border-radius:9px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer}
 .tool-btn.primary{background:var(--brand);color:#fff}
-.tool-btn:hover:not(:disabled){opacity:.92}
 .tool-btn:disabled{opacity:.45;cursor:not-allowed}
 .catalog-box textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);background:#fff;resize:vertical}
 .catalog-msg{font-size:12px;font-weight:700;color:var(--brand);min-height:16px}
 
-/* Professional Cart Drawer */
+/* Product Detail Modal (Details + Similar Products only here) */
+.detail-card{width:100%;max-width:780px;max-height:90vh;overflow-y:auto;background:#fff;border-radius:20px;border:1px solid var(--line);box-shadow:0 24px 60px #1c14304d}
+.detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;padding:20px}
+.detail-img{width:100%;height:320px;object-fit:cover;border-radius:14px;background:var(--soft)}
+.similar-wrap{padding:0 20px 20px;border-top:1px solid var(--line)}
+.similar-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:12px}
+.sim-card{border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;background:#fff}
+.sim-card img{width:100%;height:110px;object-fit:cover;background:var(--soft)}
+.sim-card .sim-b{padding:8px;font-size:12px}
+
+/* Cart Drawer */
 #cart-drawer{position:fixed;top:0;left:0;bottom:0;width:94%;max-width:435px;background:#fff;z-index:60;display:flex;flex-direction:column;transform:translateX(-100%);visibility:hidden;transition:.3s;box-shadow:6px 0 28px #1c143038}
 #cart-drawer.show{transform:none;visibility:visible}
 .drawer-head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;background:var(--soft)}
@@ -156,19 +162,13 @@ h2{margin:0;scroll-margin-top:80px;font-size:22px;color:var(--ink)}
 .qty-box{display:inline-flex;align-items:center;gap:6px;margin-top:6px}
 .qty-box button{width:24px;height:24px;border:1px solid var(--line);background:var(--soft);color:var(--brand);border-radius:6px;font-weight:700;cursor:pointer}
 .remove-btn{border:0;background:none;color:#9b2c2c;font-weight:700;cursor:pointer;font-size:13px}
-
 .customer-box{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#faf8fe;display:flex;flex-direction:column;gap:7px;direction:rtl;text-align:right}
 .customer-box label{font-size:12px;font-weight:800;color:var(--ink)}
 .customer-box input,.customer-box textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:13px;background:#fff;color:var(--ink);outline:none}
-.customer-box input:focus,.customer-box textarea:focus{border-color:var(--brand)}
 .customer-box textarea{min-height:58px;resize:vertical}
-
 .promo-box{display:flex;gap:6px;margin-bottom:8px}
 .promo-box input{flex:1;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;background:#fff;color:var(--ink);outline:none;text-transform:uppercase}
-.promo-box input:focus{border-color:var(--brand)}
 .promo-msg{font-size:12px;font-weight:700;color:var(--brand);margin-bottom:8px;min-height:15px}
-
-/* Payment Methods with Logos */
 .pay-section{margin-bottom:10px;padding-top:8px;border-top:1px dashed var(--line)}
 .pay-title{font-size:12px;font-weight:800;color:var(--ink);margin-bottom:6px;text-transform:uppercase;letter-spacing:.4px}
 .pay-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
@@ -181,12 +181,10 @@ h2{margin:0;scroll-margin-top:80px;font-size:22px;color:var(--ink)}
 .ship-chip{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:5px 9px;font-size:11px;font-weight:700;cursor:pointer}
 .ship-chip.active{border-color:var(--brand);background:var(--brand);color:#fff}
 .wa-screen-btn{width:100%;border:0;border-radius:9px;background:#1b873f;color:#fff;padding:8px 10px;font-size:12px;font-weight:800;cursor:pointer;direction:rtl}
-.wa-screen-btn:hover:not(:disabled){background:#146a31}
 .wa-screen-btn:disabled{opacity:.45;cursor:not-allowed}
 .card-fields{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .card-fields input{width:100%;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:12px;background:#fff;color:var(--ink)}
 .card-fields .full{grid-column:1 / -1}
-
 .drawer-foot{padding:13px 16px;border-top:1px solid var(--line);background:#faf8fe}
 .sum-line{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:5px}
 .total-row{display:flex;justify-content:space-between;font-size:16px;font-weight:800;margin:6px 0 10px;color:var(--ink)}
@@ -194,17 +192,15 @@ h2{margin:0;scroll-margin-top:80px;font-size:22px;color:var(--ink)}
 .continue-btn{border:1.5px solid var(--brand);border-radius:11px;background:#fff;color:var(--brand);padding:11px 8px;font-size:13px;font-weight:800;cursor:pointer}
 .pay-now-btn{border:0;border-radius:11px;background:var(--brand-dark);color:#fff;padding:11px 8px;font-size:13px;font-weight:800;cursor:pointer}
 .checkout-btn{grid-column:1 / -1;width:100%;border:0;border-radius:12px;background:var(--brand);color:#fff;padding:12px;font-size:14px;font-weight:800;cursor:pointer}
-.checkout-btn:disabled,.pay-now-btn:disabled{opacity:.45;cursor:not-allowed}
 .wa-btn{grid-column:1 / -1;width:100%;border:1.5px solid #1b873f;border-radius:12px;background:#fff;color:#1b873f;padding:10px;font-size:13px;font-weight:800;cursor:pointer}
-.wa-btn:hover:not(:disabled){background:#eefaf2}
-.wa-btn:disabled{opacity:.45;cursor:not-allowed}
+.checkout-btn:disabled,.pay-now-btn:disabled,.wa-btn:disabled{opacity:.45;cursor:not-allowed}
 
-/* Professional Auth Modal */
+/* Modals */
 .modal-wrap{position:fixed;inset:0;z-index:70;display:none;place-items:center;padding:16px;background:#1c143099;backdrop-filter:blur(4px)}
 .modal-wrap.show{display:grid}
 .auth-card{width:100%;max-width:420px;background:#fff;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px #1c14304d}
-.auth-top{background:var(--brand);color:#fff;padding:20px;display:flex;justify-content:space-between;align-items:center}
-.auth-top h3{margin:0;letter-spacing:2px;font-size:20px}
+.auth-top{background:var(--brand);color:#fff;padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
+.auth-top h3{margin:0;letter-spacing:2px;font-size:19px}
 .auth-top button{border:0;background:#ffffff24;color:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;font-weight:700}
 .auth-body{padding:20px;display:flex;flex-direction:column;gap:14px}
 .auth-tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);padding:4px;border-radius:12px;gap:4px}
@@ -213,17 +209,11 @@ h2{margin:0;scroll-margin-top:80px;font-size:22px;color:var(--ink)}
 .field{display:flex;flex-direction:column;gap:5px}
 .field label{font-size:12px;font-weight:700;color:var(--ink)}
 .field input{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;outline:none}
-.field input:focus{border-color:var(--brand)}
 .auth-submit{border:0;border-radius:11px;background:var(--brand);color:#fff;padding:12px;font-weight:700;cursor:pointer}
 .oauth-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .oauth-btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:9px;font-size:13px;font-weight:700;cursor:pointer}
-.oauth-btn:hover{background:var(--soft)}
 
-/* Orders Note */
-.orders-box{margin:0 12px 32px;padding:16px 18px;border-radius:16px;background:var(--soft);border:1px solid var(--line)}
-.orders-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
-.orders-box h3{margin:0;color:var(--brand);font-size:16px}
-.orders-box p{margin:0;color:var(--muted);font-size:14px}
+/* Orders */
 .order-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink)}
 .order-row:last-child{border-bottom:0}
 .order-meta{flex:1;min-width:220px;line-height:1.5}
@@ -265,11 +255,9 @@ footer{background:var(--ink);color:#fff;text-align:center;padding:30px}
     <span class="hero-pill">MEN'S PERFORMANCE</span>
     <span class="hero-pill" id="account-pill">Guest</span>
   </div>
-
   <div class="hero-stage">
     <div class="hero-stack" id="hero-stack" aria-hidden="true"></div>
   </div>
-
   <div class="hero-copy">
     <div>
       <h1>MOOV X IN YOUR SHOE</h1>
@@ -301,11 +289,11 @@ footer{background:var(--ink);color:#fff;text-align:center;padding:30px}
   <div class="products-grid" id="products-grid"></div>
 </div>
 
-<!-- Developer-only Add / Edit Product & Stock Form -->
+<!-- Developer-only Add / Edit Product, Colors & Stock Form -->
 <section class="admin-box dev-only" id="product-form-section" aria-label="Add or Edit Product">
   <div class="admin-head">
-    <h3 id="form-title">Add New Product &amp; Stock</h3>
-    <span style="font-size:12px;color:var(--muted);">Click Edit on any product card to update its stock</span>
+    <h3 id="form-title">Add New Product, Colors &amp; Stock</h3>
+    <span style="font-size:12px;color:var(--muted);">Click Edit on any product card to manage color variants &amp; stock</span>
   </div>
   <form id="product-form" style="display:flex;flex-direction:column;gap:10px;">
     <input id="edit-id" type="hidden">
@@ -322,29 +310,14 @@ footer{background:var(--ink);color:#fff;text-align:center;padding:30px}
         <label for="p-price">Price (EGP)</label>
         <input id="p-price" type="number" min="0" required placeholder="1250">
       </div>
-      <div class="f-field">
-        <label for="p-img">Image File / URL</label>
-        <input id="p-img" type="text" placeholder="bg2.jpg">
-      </div>
     </div>
-    <div class="stock-grid">
-      <div class="f-field">
-        <label for="stock-M">Stock M</label>
-        <input id="stock-M" type="number" min="0" value="0" required>
-      </div>
-      <div class="f-field">
-        <label for="stock-L">Stock L</label>
-        <input id="stock-L" type="number" min="0" value="0" required>
-      </div>
-      <div class="f-field">
-        <label for="stock-XL">Stock XL</label>
-        <input id="stock-XL" type="number" min="0" value="0" required>
-      </div>
-      <div class="f-field">
-        <label for="stock-2XL">Stock 2XL</label>
-        <input id="stock-2XL" type="number" min="0" value="0" required>
-      </div>
+
+    <div class="admin-head" style="margin-top:4px;">
+      <strong style="font-size:13px;color:var(--brand);">Color Variants (Name, Hex, Image, Stock M/L/XL/2XL)</strong>
+      <button class="tool-btn" id="add-color-row-btn" type="button">+ Add Color</button>
     </div>
+    <div class="color-editor-list" id="color-editor-list"></div>
+
     <div class="form-actions">
       <button class="tool-btn primary" id="save-product-btn" type="submit">Save Product</button>
       <button class="tool-btn" id="cancel-edit-btn" type="button" style="display:none;">Cancel Edit</button>
@@ -353,10 +326,10 @@ footer{background:var(--ink);color:#fff;text-align:center;padding:30px}
   </form>
 </section>
 
-<!-- Developer-only JSON Export / Import & Stock Manager -->
+<!-- Developer-only JSON Export / Import -->
 <section class="catalog-box dev-only" aria-label="Catalog Export and Import">
   <div class="catalog-head">
-    <h3>Catalog Export / Import (JSON + Stock)</h3>
+    <h3>Catalog Export / Import (JSON + Colors + Stock)</h3>
     <div class="catalog-actions">
       <button class="tool-btn" id="load-json-btn" type="button">Load Current JSON</button>
       <button class="tool-btn" id="download-json-btn" type="button">Download .json</button>
@@ -367,22 +340,34 @@ footer{background:var(--ink);color:#fff;text-align:center;padding:30px}
       <button class="tool-btn primary" id="apply-json-btn" type="button">Apply JSON</button>
     </div>
   </div>
-  <textarea id="catalog-json" placeholder='Paste products JSON array here'></textarea>
+  <textarea id="catalog-json" placeholder="Paste products JSON array here"></textarea>
   <div class="catalog-msg" id="catalog-msg"></div>
 </section>
 
-<div class="orders-box" id="orders-section">
+<!-- Developer-only Orders List -->
+<section class="orders-box dev-only" id="orders-section">
   <div class="orders-head">
-    <h3>Recent Orders (قائمة الطلبات)</h3>
-    <button class="tool-btn primary dev-only" id="export-orders-csv" type="button">Export CSV</button>
+    <h3>Recent Orders (قائمة الطلبات - DEV)</h3>
+    <button class="tool-btn primary" id="export-orders-csv" type="button">Export CSV</button>
   </div>
   <div class="catalog-msg" id="order-msg"></div>
   <div id="orders-list">No orders placed yet.</div>
-</div>
+</section>
 
 <footer>MOOV &copy; 2026</footer>
 
-<!-- Professional Slide-Over Cart -->
+<!-- Product Detail Modal (Opened on click; shows details & similar items only here) -->
+<div class="modal-wrap" id="detail-modal" aria-modal="true" role="dialog">
+  <div class="detail-card">
+    <div class="auth-top">
+      <h3 id="detail-title" style="letter-spacing:0;font-size:17px;">Product Details</h3>
+      <button id="detail-close" type="button">&#10005;</button>
+    </div>
+    <div id="detail-body"></div>
+  </div>
+</div>
+
+<!-- Slide-Over Cart -->
 <aside id="cart-drawer" aria-label="Shopping Cart">
   <div class="drawer-head">
     <h3>Your Cart</h3>
@@ -390,14 +375,11 @@ footer{background:var(--ink);color:#fff;text-align:center;padding:30px}
   </div>
   <div class="drawer-body" id="cart-items-wrap">
     <div id="cart-items" style="display:flex;flex-direction:column;gap:10px;"></div>
-
     <div class="customer-box">
       <label for="cust-name">اسم العميل</label>
       <input id="cust-name" type="text" placeholder="اكتب الاسم الثلاثي">
-
       <label for="cust-phone">رقم الموبايل</label>
       <input id="cust-phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx">
-
       <label for="cust-address">العنوان التفصيلي</label>
       <textarea id="cust-address" placeholder="المحافظة، المنطقة، الشارع، رقم العمارة، الدور..."></textarea>
     </div>
@@ -413,34 +395,19 @@ footer{background:var(--ink);color:#fff;text-align:center;padding:30px}
       <div class="pay-title">Payment Method</div>
       <div class="pay-grid" role="group" aria-label="Payment methods">
         <button class="pay-btn active" data-pay="InstaPay" type="button">
-          <svg width="38" height="16" viewBox="0 0 88 32" aria-hidden="true">
-            <rect rx="6" width="88" height="32" fill="#5b2c83"/>
-            <polygon points="18,7 26,16 18,25 10,16" fill="#ff6a00"/>
-            <text x="31" y="21" fill="#fff" font-size="12" font-weight="900" font-family="Arial,sans-serif">iPa</text>
-          </svg>
+          <svg width="38" height="16" viewBox="0 0 88 32" aria-hidden="true"><rect rx="6" width="88" height="32" fill="#5b2c83"/><polygon points="18,7 26,16 18,25 10,16" fill="#ff6a00"/><text x="31" y="21" fill="#fff" font-size="12" font-weight="900" font-family="Arial,sans-serif">iPa</text></svg>
           <span>InstaPay</span>
         </button>
         <button class="pay-btn" data-pay="Vodafone Cash" type="button">
-          <svg width="38" height="16" viewBox="0 0 88 32" aria-hidden="true">
-            <rect rx="6" width="88" height="32" fill="#e60000"/>
-            <circle cx="20" cy="16" r="8" fill="#fff"/>
-            <circle cx="22" cy="15" r="5" fill="#e60000"/>
-            <text x="33" y="21" fill="#fff" font-size="12" font-weight="900" font-family="Arial,sans-serif">Cash</text>
-          </svg>
+          <svg width="38" height="16" viewBox="0 0 88 32" aria-hidden="true"><rect rx="6" width="88" height="32" fill="#e60000"/><circle cx="20" cy="16" r="8" fill="#fff"/><circle cx="22" cy="15" r="5" fill="#e60000"/><text x="33" y="21" fill="#fff" font-size="12" font-weight="900" font-family="Arial,sans-serif">Cash</text></svg>
           <span>Vodafone</span>
         </button>
         <button class="pay-btn" data-pay="Visa" type="button">
-          <svg width="38" height="16" viewBox="0 0 88 32" aria-hidden="true">
-            <rect rx="6" width="88" height="32" fill="#1a1f71"/>
-            <text x="15" y="22" fill="#fff" font-size="15" font-style="italic" font-weight="900" font-family="Arial,sans-serif">VISA</text>
-          </svg>
+          <svg width="38" height="16" viewBox="0 0 88 32" aria-hidden="true"><rect rx="6" width="88" height="32" fill="#1a1f71"/><text x="15" y="22" fill="#fff" font-size="15" font-style="italic" font-weight="900" font-family="Arial,sans-serif">VISA</text></svg>
           <span>Visa</span>
         </button>
         <button class="pay-btn" data-pay="COD" type="button">
-          <svg width="38" height="16" viewBox="0 0 88 32" aria-hidden="true">
-            <rect rx="6" width="88" height="32" fill="#1b873f"/>
-            <text x="18" y="21" fill="#fff" font-size="13" font-weight="900" font-family="Arial,sans-serif">COD</text>
-          </svg>
+          <svg width="38" height="16" viewBox="0 0 88 32" aria-hidden="true"><rect rx="6" width="88" height="32" fill="#1b873f"/><text x="18" y="21" fill="#fff" font-size="13" font-weight="900" font-family="Arial,sans-serif">COD</text></svg>
           <span>عند الاستلام</span>
         </button>
       </div>
@@ -463,7 +430,7 @@ footer{background:var(--ink);color:#fff;text-align:center;padding:30px}
   </div>
 </aside>
 
-<!-- Professional Auth Modal -->
+<!-- Auth Modal -->
 <div class="modal-wrap" id="auth-modal" aria-modal="true" role="dialog">
   <div class="auth-card">
     <div class="auth-top">
@@ -505,90 +472,107 @@ footer{background:var(--ink);color:#fff;text-align:center;padding:30px}
 </div>
 
 <script>
-const WHATSAPP_NUMBER = "201061143917"; // 00201061143917
+const WHATSAPP_NUMBER = "201061143917";
 const INSTAPAY_NUMBER = "01112930716";
 const VODAFONE_CASH_NUMBER = "01061143917";
 const SHIPPING_FEE = 80;
-const DEV_PIN = "MOOV2026"; // Change this PIN to your own developer passcode
+const DEV_PIN = "MOOV2026";
 
 const cats = [
-  "Tracksuits",
-  "Hoodies",
-  "Sweatshirts",
-  "T-Shirts",
-  "Pants",
-  "Shorts",
-  "Compression Tops",
-  "Leggings",
-  "Club Jerseys - Player Edition",
-  "National Team Jerseys - Player Edition",
-  "Club Jerseys - Fan Version",
-  "Football Tracksuits",
-  "Sneakers",
-  "Slides",
-  "Socks",
-  "Caps",
-  "Sports Equipment"
+  "Tracksuits","Hoodies","Sweatshirts","T-Shirts","Pants","Shorts",
+  "Compression Tops","Leggings","Club Jerseys - Player Edition",
+  "National Team Jerseys - Player Edition","Club Jerseys - Fan Version",
+  "Football Tracksuits","Sneakers","Slides","Socks","Caps","Sports Equipment"
 ];
 
 const SIZES = ["M", "L", "XL", "2XL"];
 const ORDER_STATUSES = ["Processing", "Shipped", "Delivered", "Cancelled"];
-const PROMO_CODES = {
-  MOOV10: { type: "percent", value: 10 },
-  MOOV150: { type: "fixed", value: 150 }
-};
-
+const PROMO_CODES = { MOOV10: { type: "percent", value: 10 }, MOOV150: { type: "fixed", value: 150 } };
 const HERO_COVER_IMAGE = "1001076158.jpg";
-const HERO_MOTION_IMAGES = [
-  "",
-  "bg2.jpg",
-  "bg3.jpg",
-  "bg4.jpg",
-  "bg5.jpg",
-  "bg6.jpg"
-];
+const HERO_MOTION_IMAGES = ["", "bg2.jpg", "bg3.jpg", "bg4.jpg", "bg5.jpg", "bg6.jpg"];
 
 const DEFAULT_PRODUCTS = [
-  { id: 1, name: "MOOV Core Hoodie", category: "Hoodies", price: 1150, img: "", stock: { M: 5, L: 8, XL: 4, "2XL": 2 } },
-  { id: 2, name: "MOOV Fleece Crewneck", category: "Sweatshirts", price: 980, img: "bg2.jpg", stock: { M: 3, L: 6, XL: 2, "2XL": 0 } },
-  { id: 3, name: "Club Jersey - Player Edition", category: "Club Jerseys - Player Edition", price: 1850, img: "bg3.jpg", stock: { M: 4, L: 5, XL: 3, "2XL": 0 } },
-  { id: 4, name: "Tapered Training Pants", category: "Pants", price: 1290, img: "bg4.jpg", stock: { M: 6, L: 7, XL: 5, "2XL": 3 } },
-  { id: 5, name: "MOOV Runner V1", category: "Sneakers", price: 2450, img: "shoe.png", stock: { M: 2, L: 4, XL: 3, "2XL": 1 } },
-  { id: 6, name: "Pro Tracksuit Set", category: "Tracksuits", price: 2100, img: "bg1.jpg", stock: { M: 0, L: 4, XL: 3, "2XL": 2 } }
+  {
+    id: 1, name: "MOOV Core Hoodie", category: "Hoodies", price: 1150,
+    colors: [
+      { name: "Black", hex: "#1c1430", img: "", stock: { M: 5, L: 8, XL: 4, "2XL": 2 } },
+      { name: "Purple", hex: "#4b2e7e", img: "bg2.jpg", stock: { M: 2, L: 3, XL: 1, "2XL": 0 } }
+    ]
+  },
+  {
+    id: 2, name: "MOOV Fleece Crewneck", category: "Sweatshirts", price: 980,
+    colors: [
+      { name: "Charcoal", hex: "#3d3a46", img: "bg2.jpg", stock: { M: 3, L: 6, XL: 2, "2XL": 0 } },
+      { name: "Sand", hex: "#c8b99d", img: "bg3.jpg", stock: { M: 1, L: 2, XL: 2, "2XL": 1 } }
+    ]
+  },
+  {
+    id: 3, name: "Club Jersey - Player Edition", category: "Club Jerseys - Player Edition", price: 1850,
+    colors: [
+      { name: "Home", hex: "#4b2e7e", img: "bg3.jpg", stock: { M: 4, L: 5, XL: 3, "2XL": 0 } }
+    ]
+  },
+  {
+    id: 4, name: "Tapered Training Pants", category: "Pants", price: 1290,
+    colors: [
+      { name: "Black", hex: "#17171c", img: "bg4.jpg", stock: { M: 6, L: 7, XL: 5, "2XL": 3 } },
+      { name: "Navy", hex: "#1f2e5a", img: "bg1.jpg", stock: { M: 3, L: 4, XL: 2, "2XL": 1 } }
+    ]
+  },
+  {
+    id: 5, name: "MOOV Runner V1", category: "Sneakers", price: 2450,
+    colors: [
+      { name: "White/Purple", hex: "#7c58b8", img: "shoe.png", stock: { M: 2, L: 4, XL: 3, "2XL": 1 } }
+    ]
+  },
+  {
+    id: 6, name: "Pro Tracksuit Set", category: "Tracksuits", price: 2100,
+    colors: [
+      { name: "Obsidian", hex: "#23202d", img: "bg1.jpg", stock: { M: 0, L: 4, XL: 3, "2XL": 2 } }
+    ]
+  }
 ];
 
+function normalizeStock(rawStock) {
+  const stock = {};
+  SIZES.forEach(sz => {
+    const val = Number(rawStock?.[sz]);
+    stock[sz] = Number.isFinite(val) && val >= 0 ? Math.floor(val) : 0;
+  });
+  return stock;
+}
+
 function normalizeProducts(list) {
-  if (!Array.isArray(list)) return DEFAULT_PRODUCTS.map(p => ({ ...p, stock: { ...p.stock } }));
+  if (!Array.isArray(list)) return DEFAULT_PRODUCTS.map(p => ({ ...p, colors: p.colors.map(c => ({ ...c, stock: { ...c.stock } })) }));
   return list.map((p, idx) => {
-    const rawStock = p.stock && typeof p.stock === "object" ? p.stock : {};
-    const stock = {};
-    SIZES.forEach(sz => {
-      const val = Number(rawStock[sz]);
-      stock[sz] = Number.isFinite(val) && val >= 0 ? Math.floor(val) : 0;
-    });
+    const rawColors = Array.isArray(p.colors) && p.colors.length
+      ? p.colors
+      : [{ name: p.colorName || "Default", hex: p.colorHex || "#4b2e7e", img: p.img || "", stock: p.stock || {} }];
+    const colors = rawColors.map((c, ci) => ({
+      name: String(c.name || `Color ${ci + 1}`),
+      hex: String(c.hex || "#4b2e7e"),
+      img: String(c.img ?? ""),
+      stock: normalizeStock(c.stock)
+    }));
     return {
       id: p.id ?? idx + 1,
       name: String(p.name || "MOOV Item"),
       category: String(p.category || "Hoodies"),
       price: Number(p.price) || 0,
-      img: String(p.img ?? ""),
-      stock
+      colors
     };
   });
 }
 
-const savedRaw = JSON.parse(localStorage.getItem("moov_v15_state") || "null");
+const savedRaw = JSON.parse(localStorage.getItem("moov_v16_state") || localStorage.getItem("moov_v15_state") || "null");
 let state = savedRaw ? {
   category: savedRaw.category || null,
   sizeFilter: savedRaw.sizeFilter || null,
   search: savedRaw.search || "",
+  selectedColors: savedRaw.selectedColors || {},
   selectedSizes: savedRaw.selectedSizes || {},
   cart: Array.isArray(savedRaw.cart) ? savedRaw.cart : [],
-  customer: {
-    name: savedRaw.customer?.name || "",
-    phone: savedRaw.customer?.phone || "",
-    address: savedRaw.customer?.address || ""
-  },
+  customer: { name: savedRaw.customer?.name || "", phone: savedRaw.customer?.phone || "", address: savedRaw.customer?.address || "" },
   promoCode: savedRaw.promoCode || "",
   paymentMethod: ["InstaPay", "Vodafone Cash", "Visa", "COD"].includes(savedRaw.paymentMethod) ? savedRaw.paymentMethod : "InstaPay",
   shippingMethod: ["InstaPay", "Vodafone Cash"].includes(savedRaw.shippingMethod) ? savedRaw.shippingMethod : "InstaPay",
@@ -596,28 +580,18 @@ let state = savedRaw ? {
   orders: Array.isArray(savedRaw.orders) ? savedRaw.orders : [],
   products: normalizeProducts(savedRaw.products)
 } : {
-  category: null,
-  sizeFilter: null,
-  search: "",
-  selectedSizes: {},
-  cart: [],
-  customer: { name: "", phone: "", address: "" },
-  promoCode: "",
-  paymentMethod: "InstaPay",
-  shippingMethod: "InstaPay",
-  user: null,
-  orders: [],
-  products: normalizeProducts(DEFAULT_PRODUCTS)
+  category: null, sizeFilter: null, search: "", selectedColors: {}, selectedSizes: {}, cart: [],
+  customer: { name: "", phone: "", address: "" }, promoCode: "", paymentMethod: "InstaPay",
+  shippingMethod: "InstaPay", user: null, orders: [], products: normalizeProducts(DEFAULT_PRODUCTS)
 };
 
 let isDev = sessionStorage.getItem("moov_dev_unlocked") === "1";
 let authMode = "login";
 let logoTapCount = 0;
 let logoTapTimer = null;
+let activeDetailProductId = null;
 
-function applyDevMode() {
-  document.body.classList.toggle("is-dev", isDev);
-}
+function applyDevMode() { document.body.classList.toggle("is-dev", isDev); }
 
 function promptDevUnlock() {
   const entered = prompt("Enter Developer PIN:");
@@ -633,9 +607,7 @@ function promptDevUnlock() {
 }
 
 const urlParams = new URLSearchParams(location.search);
-if (urlParams.get("dev") === "1" || location.hash === "#dev") {
-  promptDevUnlock();
-}
+if (urlParams.get("dev") === "1" || location.hash === "#dev") promptDevUnlock();
 
 document.getElementById("brand-logo").onclick = () => {
   logoTapCount += 1;
@@ -643,30 +615,17 @@ document.getElementById("brand-logo").onclick = () => {
   logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1600);
   if (logoTapCount >= 5) {
     logoTapCount = 0;
-    if (isDev) {
-      isDev = false;
-      sessionStorage.removeItem("moov_dev_unlocked");
-      applyDevMode();
-      renderAll();
-      orderMsg.textContent = "Developer mode locked.";
-    } else {
-      promptDevUnlock();
-    }
+    if (isDev) { isDev = false; sessionStorage.removeItem("moov_dev_unlocked"); applyDevMode(); renderAll(); }
+    else promptDevUnlock();
   }
 };
-
-document.getElementById("dev-exit-btn").onclick = () => {
-  isDev = false;
-  sessionStorage.removeItem("moov_dev_unlocked");
-  applyDevMode();
-  renderAll();
-  orderMsg.textContent = "Developer mode locked.";
-};
+document.getElementById("dev-exit-btn").onclick = () => { isDev = false; sessionStorage.removeItem("moov_dev_unlocked"); applyDevMode(); renderAll(); };
 
 const menu = document.getElementById("menu");
 const backdrop = document.getElementById("backdrop");
 const cartDrawer = document.getElementById("cart-drawer");
 const authModal = document.getElementById("auth-modal");
+const detailModal = document.getElementById("detail-modal");
 const title = document.getElementById("title");
 const resetBtn = document.getElementById("reset-cat");
 const searchInput = document.getElementById("search-input");
@@ -693,7 +652,7 @@ const editIdInput = document.getElementById("edit-id");
 const pNameInput = document.getElementById("p-name");
 const pCategorySelect = document.getElementById("p-category");
 const pPriceInput = document.getElementById("p-price");
-const pImgInput = document.getElementById("p-img");
+const colorEditorList = document.getElementById("color-editor-list");
 const cancelEditBtn = document.getElementById("cancel-edit-btn");
 const formMsg = document.getElementById("form-msg");
 
@@ -702,26 +661,30 @@ function initCategorySelect() {
 }
 
 function save() {
-  localStorage.setItem("moov_v15_state", JSON.stringify(state));
+  localStorage.setItem("moov_v16_state", JSON.stringify(state));
   renderAll();
+  if (detailModal.classList.contains("show") && activeDetailProductId != null) {
+    renderProductDetail(activeDetailProductId);
+  }
 }
 
 function closeOverlays() {
   menu.classList.remove("show");
   cartDrawer.classList.remove("show");
   authModal.classList.remove("show");
+  detailModal.classList.remove("show");
   backdrop.classList.remove("show");
+  activeDetailProductId = null;
 }
 
 function initHero() {
   const hero = document.getElementById("hero-banner");
   hero.style.backgroundImage = `linear-gradient(180deg,#1c143088,#1c1430d9),url("${HERO_COVER_IMAGE}")`;
-
   const stack = document.getElementById("hero-stack");
-  stack.innerHTML = HERO_MOTION_IMAGES.slice(0, 6).map((src, i) => {
-    if (!src) return `<div class="hero-tile" aria-label="Empty slot"></div>`;
-    return `<div class="hero-tile"><img src="${src}" alt="MOOV motion ${i + 1}" onerror="this.remove()"></div>`;
-  }).join("");
+  stack.innerHTML = HERO_MOTION_IMAGES.slice(0, 6).map((src, i) =>
+    src ? `<div class="hero-tile"><img src="${src}" alt="MOOV motion ${i + 1}" onerror="this.remove()"></div>`
+        : `<div class="hero-tile" aria-label="Empty slot"></div>`
+  ).join("");
 }
 
 function selectCategory(name) {
@@ -731,18 +694,48 @@ function selectCategory(name) {
   title.scrollIntoView({ behavior: "smooth" });
 }
 
+function getColorIndex(product) {
+  const idx = Number(state.selectedColors[product.id]);
+  if (Number.isInteger(idx) && idx >= 0 && idx < product.colors.length) return idx;
+  const availIdx = product.colors.findIndex(c => SIZES.some(sz => (c.stock?.[sz] || 0) > 0));
+  return availIdx >= 0 ? availIdx : 0;
+}
+
+function getActiveColor(product) {
+  return product.colors[getColorIndex(product)] || product.colors[0];
+}
+
 function totalStock(product) {
-  return SIZES.reduce((sum, sz) => sum + (product.stock?.[sz] || 0), 0);
+  return product.colors.reduce((sum, c) => sum + SIZES.reduce((s, sz) => s + (c.stock?.[sz] || 0), 0), 0);
+}
+
+function setColor(productId, colorIdx) {
+  state.selectedColors[productId] = colorIdx;
+  save();
+}
+
+function getSize(product) {
+  const color = getActiveColor(product);
+  const key = `${product.id}_${color.name}`;
+  const chosen = state.selectedSizes[key];
+  if (chosen && (color.stock?.[chosen] || 0) > 0) return chosen;
+  return SIZES.find(sz => (color.stock?.[sz] || 0) > 0) || "L";
+}
+
+function setSize(productId, size) {
+  const prod = state.products.find(p => p.id === productId);
+  if (!prod) return;
+  const color = getActiveColor(prod);
+  state.selectedSizes[`${productId}_${color.name}`] = size;
+  save();
 }
 
 function renderCategories() {
   const list = document.getElementById("list");
   list.innerHTML = "";
   Array.from(menu.querySelectorAll("button.cat-item")).forEach(el => el.remove());
-
   cats.forEach(name => {
     const active = state.category === name ? " active" : "";
-
     const card = document.createElement("button");
     card.type = "button";
     card.className = "cat-card" + active;
@@ -757,7 +750,6 @@ function renderCategories() {
     drawerBtn.onclick = () => selectCategory(name);
     menu.appendChild(drawerBtn);
   });
-
   title.textContent = state.category ? state.category : "Shop by Category";
   resetBtn.classList.toggle("show", Boolean(state.category || state.sizeFilter));
 }
@@ -774,56 +766,13 @@ function setSizeFilter(sz) {
   state.sizeFilter = sz;
   if (sz) {
     state.products.forEach(p => {
-      if ((p.stock?.[sz] || 0) > 0) state.selectedSizes[p.id] = sz;
+      const ci = p.colors.findIndex(c => (c.stock?.[sz] || 0) > 0);
+      if (ci >= 0) {
+        state.selectedColors[p.id] = ci;
+        state.selectedSizes[`${p.id}_${p.colors[ci].name}`] = sz;
+      }
     });
   }
-  save();
-}
-
-function getSize(product) {
-  const chosen = state.selectedSizes[product.id];
-  if (chosen && (product.stock?.[chosen] || 0) > 0) return chosen;
-  const firstAvail = SIZES.find(sz => (product.stock?.[sz] || 0) > 0);
-  return firstAvail || "L";
-}
-
-function setSize(productId, size) {
-  state.selectedSizes[productId] = size;
-  save();
-}
-
-function startEditProduct(id) {
-  if (!isDev) return;
-  const prod = state.products.find(p => p.id === id);
-  if (!prod) return;
-  editIdInput.value = String(prod.id);
-  pNameInput.value = prod.name;
-  pCategorySelect.value = cats.includes(prod.category) ? prod.category : cats[0];
-  pPriceInput.value = String(prod.price);
-  pImgInput.value = prod.img || "";
-  SIZES.forEach(sz => {
-    document.getElementById("stock-" + sz).value = String(prod.stock?.[sz] || 0);
-  });
-  formTitle.textContent = `Edit Product #${prod.id} & Stock`;
-  cancelEditBtn.style.display = "inline-block";
-  formMsg.textContent = "";
-  document.getElementById("product-form-section").scrollIntoView({ behavior: "smooth" });
-}
-
-function resetProductForm() {
-  editIdInput.value = "";
-  productForm.reset();
-  pImgInput.value = "";
-  SIZES.forEach(sz => { document.getElementById("stock-" + sz).value = "0"; });
-  formTitle.textContent = "Add New Product & Stock";
-  cancelEditBtn.style.display = "none";
-}
-
-function deleteProduct(id) {
-  if (!isDev) return;
-  state.products = state.products.filter(p => p.id !== id);
-  state.cart = state.cart.filter(ci => ci.id !== id);
-  if (editIdInput.value === String(id)) resetProductForm();
   save();
 }
 
@@ -835,33 +784,38 @@ function renderProducts() {
 
   const filtered = state.products.filter(p => {
     const matchesCat = state.category ? p.category === state.category : true;
-    const matchesSize = state.sizeFilter ? (p.stock?.[state.sizeFilter] || 0) > 0 : true;
-    const matchesSearch = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+    const matchesSize = state.sizeFilter ? p.colors.some(c => (c.stock?.[state.sizeFilter] || 0) > 0) : true;
+    const matchesSearch = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.colors.some(c => c.name.toLowerCase().includes(q));
     return matchesCat && matchesSize && matchesSearch;
   });
 
   if (!filtered.length) {
-    grid.innerHTML = `<div class="p-card"><div class="p-body"><span class="p-cat">${state.category || "ALL"}</span><h4 class="p-title">No matching products</h4><p style="margin:0;color:var(--muted);font-size:13px;">Try another size, keyword, or reset filters.</p></div></div>`;
+    grid.innerHTML = `<div class="p-card"><div class="p-body"><span class="p-cat">${state.category || "ALL"}</span><h4 class="p-title">No matching products</h4></div></div>`;
     return;
   }
 
   grid.innerHTML = filtered.map(p => {
+    const cIdx = getColorIndex(p);
+    const color = p.colors[cIdx];
     const activeSize = getSize(p);
-    const sizeQty = p.stock?.[activeSize] || 0;
+    const sizeQty = color.stock?.[activeSize] || 0;
     const sumQty = totalStock(p);
     const stockClass = sumQty === 0 ? "out" : (sizeQty <= 2 ? "low" : "");
-    const stockText = sumQty === 0 ? "Out of Stock" : `${sizeQty} in ${activeSize} (${sumQty} total)`;
+    const stockText = sumQty === 0 ? "Out of Stock" : `${sizeQty} in ${color.name} ${activeSize}`;
+
+    const swatches = p.colors.map((c, idx) =>
+      `<button class="swatch-btn${idx === cIdx ? " active" : ""}" type="button" title="${c.name}" style="background:${c.hex}" onclick="setColor(${p.id},${idx})"></button>`
+    ).join("");
 
     const sizeButtons = SIZES.map(sz => {
-      const qty = p.stock?.[sz] || 0;
+      const qty = color.stock?.[sz] || 0;
       const disabled = qty <= 0;
-      const cls = "size-btn" + (sz === activeSize ? " active" : "");
-      return `<button class="${cls}" type="button" ${disabled ? "disabled style='opacity:.35;cursor:not-allowed'" : `onclick="setSize(${p.id},'${sz}')"`}>${sz}</button>`;
+      return `<button class="size-btn${sz === activeSize ? " active" : ""}" type="button" ${disabled ? "disabled style='opacity:.35;cursor:not-allowed'" : `onclick="setSize(${p.id},'${sz}')"`}>${sz}</button>`;
     }).join("");
 
-    const imgBlock = p.img
-      ? `<img src="${p.img}" alt="${p.name}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{style:'height:175px;background:var(--soft)'}))">`
-      : `<div style="height:175px;background:var(--soft);display:grid;place-items:center;color:var(--muted);font-size:12px;">Empty Slot</div>`;
+    const imgBlock = color.img
+      ? `<img src="${color.img}" alt="${p.name} - ${color.name}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{style:'height:185px;background:var(--soft)'}))">`
+      : `<div style="height:185px;background:var(--soft);display:grid;place-items:center;color:var(--muted);font-size:12px;">${color.name}</div>`;
 
     const devBtns = isDev
       ? `<button class="mini-btn" type="button" onclick="startEditProduct(${p.id})">Edit</button>
@@ -870,17 +824,18 @@ function renderProducts() {
 
     return `
       <article class="p-card">
-        ${imgBlock}
+        <div class="p-img-wrap" onclick="openProductDetail(${p.id})">${imgBlock}</div>
         <div class="p-body">
           <div class="p-top">
             <span class="p-cat">${p.category}</span>
             <span class="stock-pill ${stockClass}">${stockText}</span>
           </div>
-          <h4 class="p-title">${p.name}</h4>
+          <h4 class="p-title" onclick="openProductDetail(${p.id})">${p.name}</h4>
           <div class="p-price">${p.price} EGP</div>
-          <div class="size-row" aria-label="Sizes for ${p.name}">${sizeButtons}</div>
+          <div class="swatch-row">${swatches}<span class="swatch-label">${color.name}</span></div>
+          <div class="size-row">${sizeButtons}</div>
           <div class="card-actions">
-            <button class="add-btn" type="button" ${sizeQty <= 0 ? "disabled" : ""} onclick="addToCart(${p.id})">${sizeQty <= 0 ? "Out of Stock" : `Add (${activeSize})`}</button>
+            <button class="add-btn" type="button" ${sizeQty <= 0 ? "disabled" : ""} onclick="addToCart(${p.id})">${sizeQty <= 0 ? "Out of Stock" : `Add (${color.name} · ${activeSize})`}</button>
             ${devBtns}
           </div>
         </div>
@@ -889,411 +844,144 @@ function renderProducts() {
   }).join("");
 }
 
-function addToCart(id) {
+function openProductDetail(id) {
+  activeDetailProductId = id;
+  renderProductDetail(id);
+  closeOverlays();
+  activeDetailProductId = id;
+  detailModal.classList.add("show");
+  backdrop.classList.add("show");
+}
+
+function renderProductDetail(id) {
   const prod = state.products.find(p => p.id === id);
   if (!prod) return;
-  const size = getSize(prod);
-  const avail = prod.stock?.[size] || 0;
-  if (avail <= 0) return;
+  const cIdx = getColorIndex(prod);
+  const color = prod.colors[cIdx];
+  const activeSize = getSize(prod);
+  const sizeQty = color.stock?.[activeSize] || 0;
 
-  const existing = state.cart.find(i => i.id === id && i.size === size);
-  const currentQty = existing ? existing.qty : 0;
-  if (currentQty + 1 > avail) return;
+  document.getElementById("detail-title").textContent = prod.name;
 
-  if (existing) existing.qty += 1;
-  else state.cart.push({ id: prod.id, name: prod.name, price: prod.price, img: prod.img, size, qty: 1 });
-  save();
-}
+  const swatches = prod.colors.map((c, idx) =>
+    `<button class="swatch-btn${idx === cIdx ? " active" : ""}" type="button" title="${c.name}" style="background:${c.hex};width:28px;height:28px" onclick="setColor(${prod.id},${idx})"></button>`
+  ).join("");
 
-function changeQty(id, size, delta) {
-  const prod = state.products.find(p => p.id === id);
-  const item = state.cart.find(i => i.id === id && i.size === size);
-  if (!item) return;
-  const maxQty = prod?.stock?.[size] ?? item.qty;
-  const nextQty = item.qty + delta;
-  if (nextQty > maxQty) return;
-  if (nextQty <= 0) state.cart = state.cart.filter(i => !(i.id === id && i.size === size));
-  else item.qty = nextQty;
-  save();
-}
+  const sizeButtons = SIZES.map(sz => {
+    const qty = color.stock?.[sz] || 0;
+    return `<button class="size-btn${sz === activeSize ? " active" : ""}" type="button" ${qty <= 0 ? "disabled style='opacity:.35'" : `onclick="setSize(${prod.id},'${sz}')"`}>${sz} (${qty})</button>`;
+  }).join("");
 
-function calcCartTotals() {
-  const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
-  const code = (state.promoCode || "").trim().toUpperCase();
-  const rule = PROMO_CODES[code];
-  let discount = 0;
-  if (rule && subtotal > 0) {
-    discount = rule.type === "percent"
-      ? Math.round((subtotal * rule.value) / 100)
-      : Math.min(subtotal, rule.value);
-  }
-  const shipping = subtotal > 0 ? SHIPPING_FEE : 0;
-  const itemsAfterDiscount = Math.max(0, subtotal - discount);
-  const total = itemsAfterDiscount + shipping;
-  const dueOnDelivery = state.paymentMethod === "COD" ? itemsAfterDiscount : 0;
-  return { subtotal, discount, shipping, total, dueOnDelivery, validCode: rule ? code : "" };
-}
-
-function getTransferNumber(method) {
-  return method === "Vodafone Cash" ? VODAFONE_CASH_NUMBER : INSTAPAY_NUMBER;
-}
-
-function renderPaymentMethod() {
-  document.querySelectorAll(".pay-btn").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.pay === state.paymentMethod);
-  });
-
-  const disabledAttr = state.cart.length === 0 ? "disabled" : "";
-
-  if (state.paymentMethod === "InstaPay") {
-    payInfo.innerHTML = `
-      <div class="pay-copy-row">
-        <span>InstaPay: <strong>${INSTAPAY_NUMBER}</strong></span>
-        <button class="copy-btn" type="button" onclick="copyPaymentRef('${INSTAPAY_NUMBER}')">نسخ الرقم</button>
+  const similar = state.products.filter(p => p.id !== prod.id && p.category === prod.category).slice(0, 4);
+  const similarHtml = similar.length ? `
+    <div class="similar-wrap">
+      <h4 style="margin:14px 0 0;color:var(--brand);">منتجات مشابهة (${prod.category})</h4>
+      <div class="similar-grid">
+        ${similar.map(s => {
+          const sc = s.colors[0];
+          return `<div class="sim-card" onclick="openProductDetail(${s.id})">
+            ${sc?.img ? `<img src="${sc.img}" alt="${s.name}" onerror="this.remove()">` : `<div style="height:110px;background:var(--soft)"></div>`}
+            <div class="sim-b"><strong>${s.name}</strong><div style="color:var(--brand);font-weight:700">${s.price} EGP</div></div>
+          </div>`;
+        }).join("")}
       </div>
-      <button class="wa-screen-btn" type="button" ${disabledAttr} onclick="placeOrder(true, false)">حوّلت إنستا باي؟ إرسال الأوردر + السكرين لواتساب</button>
-    `;
-  } else if (state.paymentMethod === "Vodafone Cash") {
-    payInfo.innerHTML = `
-      <div class="pay-copy-row">
-        <span>Vodafone Cash: <strong>${VODAFONE_CASH_NUMBER}</strong></span>
-        <button class="copy-btn" type="button" onclick="copyPaymentRef('${VODAFONE_CASH_NUMBER}')">نسخ الرقم</button>
+    </div>` : "";
+
+  document.getElementById("detail-body").innerHTML = `
+    <div class="detail-grid">
+      <div>${color.img ? `<img class="detail-img" src="${color.img}" alt="${prod.name}" onerror="this.remove()">` : `<div class="detail-img" style="display:grid;place-items:center;color:var(--muted)">${color.name}</div>`}</div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <span class="p-cat">${prod.category}</span>
+        <h3 style="margin:0;font-size:22px;">${prod.name}</h3>
+        <div style="font-size:20px;font-weight:800;color:var(--brand);">${prod.price} EGP</div>
+        <div class="swatch-row">${swatches}<span class="swatch-label">اللون: ${color.name}</span></div>
+        <div class="size-row">${sizeButtons}</div>
+        <button class="add-btn" type="button" ${sizeQty <= 0 ? "disabled" : ""} onclick="addToCart(${prod.id})">${sizeQty <= 0 ? "Out of Stock" : `Add to Cart (${color.name} · ${activeSize})`}</button>
       </div>
-      <button class="wa-screen-btn" type="button" ${disabledAttr} onclick="placeOrder(true, false)">حوّلت فودافون كاش؟ إرسال الأوردر + السكرين لواتساب</button>
-    `;
-  } else if (state.paymentMethod === "COD") {
-    const shipNum = getTransferNumber(state.shippingMethod);
-    payInfo.innerHTML = `
-      <div style="direction:rtl;text-align:right;font-weight:700;">مصاريف الشحن (${SHIPPING_FEE} ج.م) تُحوّل مقدمًا، والباقي عند الاستلام:</div>
-      <div class="ship-method-row">
-        <button class="ship-chip${state.shippingMethod === "InstaPay" ? " active" : ""}" type="button" onclick="setShippingMethod('InstaPay')">شحن InstaPay (${INSTAPAY_NUMBER})</button>
-        <button class="ship-chip${state.shippingMethod === "Vodafone Cash" ? " active" : ""}" type="button" onclick="setShippingMethod('Vodafone Cash')">شحن Vodafone Cash (${VODAFONE_CASH_NUMBER})</button>
-      </div>
-      <div class="pay-copy-row">
-        <span>رقم تحويل الشحن: <strong>${shipNum}</strong></span>
-        <button class="copy-btn" type="button" onclick="copyPaymentRef('${shipNum}')">نسخ الرقم</button>
-      </div>
-      <button class="wa-screen-btn" type="button" ${disabledAttr} onclick="placeOrder(true, true)">حوّلت الشحن؟ تأكيد الطلب + إرسال السكرين لواتساب</button>
-    `;
-  } else {
-    payInfo.innerHTML = `
-      <div class="card-fields">
-        <input class="full" id="visa-num" type="text" inputmode="numeric" maxlength="19" placeholder="Card number (demo)">
-        <input id="visa-exp" type="text" maxlength="5" placeholder="MM/YY">
-        <input id="visa-cvv" type="password" maxlength="4" placeholder="CVV">
-      </div>
-    `;
-  }
+    </div>
+    ${similarHtml}
+  `;
 }
 
-function setShippingMethod(method) {
-  state.shippingMethod = method;
-  save();
-}
-
-function copyPaymentRef(text) {
-  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).catch(() => {});
-  promoMsg.textContent = `تم نسخ الرقم: ${text}`;
-}
-
-function renderCart() {
-  const container = document.getElementById("cart-items");
-  const count = state.cart.reduce((s, i) => s + i.qty, 0);
-  const { subtotal, discount, shipping, total, dueOnDelivery, validCode } = calcCartTotals();
-
-  custNameInput.value = state.customer.name || "";
-  custPhoneInput.value = state.customer.phone || "";
-  custAddressInput.value = state.customer.address || "";
-
-  document.getElementById("cart-count").textContent = count;
-  document.getElementById("cart-subtotal").textContent = subtotal + " EGP";
-  document.getElementById("cart-discount").textContent = "-" + discount + " EGP";
-  document.getElementById("cart-shipping").textContent = shipping + " EGP";
-
-  const totalLabel = document.getElementById("cart-total-label");
-  const totalEl = document.getElementById("cart-total");
-  if (state.paymentMethod === "COD" && subtotal > 0) {
-    totalLabel.textContent = "Total (COD)";
-    totalEl.textContent = `${total} EGP (شحن ${shipping} + استلام ${dueOnDelivery})`;
-  } else {
-    totalLabel.textContent = "Total";
-    totalEl.textContent = total + " EGP";
-  }
-
-  const hasItems = state.cart.length > 0;
-  checkoutBtn.disabled = !hasItems;
-  payNowBtn.disabled = !hasItems;
-  whatsappBtn.disabled = !hasItems;
-
-  promoInput.value = state.promoCode || "";
-  if (validCode) {
-    promoMsg.textContent = `Applied ${validCode} (-${discount} EGP)`;
-  } else if (state.promoCode) {
-    promoMsg.textContent = "Invalid promo code (try MOOV10 or MOOV150)";
-  } else {
-    promoMsg.textContent = "";
-  }
-
-  renderPaymentMethod();
-
-  if (!hasItems) {
-    container.innerHTML = '<p style="color:var(--muted);margin:0;">Your cart is empty.</p>';
-    return;
-  }
-
-  container.innerHTML = state.cart.map(i => `
-    <div class="cart-item">
-      <div style="width:60px;height:60px;border-radius:8px;background:var(--soft);overflow:hidden;">${i.img ? `<img src="${i.img}" alt="${i.name}" onerror="this.remove()">` : ""}</div>
-      <div>
-        <div style="font-weight:700;font-size:14px;">${i.name} <span class="size-chip">${i.size}</span></div>
-        <div style="color:var(--brand);font-weight:700;font-size:13px;">${i.price} EGP</div>
-        <div class="qty-box">
-          <button type="button" onclick="changeQty(${i.id},'${i.size}',-1)">-</button>
-          <span>${i.qty}</span>
-          <button type="button" onclick="changeQty(${i.id},'${i.size}',1)">+</button>
-        </div>
-      </div>
-      <button class="remove-btn" type="button" onclick="changeQty(${i.id},'${i.size}',-999)">Remove</button>
+/* Developer Color Editor */
+function renderColorEditor(colors) {
+  const list = colors && colors.length ? colors : [{ name: "Black", hex: "#1c1430", img: "", stock: { M: 0, L: 0, XL: 0, "2XL": 0 } }];
+  colorEditorList.innerHTML = list.map((c, i) => `
+    <div class="color-editor-row" data-c-row="${i}">
+      <div class="f-field"><label>Color Name</label><input class="c-name" type="text" value="${c.name}" required></div>
+      <div class="f-field"><label>Hex</label><input class="c-hex" type="color" value="${/^#[0-9a-fA-F]{6}$/.test(c.hex) ? c.hex : "#4b2e7e"}"></div>
+      <div class="f-field"><label>Image URL</label><input class="c-img" type="text" value="${c.img || ""}" placeholder="bg2.jpg"></div>
+      <div class="f-field"><label>M</label><input class="c-M" type="number" min="0" value="${c.stock?.M ?? 0}"></div>
+      <div class="f-field"><label>L</label><input class="c-L" type="number" min="0" value="${c.stock?.L ?? 0}"></div>
+      <div class="f-field"><label>XL</label><input class="c-XL" type="number" min="0" value="${c.stock?.XL ?? 0}"></div>
+      <div class="f-field"><label>2XL</label><input class="c-2XL" type="number" min="0" value="${c.stock?.["2XL"] ?? 0}"></div>
+      <button class="mini-btn del" type="button" style="height:36px" onclick="this.parentElement.remove()">X</button>
     </div>
   `).join("");
 }
 
-[custNameInput, custPhoneInput, custAddressInput].forEach(el => {
-  el.oninput = () => {
-    state.customer = {
-      name: custNameInput.value,
-      phone: custPhoneInput.value,
-      address: custAddressInput.value
-    };
-    localStorage.setItem("moov_v15_state", JSON.stringify(state));
-  };
-});
-
-document.querySelectorAll(".pay-btn").forEach(btn => {
-  btn.onclick = () => {
-    state.paymentMethod = btn.dataset.pay;
-    save();
-  };
-});
-
-document.getElementById("apply-promo-btn").onclick = () => {
-  state.promoCode = promoInput.value.trim().toUpperCase();
-  save();
+document.getElementById("add-color-row-btn").onclick = () => {
+  const current = Array.from(colorEditorList.querySelectorAll(".color-editor-row")).map(row => ({
+    name: row.querySelector(".c-name").value,
+    hex: row.querySelector(".c-hex").value,
+    img: row.querySelector(".c-img").value,
+    stock: { M: row.querySelector(".c-M").value, L: row.querySelector(".c-L").value, XL: row.querySelector(".c-XL").value, "2XL": row.querySelector(".c-2XL").value }
+  }));
+  current.push({ name: "New Color", hex: "#4b2e7e", img: "", stock: { M: 0, L: 0, XL: 0, "2XL": 0 } });
+  renderColorEditor(current);
 };
 
-function buildWhatsAppMessage(order, isShippingTransferNotice) {
-  const items = Array.isArray(order.items) ? order.items : [];
-  const lines = [
-    isShippingTransferNotice
-      ? `تحويل مصاريف الشحن - MOOV Order #${order.id}`
-      : `MOOV Order #${order.id}`,
-    `الاسم: ${order.customer || "Guest"}`,
-    `الموبايل: ${order.customerPhone || ""}`,
-    `العنوان: ${order.customerAddress || ""}`,
-    `طريقة الدفع: ${order.paymentMethod || "InstaPay"}`,
-    ...(order.paymentMethod === "COD"
-      ? [
-          `مصاريف الشحن: ${order.shippingFee || 0} EGP عبر ${order.shippingMethod} (${getTransferNumber(order.shippingMethod)})`,
-          `حالة الشحن: ${order.shippingPaid ? "تم التحويل / مرفق سكرين" : "بانتظار التحويل"}`,
-          `المتبقي عند الاستلام: ${order.dueOnDelivery ?? 0} EGP`
-        ]
-      : []),
-    ...items.map(it => `- ${it.name} [${it.size}] x${it.qty} (${it.price * it.qty} EGP)`),
-    `Subtotal: ${order.subtotal ?? order.total} EGP`,
-    ...(order.promoCode ? [`Promo (${order.promoCode}): -${order.discount || 0} EGP`] : []),
-    `Total: ${order.total} EGP`,
-    `مرفق سكرين التحويل.`
-  ];
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
-}
-
-function sendOrderWhatsApp(orderId, isShippingTransferNotice) {
-  const order = state.orders.find(o => String(o.id) === String(orderId));
-  if (!order) return;
-  window.open(buildWhatsAppMessage(order, isShippingTransferNotice), "_blank", "noopener,noreferrer");
-}
-
-function markShippingTransferred(orderId) {
-  const order = state.orders.find(o => String(o.id) === String(orderId));
-  if (!order) return;
-  order.shippingPaid = true;
-  orderMsg.textContent = `تم تأكيد تحويل شحن الطلب #${order.id} وإرسال الإشعار لواتساب.`;
-  save();
-  sendOrderWhatsApp(order.id, true);
-}
-
-function updateOrderStatus(orderId, newStatus) {
+function startEditProduct(id) {
   if (!isDev) return;
-  const order = state.orders.find(o => String(o.id) === String(orderId));
-  if (!order) return;
-  const oldStatus = order.status || "Processing";
-  if (oldStatus === newStatus) return;
+  const prod = state.products.find(p => p.id === id);
+  if (!prod) return;
+  editIdInput.value = String(prod.id);
+  pNameInput.value = prod.name;
+  pCategorySelect.value = cats.includes(prod.category) ? prod.category : cats[0];
+  pPriceInput.value = String(prod.price);
+  renderColorEditor(prod.colors);
+  formTitle.textContent = `Edit Product #${prod.id}`;
+  cancelEditBtn.style.display = "inline-block";
+  document.getElementById("product-form-section").scrollIntoView({ behavior: "smooth" });
+}
 
-  const items = Array.isArray(order.items) ? order.items : [];
+function resetProductForm() {
+  editIdInput.value = "";
+  productForm.reset();
+  renderColorEditor([{ name: "Black", hex: "#1c1430", img: "", stock: { M: 0, L: 0, XL: 0, "2XL": 0 } }]);
+  formTitle.textContent = "Add New Product, Colors & Stock";
+  cancelEditBtn.style.display = "none";
+}
 
-  if (oldStatus !== "Cancelled" && newStatus === "Cancelled") {
-    items.forEach(it => {
-      const prod = state.products.find(p => p.id === it.productId || p.name === it.name);
-      if (prod && prod.stock && SIZES.includes(it.size)) {
-        prod.stock[it.size] = (prod.stock[it.size] || 0) + (Number(it.qty) || 0);
-      }
-    });
-    order.status = newStatus;
-    orderMsg.textContent = `Order #${order.id} cancelled — stock restored.`;
-    save();
-    return;
-  }
-
-  if (oldStatus === "Cancelled" && newStatus !== "Cancelled") {
-    const insufficient = items.find(it => {
-      const prod = state.products.find(p => p.id === it.productId || p.name === it.name);
-      return !prod || (prod.stock?.[it.size] || 0) < (Number(it.qty) || 0);
-    });
-    if (insufficient) {
-      orderMsg.textContent = `Not enough stock to reopen Order #${order.id} (${insufficient.name} - ${insufficient.size}).`;
-      renderAuthAndOrders();
-      return;
-    }
-    items.forEach(it => {
-      const prod = state.products.find(p => p.id === it.productId || p.name === it.name);
-      if (prod && prod.stock && SIZES.includes(it.size)) {
-        prod.stock[it.size] = Math.max(0, (prod.stock[it.size] || 0) - (Number(it.qty) || 0));
-      }
-    });
-    order.status = newStatus;
-    orderMsg.textContent = `Order #${order.id} set to ${newStatus} — stock deducted.`;
-    save();
-    return;
-  }
-
-  order.status = newStatus;
-  orderMsg.textContent = `Order #${order.id} updated to ${newStatus}.`;
+function deleteProduct(id) {
+  if (!isDev) return;
+  state.products = state.products.filter(p => p.id !== id);
+  state.cart = state.cart.filter(ci => ci.id !== id);
+  if (editIdInput.value === String(id)) resetProductForm();
   save();
 }
 
-function renderAuthAndOrders() {
-  const pill = document.getElementById("account-pill");
-  const loggedOut = document.getElementById("auth-logged-out");
-  const loggedIn = document.getElementById("auth-logged-in");
-  const summary = document.getElementById("auth-summary");
-
-  if (state.user) {
-    pill.textContent = state.user.label;
-    loggedOut.style.display = "none";
-    loggedIn.style.display = "flex";
-    summary.textContent = "Signed in as " + state.user.label;
-  } else {
-    pill.textContent = "Guest";
-    loggedOut.style.display = "flex";
-    loggedIn.style.display = "none";
-  }
-
-  const ordersEl = document.getElementById("orders-list");
-  exportOrdersCsvBtn.disabled = state.orders.length === 0;
-  ordersEl.innerHTML = state.orders.length
-    ? state.orders.map(o => {
-        const itemsTxt = Array.isArray(o.items) && o.items.length
-          ? " — " + o.items.map(it => `${it.name} (${it.size} x${it.qty})`).join(", ")
-          : "";
-        const promoTxt = o.promoCode ? ` [${o.promoCode} -${o.discount || 0} EGP]` : "";
-        const payTxt = o.paymentMethod ? ` • ${o.paymentMethod}` : "";
-        const shipTxt = o.paymentMethod === "COD"
-          ? ` • شحن ${o.shippingFee || 0} ج.م (${o.shippingMethod}: ${o.shippingPaid ? "تم التحويل" : "بانتظار التحويل"}) • باقي ${o.dueOnDelivery ?? 0} ج.م`
-          : "";
-        const custTxt = o.customerPhone ? ` | ${o.customerPhone}` : "";
-        const addrTxt = o.customerAddress ? ` | ${o.customerAddress}` : "";
-        const opts = ORDER_STATUSES.map(st =>
-          `<option value="${st}"${(o.status || "Processing") === st ? " selected" : ""}>${st}</option>`
-        ).join("");
-        const selCls = "order-status-select" + (o.status === "Cancelled" ? " cancelled" : "");
-        const shipBtn = o.paymentMethod === "COD"
-          ? `<button class="order-ship-btn${o.shippingPaid ? " paid" : ""}" type="button" onclick="markShippingTransferred('${o.id}')">${o.shippingPaid ? "شحن محوّل ✓" : "تأكيد تحويل الشحن"}</button>`
-          : "";
-        const statusControl = isDev
-          ? `<select class="${selCls}" aria-label="Status for order ${o.id}" onchange="updateOrderStatus('${o.id}', this.value)">${opts}</select>`
-          : `<span class="stock-pill">${o.status || "Processing"}</span>`;
-        return `
-          <div class="order-row">
-            <div class="order-meta"><strong>#${o.id}</strong> &mdash; ${o.total} EGP${promoTxt}${payTxt}${shipTxt} (${o.customer || "Guest"}${custTxt}${addrTxt})${itemsTxt}</div>
-            <div class="order-actions">
-              ${shipBtn}
-              <button class="order-wa-btn" type="button" onclick="sendOrderWhatsApp('${o.id}', false)">واتساب</button>
-              ${statusControl}
-            </div>
-          </div>
-        `;
-      }).join("")
-    : "<p>No orders placed yet.</p>";
-}
-
-function csvEscape(v) {
-  const s = String(v ?? "");
-  return `"${s.replace(/"/g, '""')}"`;
-}
-
-exportOrdersCsvBtn.onclick = () => {
-  if (!isDev || !state.orders.length) return;
-  const header = ["Order ID", "Date", "Customer", "Phone", "Address", "Payment Method", "Shipping Fee", "Shipping Method", "Shipping Paid", "Due On Delivery", "Status", "Promo Code", "Discount (EGP)", "Total (EGP)", "Items"];
-  const rows = state.orders.map(o => {
-    const itemsStr = Array.isArray(o.items)
-      ? o.items.map(it => `${it.name} [${it.size}] x${it.qty}`).join(" | ")
-      : "";
-    return [
-      csvEscape(o.id),
-      csvEscape(o.date || ""),
-      csvEscape(o.customer || "Guest"),
-      csvEscape(o.customerPhone || ""),
-      csvEscape(o.customerAddress || ""),
-      csvEscape(o.paymentMethod || "InstaPay"),
-      csvEscape(o.shippingFee ?? 0),
-      csvEscape(o.shippingMethod || ""),
-      csvEscape(o.shippingPaid ? "Yes" : "No"),
-      csvEscape(o.dueOnDelivery ?? 0),
-      csvEscape(o.status || "Processing"),
-      csvEscape(o.promoCode || ""),
-      csvEscape(o.discount ?? 0),
-      csvEscape(o.total ?? 0),
-      csvEscape(itemsStr)
-    ].join(",");
-  });
-  const csvContent = "\uFEFF" + [header.map(csvEscape).join(","), ...rows].join("\n");
-  const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "moov-orders.csv";
-  a.click();
-  URL.revokeObjectURL(url);
-};
-
-function renderAll() {
-  applyDevMode();
-  renderCategories();
-  renderSizeFilterBar();
-  renderProducts();
-  renderCart();
-  renderAuthAndOrders();
-  catalogJson.value = JSON.stringify(state.products, null, 2);
-}
-
-// Product Form Events
 productForm.onsubmit = e => {
   e.preventDefault();
   if (!isDev) return;
-  const stock = {};
-  SIZES.forEach(sz => {
-    const n = Number(document.getElementById("stock-" + sz).value);
-    stock[sz] = Number.isFinite(n) && n >= 0 ? Math.floor(n) : 0;
-  });
-
+  const rows = Array.from(colorEditorList.querySelectorAll(".color-editor-row"));
+  const colors = rows.map((row, i) => ({
+    name: row.querySelector(".c-name").value.trim() || `Color ${i + 1}`,
+    hex: row.querySelector(".c-hex").value || "#4b2e7e",
+    img: row.querySelector(".c-img").value.trim(),
+    stock: normalizeStock({
+      M: row.querySelector(".c-M").value,
+      L: row.querySelector(".c-L").value,
+      XL: row.querySelector(".c-XL").value,
+      "2XL": row.querySelector(".c-2XL").value
+    })
+  }));
   const payload = {
     name: pNameInput.value.trim(),
     category: pCategorySelect.value,
     price: Math.max(0, Number(pPriceInput.value) || 0),
-    img: (pImgInput.value || "").trim(),
-    stock
+    colors: colors.length ? colors : [{ name: "Default", hex: "#4b2e7e", img: "", stock: normalizeStock({}) }]
   };
-
   if (editIdInput.value) {
     const id = Number(editIdInput.value);
     const idx = state.products.findIndex(p => p.id === id);
@@ -1304,212 +992,272 @@ productForm.onsubmit = e => {
     state.products.push({ id: nextId, ...payload });
     formMsg.textContent = `Added #${nextId}`;
   }
-
   resetProductForm();
   save();
 };
 cancelEditBtn.onclick = resetProductForm;
 
-// Catalog JSON Export / Import
-document.getElementById("load-json-btn").onclick = () => {
+/* Cart */
+function addToCart(id) {
+  const prod = state.products.find(p => p.id === id);
+  if (!prod) return;
+  const color = getActiveColor(prod);
+  const size = getSize(prod);
+  const avail = color.stock?.[size] || 0;
+  if (avail <= 0) return;
+  const existing = state.cart.find(i => i.id === id && i.colorName === color.name && i.size === size);
+  if ((existing?.qty || 0) + 1 > avail) return;
+  if (existing) existing.qty += 1;
+  else state.cart.push({ id: prod.id, name: prod.name, price: prod.price, img: color.img, colorName: color.name, colorHex: color.hex, size, qty: 1 });
+  save();
+}
+
+function changeQty(id, colorName, size, delta) {
+  const prod = state.products.find(p => p.id === id);
+  const color = prod?.colors.find(c => c.name === colorName) || prod?.colors[0];
+  const item = state.cart.find(i => i.id === id && i.colorName === colorName && i.size === size);
+  if (!item) return;
+  const maxQty = color?.stock?.[size] ?? item.qty;
+  const nextQty = item.qty + delta;
+  if (nextQty > maxQty) return;
+  if (nextQty <= 0) state.cart = state.cart.filter(i => !(i.id === id && i.colorName === colorName && i.size === size));
+  else item.qty = nextQty;
+  save();
+}
+
+function calcCartTotals() {
+  const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const code = (state.promoCode || "").trim().toUpperCase();
+  const rule = PROMO_CODES[code];
+  let discount = 0;
+  if (rule && subtotal > 0) discount = rule.type === "percent" ? Math.round((subtotal * rule.value) / 100) : Math.min(subtotal, rule.value);
+  const shipping = subtotal > 0 ? SHIPPING_FEE : 0;
+  const itemsAfterDiscount = Math.max(0, subtotal - discount);
+  return { subtotal, discount, shipping, total: itemsAfterDiscount + shipping, dueOnDelivery: state.paymentMethod === "COD" ? itemsAfterDiscount : 0, validCode: rule ? code : "" };
+}
+
+function getTransferNumber(method) { return method === "Vodafone Cash" ? VODAFONE_CASH_NUMBER : INSTAPAY_NUMBER; }
+
+function renderPaymentMethod() {
+  document.querySelectorAll(".pay-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.pay === state.paymentMethod));
+  const disabledAttr = state.cart.length === 0 ? "disabled" : "";
+  if (state.paymentMethod === "InstaPay" || state.paymentMethod === "Vodafone Cash") {
+    const num = getTransferNumber(state.paymentMethod);
+    payInfo.innerHTML = `<div class="pay-copy-row"><span>${state.paymentMethod}: <strong>${num}</strong></span><button class="copy-btn" type="button" onclick="copyPaymentRef('${num}')">نسخ الرقم</button></div><button class="wa-screen-btn" type="button" ${disabledAttr} onclick="placeOrder(true)">حوّلت؟ إرسال الأوردر + السكرين لواتساب</button>`;
+  } else if (state.paymentMethod === "COD") {
+    const shipNum = getTransferNumber(state.shippingMethod);
+    payInfo.innerHTML = `<div style="direction:rtl;text-align:right;font-weight:700;">مصاريف الشحن (${SHIPPING_FEE} ج.م) تُحوّل مقدمًا، والباقي عند الاستلام:</div><div class="ship-method-row"><button class="ship-chip${state.shippingMethod === "InstaPay" ? " active" : ""}" type="button" onclick="setShippingMethod('InstaPay')">شحن InstaPay</button><button class="ship-chip${state.shippingMethod === "Vodafone Cash" ? " active" : ""}" type="button" onclick="setShippingMethod('Vodafone Cash')">شحن Vodafone Cash</button></div><div class="pay-copy-row"><span>رقم تحويل الشحن: <strong>${shipNum}</strong></span><button class="copy-btn" type="button" onclick="copyPaymentRef('${shipNum}')">نسخ الرقم</button></div><button class="wa-screen-btn" type="button" ${disabledAttr} onclick="placeOrder(true)">حوّلت الشحن؟ تأكيد الطلب + إرسال السكرين لواتساب</button>`;
+  } else {
+    payInfo.innerHTML = `<div class="card-fields"><input class="full" type="text" placeholder="Card number (demo)"><input type="text" placeholder="MM/YY"><input type="password" placeholder="CVV"></div>`;
+  }
+}
+
+function setShippingMethod(method) { state.shippingMethod = method; save(); }
+function copyPaymentRef(text) { navigator.clipboard?.writeText?.(text).catch(() => {}); promoMsg.textContent = `تم نسخ الرقم: ${text}`; }
+
+function renderCart() {
+  const container = document.getElementById("cart-items");
+  const count = state.cart.reduce((s, i) => s + i.qty, 0);
+  const { subtotal, discount, shipping, total, dueOnDelivery, validCode } = calcCartTotals();
+  custNameInput.value = state.customer.name || "";
+  custPhoneInput.value = state.customer.phone || "";
+  custAddressInput.value = state.customer.address || "";
+  document.getElementById("cart-count").textContent = count;
+  document.getElementById("cart-subtotal").textContent = subtotal + " EGP";
+  document.getElementById("cart-discount").textContent = "-" + discount + " EGP";
+  document.getElementById("cart-shipping").textContent = shipping + " EGP";
+  document.getElementById("cart-total-label").textContent = state.paymentMethod === "COD" && subtotal > 0 ? "Total (COD)" : "Total";
+  document.getElementById("cart-total").textContent = state.paymentMethod === "COD" && subtotal > 0 ? `${total} EGP (شحن ${shipping} + استلام ${dueOnDelivery})` : total + " EGP";
+  const hasItems = state.cart.length > 0;
+  checkoutBtn.disabled = payNowBtn.disabled = whatsappBtn.disabled = !hasItems;
+  promoInput.value = state.promoCode || "";
+  promoMsg.textContent = validCode ? `Applied ${validCode} (-${discount} EGP)` : (state.promoCode ? "Invalid promo code" : "");
+  renderPaymentMethod();
+  if (!hasItems) { container.innerHTML = '<p style="color:var(--muted);margin:0;">Your cart is empty.</p>'; return; }
+  container.innerHTML = state.cart.map(i => `
+    <div class="cart-item">
+      <div style="width:60px;height:60px;border-radius:8px;background:var(--soft);overflow:hidden;">${i.img ? `<img src="${i.img}" alt="${i.name}" onerror="this.remove()">` : ""}</div>
+      <div>
+        <div style="font-weight:700;font-size:14px;">${i.name} <span class="size-chip">${i.colorName || ""} · ${i.size}</span></div>
+        <div style="color:var(--brand);font-weight:700;font-size:13px;">${i.price} EGP</div>
+        <div class="qty-box">
+          <button type="button" onclick="changeQty(${i.id},'${i.colorName || ""}','${i.size}',-1)">-</button>
+          <span>${i.qty}</span>
+          <button type="button" onclick="changeQty(${i.id},'${i.colorName || ""}','${i.size}',1)">+</button>
+        </div>
+      </div>
+      <button class="remove-btn" type="button" onclick="changeQty(${i.id},'${i.colorName || ""}','${i.size}',-999)">Remove</button>
+    </div>
+  `).join("");
+}
+
+[custNameInput, custPhoneInput, custAddressInput].forEach(el => {
+  el.oninput = () => {
+    state.customer = { name: custNameInput.value, phone: custPhoneInput.value, address: custAddressInput.value };
+    localStorage.setItem("moov_v16_state", JSON.stringify(state));
+  };
+});
+document.querySelectorAll(".pay-btn").forEach(btn => { btn.onclick = () => { state.paymentMethod = btn.dataset.pay; save(); }; });
+document.getElementById("apply-promo-btn").onclick = () => { state.promoCode = promoInput.value.trim().toUpperCase(); save(); };
+
+function buildWhatsAppMessage(order, isShippingTransferNotice) {
+  const lines = [
+    isShippingTransferNotice ? `تحويل مصاريف الشحن - MOOV Order #${order.id}` : `MOOV Order #${order.id}`,
+    `الاسم: ${order.customer || "Guest"}`, `الموبايل: ${order.customerPhone || ""}`, `العنوان: ${order.customerAddress || ""}`,
+    `طريقة الدفع: ${order.paymentMethod || "InstaPay"}`,
+    ...(order.items || []).map(it => `- ${it.name} [${it.colorName || ""} · ${it.size}] x${it.qty} (${it.price * it.qty} EGP)`),
+    `Total: ${order.total} EGP`, `مرفق سكرين التحويل.`
+  ];
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+}
+
+function sendOrderWhatsApp(orderId, notice) {
+  const order = state.orders.find(o => String(o.id) === String(orderId));
+  if (order) window.open(buildWhatsAppMessage(order, notice), "_blank", "noopener,noreferrer");
+}
+
+function markShippingTransferred(orderId) {
+  const order = state.orders.find(o => String(o.id) === String(orderId));
+  if (!order) return;
+  order.shippingPaid = true;
+  save();
+  sendOrderWhatsApp(order.id, true);
+}
+
+function updateOrderStatus(orderId, newStatus) {
   if (!isDev) return;
-  catalogJson.value = JSON.stringify(state.products, null, 2);
-  catalogMsg.textContent = `Loaded ${state.products.length} products.`;
+  const order = state.orders.find(o => String(o.id) === String(orderId));
+  if (!order || order.status === newStatus) return;
+  const oldStatus = order.status || "Processing";
+  const items = order.items || [];
+  if (oldStatus !== "Cancelled" && newStatus === "Cancelled") {
+    items.forEach(it => {
+      const prod = state.products.find(p => p.id === it.productId || p.name === it.name);
+      const col = prod?.colors.find(c => c.name === it.colorName) || prod?.colors[0];
+      if (col?.stock && SIZES.includes(it.size)) col.stock[it.size] = (col.stock[it.size] || 0) + (Number(it.qty) || 0);
+    });
+  } else if (oldStatus === "Cancelled" && newStatus !== "Cancelled") {
+    items.forEach(it => {
+      const prod = state.products.find(p => p.id === it.productId || p.name === it.name);
+      const col = prod?.colors.find(c => c.name === it.colorName) || prod?.colors[0];
+      if (col?.stock && SIZES.includes(it.size)) col.stock[it.size] = Math.max(0, (col.stock[it.size] || 0) - (Number(it.qty) || 0));
+    });
+  }
+  order.status = newStatus;
+  orderMsg.textContent = `Order #${order.id} updated to ${newStatus}.`;
+  save();
+}
+
+function renderAuthAndOrders() {
+  document.getElementById("account-pill").textContent = state.user ? state.user.label : "Guest";
+  document.getElementById("auth-logged-out").style.display = state.user ? "none" : "flex";
+  document.getElementById("auth-logged-in").style.display = state.user ? "flex" : "none";
+  if (state.user) document.getElementById("auth-summary").textContent = "Signed in as " + state.user.label;
+
+  const ordersEl = document.getElementById("orders-list");
+  exportOrdersCsvBtn.disabled = state.orders.length === 0;
+  ordersEl.innerHTML = state.orders.length ? state.orders.map(o => {
+    const itemsTxt = (o.items || []).map(it => `${it.name} (${it.colorName || ""} · ${it.size} x${it.qty})`).join(", ");
+    const opts = ORDER_STATUSES.map(st => `<option value="${st}"${(o.status || "Processing") === st ? " selected" : ""}>${st}</option>`).join("");
+    return `<div class="order-row"><div class="order-meta"><strong>#${o.id}</strong> — ${o.total} EGP • ${o.paymentMethod} (${o.customer || "Guest"} | ${o.customerPhone || ""}) — ${itemsTxt}</div><div class="order-actions"><button class="order-wa-btn" type="button" onclick="sendOrderWhatsApp('${o.id}',false)">واتساب</button><select class="order-status-select${o.status === "Cancelled" ? " cancelled" : ""}" onchange="updateOrderStatus('${o.id}',this.value)">${opts}</select></div></div>`;
+  }).join("") : "<p>No orders placed yet.</p>";
+}
+
+function csvEscape(v) { return `"${String(v ?? "").replace(/"/g, '""')}"`; }
+exportOrdersCsvBtn.onclick = () => {
+  if (!isDev || !state.orders.length) return;
+  const header = ["Order ID","Date","Customer","Phone","Address","Payment Method","Status","Total (EGP)","Items"];
+  const rows = state.orders.map(o => [o.id,o.date,o.customer,o.customerPhone,o.customerAddress,o.paymentMethod,o.status,o.total,(o.items||[]).map(it=>`${it.name}[${it.colorName}·${it.size}]x${it.qty}`).join(" | ")].map(csvEscape).join(","));
+  const blob = new Blob(["\uFEFF" + [header.map(csvEscape).join(","), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "moov-orders.csv"; a.click();
 };
 
+function renderAll() {
+  applyDevMode(); renderCategories(); renderSizeFilterBar(); renderProducts(); renderCart(); renderAuthAndOrders();
+  catalogJson.value = JSON.stringify(state.products, null, 2);
+}
+
+document.getElementById("load-json-btn").onclick = () => { if (isDev) catalogJson.value = JSON.stringify(state.products, null, 2); };
 document.getElementById("download-json-btn").onclick = () => {
   if (!isDev) return;
   const blob = new Blob([JSON.stringify(state.products, null, 2)], { type: "application/json" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "moov-products.json";
-  a.click();
-  URL.revokeObjectURL(url);
-  catalogMsg.textContent = "Downloaded moov-products.json";
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "moov-products.json"; a.click();
 };
-
 document.getElementById("upload-json-input").onchange = e => {
-  if (!isDev) return;
-  const file = e.target.files?.[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    catalogJson.value = String(reader.result || "");
-    catalogMsg.textContent = `Loaded file: ${file.name}. Click Apply JSON to save.`;
-  };
-  reader.readAsText(file);
+  const f = e.target.files?.[0]; if (!f || !isDev) return;
+  const r = new FileReader(); r.onload = () => { catalogJson.value = String(r.result || ""); }; r.readAsText(f);
 };
-
 document.getElementById("apply-json-btn").onclick = () => {
   if (!isDev) return;
   try {
     const parsed = JSON.parse(catalogJson.value.trim());
-    if (!Array.isArray(parsed)) throw new Error("JSON must be an array");
-    state.products = normalizeProducts(parsed);
-    state.cart = state.cart.filter(ci => {
-      const prod = state.products.find(p => p.id === ci.id);
-      return prod && (prod.stock?.[ci.size] || 0) >= ci.qty;
-    });
-    resetProductForm();
-    save();
-    catalogMsg.textContent = `Applied ${state.products.length} products with stock.`;
-  } catch (err) {
-    catalogMsg.textContent = "Invalid JSON: " + err.message;
-  }
+    if (!Array.isArray(parsed)) throw new Error("Must be array");
+    state.products = normalizeProducts(parsed); resetProductForm(); save(); catalogMsg.textContent = "Applied JSON.";
+  } catch (err) { catalogMsg.textContent = "Invalid JSON: " + err.message; }
 };
 
-// Events
 document.getElementById("open").onclick = () => { closeOverlays(); menu.classList.add("show"); backdrop.classList.add("show"); };
 document.getElementById("close").onclick = closeOverlays;
 document.getElementById("cart-open").onclick = () => { closeOverlays(); cartDrawer.classList.add("show"); backdrop.classList.add("show"); };
 document.getElementById("cart-close").onclick = closeOverlays;
+document.getElementById("detail-close").onclick = closeOverlays;
 document.getElementById("continue-shopping-btn").onclick = closeOverlays;
-payNowBtn.onclick = () => {
-  paymentSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  document.querySelector(".pay-btn.active")?.focus();
-};
+payNowBtn.onclick = () => paymentSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
 document.getElementById("auth-open").onclick = () => { closeOverlays(); authModal.classList.add("show"); backdrop.classList.add("show"); };
 document.getElementById("auth-close").onclick = closeOverlays;
 backdrop.onclick = closeOverlays;
 
-searchInput.oninput = () => {
-  state.search = searchInput.value;
-  localStorage.setItem("moov_v15_state", JSON.stringify(state));
-  renderProducts();
-};
-clearSearchBtn.onclick = () => {
-  state.search = "";
-  save();
-};
-
+searchInput.oninput = () => { state.search = searchInput.value; localStorage.setItem("moov_v16_state", JSON.stringify(state)); renderProducts(); };
+clearSearchBtn.onclick = () => { state.search = ""; save(); };
 document.getElementById("shop-now-cta").onclick = () => title.scrollIntoView({ behavior: "smooth" });
 resetBtn.onclick = () => { state.category = null; state.sizeFilter = null; save(); };
 
 function validateCustomerInfo() {
-  const name = custNameInput.value.trim();
-  const phone = custPhoneInput.value.trim();
-  const address = custAddressInput.value.trim();
-  if (!name || !phone || !address) {
-    promoMsg.textContent = "من فضلك اكتب اسم العميل ورقم الموبايل والعنوان التفصيلي.";
-    if (!name) custNameInput.focus();
-    else if (!phone) custPhoneInput.focus();
-    else custAddressInput.focus();
-    return null;
-  }
+  const name = custNameInput.value.trim(), phone = custPhoneInput.value.trim(), address = custAddressInput.value.trim();
+  if (!name || !phone || !address) { promoMsg.textContent = "من فضلك اكتب اسم العميل ورقم الموبايل والعنوان التفصيلي."; return null; }
   state.customer = { name, phone, address };
   return { name, phone, address };
 }
 
 function placeOrder(shippingPaidNotice) {
   if (!state.cart.length) return;
-  const cust = validateCustomerInfo();
-  if (!cust) return;
-
-  let subtotal = 0;
-  const boughtItems = [];
+  const cust = validateCustomerInfo(); if (!cust) return;
+  let subtotal = 0; const boughtItems = [];
   state.cart.forEach(item => {
     const prod = state.products.find(p => p.id === item.id);
-    const avail = prod?.stock?.[item.size] || 0;
+    const col = prod?.colors.find(c => c.name === item.colorName) || prod?.colors[0];
+    const avail = col?.stock?.[item.size] || 0;
     const buyQty = Math.min(item.qty, avail);
-    if (prod && buyQty > 0) {
-      prod.stock[item.size] = avail - buyQty;
+    if (col && buyQty > 0) {
+      col.stock[item.size] = avail - buyQty;
       subtotal += item.price * buyQty;
-      boughtItems.push({ productId: prod.id, name: item.name, size: item.size, qty: buyQty, price: item.price });
+      boughtItems.push({ productId: prod.id, name: item.name, colorName: col.name, size: item.size, qty: buyQty, price: item.price });
     }
   });
   if (!boughtItems.length) return;
-
-  const code = (state.promoCode || "").trim().toUpperCase();
-  const rule = PROMO_CODES[code];
-  const discount = rule ? (rule.type === "percent" ? Math.round((subtotal * rule.value) / 100) : Math.min(subtotal, rule.value)) : 0;
-  const shippingFee = SHIPPING_FEE;
-  const itemsAfterDiscount = Math.max(0, subtotal - discount);
-  const total = itemsAfterDiscount + shippingFee;
-  const paymentMethod = state.paymentMethod || "InstaPay";
-  const dueOnDelivery = paymentMethod === "COD" ? itemsAfterDiscount : 0;
+  const { discount, shipping, total, dueOnDelivery, validCode } = calcCartTotals();
   const orderId = Date.now().toString().slice(-5);
-
   const newOrder = {
-    id: orderId,
-    date: new Date().toISOString().slice(0, 10),
-    customer: cust.name,
-    customerPhone: cust.phone,
-    customerAddress: cust.address,
-    paymentMethod,
-    shippingFee,
-    shippingMethod: state.shippingMethod || "InstaPay",
-    shippingPaid: Boolean(shippingPaidNotice),
-    dueOnDelivery,
-    subtotal,
-    promoCode: rule ? code : "",
-    discount,
-    total,
-    status: "Processing",
-    items: boughtItems
+    id: orderId, date: new Date().toISOString().slice(0, 10), customer: cust.name, customerPhone: cust.phone, customerAddress: cust.address,
+    paymentMethod: state.paymentMethod, shippingFee: shipping, shippingMethod: state.shippingMethod, shippingPaid: Boolean(shippingPaidNotice),
+    dueOnDelivery, subtotal, promoCode: validCode, discount, total, status: "Processing", items: boughtItems
   };
-
-  state.orders.unshift(newOrder);
-  state.cart = [];
-  state.promoCode = "";
-  orderMsg.textContent = `Order #${orderId} (${paymentMethod}) confirmed & sent to WhatsApp — stock deducted.`;
-  save();
-  closeOverlays();
-
+  state.orders.unshift(newOrder); state.cart = []; state.promoCode = "";
+  save(); closeOverlays();
   window.open(buildWhatsAppMessage(newOrder, Boolean(shippingPaidNotice)), "_blank", "noopener,noreferrer");
 }
 
 checkoutBtn.onclick = () => placeOrder(false);
 whatsappBtn.onclick = () => placeOrder(true);
 
-const tabLogin = document.getElementById("tab-login");
-const tabRegister = document.getElementById("tab-register");
-const nameField = document.getElementById("name-field");
-const authSubmit = document.getElementById("auth-submit");
+const tabLogin = document.getElementById("tab-login"), tabRegister = document.getElementById("tab-register"), nameField = document.getElementById("name-field"), authSubmit = document.getElementById("auth-submit");
+tabLogin.onclick = () => { authMode = "login"; tabLogin.classList.add("active"); tabRegister.classList.remove("active"); nameField.style.display = "none"; authSubmit.textContent = "Sign In"; };
+tabRegister.onclick = () => { authMode = "register"; tabRegister.classList.add("active"); tabLogin.classList.remove("active"); nameField.style.display = "flex"; authSubmit.textContent = "Create Account"; };
+document.getElementById("auth-form").onsubmit = e => { e.preventDefault(); state.user = { label: document.getElementById("auth-name").value.trim() || document.getElementById("auth-email").value.trim() || "Member" }; save(); closeOverlays(); };
+document.querySelectorAll("[data-oauth]").forEach(btn => { btn.onclick = () => { state.user = { label: btn.dataset.oauth + " User" }; save(); closeOverlays(); }; });
+document.getElementById("logout-btn").onclick = () => { state.user = null; save(); closeOverlays(); };
 
-tabLogin.onclick = () => {
-  authMode = "login";
-  tabLogin.classList.add("active");
-  tabRegister.classList.remove("active");
-  nameField.style.display = "none";
-  authSubmit.textContent = "Sign In";
-};
-tabRegister.onclick = () => {
-  authMode = "register";
-  tabRegister.classList.add("active");
-  tabLogin.classList.remove("active");
-  nameField.style.display = "flex";
-  authSubmit.textContent = "Create Account";
-};
-
-document.getElementById("auth-form").onsubmit = e => {
-  e.preventDefault();
-  const email = document.getElementById("auth-email").value.trim();
-  const name = document.getElementById("auth-name").value.trim();
-  state.user = { label: name || email || "Member" };
-  if (!state.customer.name && name) state.customer.name = name;
-  save();
-  closeOverlays();
-};
-
-document.querySelectorAll("[data-oauth]").forEach(btn => {
-  btn.onclick = () => {
-    state.user = { label: btn.dataset.oauth + " User" };
-    save();
-    closeOverlays();
-  };
-});
-
-document.getElementById("logout-btn").onclick = () => {
-  state.user = null;
-  save();
-  closeOverlays();
-};
-
-initCategorySelect();
-initHero();
-applyDevMode();
-renderAll();
+initCategorySelect(); initHero(); resetProductForm(); applyDevMode(); renderAll();
 </script>
 </body>
 </html>
