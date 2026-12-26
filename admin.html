@@ -448,7 +448,7 @@ drawOrders=function(){
  previousDrawOrders();
  const toolbar=document.createElement("div");
  toolbar.className="report-tools order-report-tools";
- toolbar.innerHTML='<input id="order-search" type="search" dir="rtl" placeholder="بحث برقم الطلب أو العميل أو الهاتف"><label><span>من</span><input id="order-from" type="date" dir="ltr"></label><label><span>إلى</span><input id="order-to" type="date" dir="ltr"></label>';
+ toolbar.innerHTML='<input id="order-search" type="search" dir="rtl" placeholder="بحث برقم الطلب أو العميل أو الهاتف"><label><span>من</span><input id="order-from" type="date" lang="en-US" dir="ltr"></label><label><span>إلى</span><input id="order-to" type="date" lang="en-US" dir="ltr"></label>';
  $("orders").prepend(toolbar);
  const apply=()=>{
   const term=($("order-search").value||"").trim().toLowerCase();
@@ -472,7 +472,7 @@ initReportDates();
 .order-report-tools{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;direction:rtl;align-items:center}
 .order-report-tools>input{width:100%;min-width:0;direction:rtl;text-align:right}
 .order-report-tools label{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;align-items:center;min-width:0;white-space:nowrap}
-.order-report-tools label input{width:100%;min-width:0;direction:ltr;text-align:left;unicode-bidi:isolate}
+.order-report-tools label input{width:100%;min-width:0;direction:ltr!important;text-align:left!important;unicode-bidi:isolate;writing-mode:horizontal-tb}.order-report-tools input[type="date"]{color-scheme:light}
 @media(min-width:900px){.order-report-tools{grid-template-columns:minmax(240px,2fr) minmax(190px,1fr) minmax(190px,1fr)}}
 </style>
 
