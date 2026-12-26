@@ -82,4 +82,16 @@ async function load(){
 }
 m.onclick=async e=>{const id=e.target.dataset.cancel;if(!id||!confirm("تلغي الطلب؟"))return;const {error}=await db.rpc("cancel_my_order",{p_id:+id});if(error)alert("مينفعش يتلغي دلوقتي");load()};
 load();setInterval(()=>{if(!document.hidden)load()},20000);document.onvisibilitychange=()=>{if(!document.hidden)load()};
-</script></body></html>
+</script>
+<style id="moov-desktop-layout">
+@media (min-width: 900px) {
+  main { max-width: 860px; padding: 28px 24px 48px; }
+  .card { padding: 22px 24px; margin-bottom: 16px; }
+  .steps { max-width: 760px; margin: 0 auto 18px; padding: 20px 16px; }
+  .step i { width: 50px; height: 50px; }
+  .total { font-size: 21px; }
+  header { padding: 18px clamp(24px, 5vw, 72px); }
+}
+</style>
+
+</body></html>
