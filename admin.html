@@ -360,4 +360,111 @@ render=function(){
 }
 </style>
 
+
+<style id="moov-reports-style">
+.report-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.report-tools input{min-width:130px;flex:1}
+.report-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.report-card{background:#fff;border:1px solid #ececf0;border-radius:15px;padding:14px;min-width:0}
+.report-card small{display:block;color:#71717a;margin-bottom:5px}
+.report-card b{font-size:22px;overflow-wrap:anywhere}
+.report-card .sub{font-size:12px;color:#71717a;margin-top:4px}
+.report-table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}
+.report-table th,.report-table td{padding:10px 8px;border-bottom:1px solid #eee;text-align:right;font-size:13px}
+.report-table th{background:#f2f0f7}
+.report-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.report-actions button{flex:1}
+@media(min-width:900px){.report-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.report-tools{align-items:center}.report-tools input{max-width:230px}}
+</style>
+<script id="moov-management-reports">
+const moneyEGP=v=>Math.round(Number(v)||0).toLocaleString("ar-EG")+" ج.م";
+const localDateValue=d=>{const x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10)};
+let reportFrom="",reportTo="";
+function initReportDates(){
+ const now=new Date(),from=new Date(now);from.setDate(from.getDate()-29);
+ reportFrom=localDateValue(from);reportTo=localDateValue(now);
+}
+function reportRangeOrders(){
+ const from=reportFrom?new Date(reportFrom+"T00:00:00"):null;
+ const to=reportTo?new Date(reportTo+"T23:59:59.999"):null;
+ return orders.filter(o=>{
+  const d=new Date(o.created_at);
+  return (!from||d>=from)&&(!to||d<=to);
+ });
+}
+function renderAnalytics(){
+ const selected=reportRangeOrders(),valid=selected.filter(o=>o.status!=="Cancelled");
+ const sales=valid.reduce((s,o)=>s+num(o.total),0);
+ const delivered=valid.filter(o=>o.status==="Delivered");
+ const deliveredSales=delivered.reduce((s,o)=>s+num(o.total),0);
+ const pending=valid.filter(o=>!["Delivered","Cancelled"].includes(o.status||"Processing"));
+ const avg=valid.length?sales/valid.length:0;
+ const top={};
+ valid.forEach(o=>(o.items||[]).forEach(i=>{
+  const key=String(i.name||("منتج "+(i.productId||i.id||"")));
+  top[key]=(top[key]||0)+num(i.qty||i.quantity||1);
+ }));
+ const best=Object.entries(top).sort((a,b)=>b[1]-a[1]).slice(0,5);
+ const host=$("home");
+ let box=$("report-panel");
+ if(!box){box=document.createElement("div");box.id="report-panel";host.prepend(box)}
+ box.innerHTML=`<h3>📈 ملخص المبيعات</h3>
+ <div class="report-tools"><label>من <input id="report-from" type="date" value="${esc(reportFrom)}"></label><label>إلى <input id="report-to" type="date" value="${esc(reportTo)}"></label><button id="report-reset">آخر 30 يوم</button></div>
+ <div class="report-grid">
+ <div class="report-card"><small>قيمة الطلبات غير الملغية</small><b>${moneyEGP(sales)}</b><div class="sub">${valid.length} طلب</div></div>
+ <div class="report-card"><small>مبيعات الطلبات المسلّمة</small><b>${moneyEGP(deliveredSales)}</b><div class="sub">${delivered.length} طلب مكتمل</div></div>
+ <div class="report-card"><small>متوسط قيمة الطلب</small><b>${moneyEGP(avg)}</b><div class="sub">للطلبات غير الملغية</div></div>
+ <div class="report-card"><small>طلبات قيد التنفيذ</small><b>${pending.length}</b><div class="sub">لا تشمل الملغي أو المسلّم</div></div>
+ </div>
+ <h3>🏆 المنتجات الأكثر مبيعاً (بالكمية)</h3>
+ <div class="report-card">${best.length?`<table class="report-table"><thead><tr><th>المنتج</th><th>الكمية</th></tr></thead><tbody>${best.map(([n,q])=>`<tr><td>${esc(n)}</td><td>${q}</td></tr>`).join("")}</tbody></table>`:"لا توجد مبيعات في الفترة المحددة."}</div>
+ <div class="report-actions"><button id="report-csv" class="main">تصدير تقرير الفترة CSV</button><button id="inventory-csv">تصدير المخزون CSV</button></div>
+ <p class="muted">الأرقام تشمل الطلبات غير الملغية، وليست أرباحاً صافية. حساب الربح يحتاج إدخال تكلفة شراء كل منتج.</p>`;
+ $("report-from").onchange=e=>{reportFrom=e.target.value;renderAnalytics()};
+ $("report-to").onchange=e=>{reportTo=e.target.value;renderAnalytics()};
+ $("report-reset").onclick=()=>{initReportDates();renderAnalytics()};
+ $("report-csv").onclick=()=>exportReportCsv(selected);
+ $("inventory-csv").onclick=exportInventoryCsv;
+}
+function downloadCsv(filename,rows){
+ const quote=v=>{let s=String(v??"");if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
+ const blob=new Blob(["\ufeff"+rows.map(r=>r.map(quote).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function exportReportCsv(rows){
+ const data=[["رقم الطلب","التاريخ","العميل","الهاتف","طريقة الدفع","حالة الطلب","قيمة المنتجات","الخصم","الشحن","الإجمالي","المنتجات"]];
+ rows.forEach(o=>data.push([o.id,o.created_at,o.customer,o.customer_phone,o.payment_method,o.status,o.subtotal,o.discount,o.shipping_fee,o.total,(o.items||[]).map(i=>(i.name||"")+" × "+(i.qty||i.quantity||1)).join(" | ")]));
+ downloadCsv("moov-sales-report.csv",data);
+}
+function exportInventoryCsv(){
+ const rows=[["رقم المنتج","المنتج","القسم","اللون","المقاس","الكمية","السعر"]];
+ products.forEach(p=>variants(p).forEach(([color,stock])=>sizesFor(p.category).forEach(size=>rows.push([p.id,p.name,AR[p.category]||p.category,color,size,num(stock[size]),p.price]))));
+ downloadCsv("moov-inventory.csv",rows);
+}
+const previousRender=render;
+render=function(){previousRender();renderAnalytics()};
+const previousDrawOrders=drawOrders;
+drawOrders=function(){
+ previousDrawOrders();
+ const toolbar=document.createElement("div");
+ toolbar.className="report-tools";
+ toolbar.innerHTML='<input id="order-search" type="search" placeholder="بحث برقم الطلب أو العميل أو الهاتف"><label>من <input id="order-from" type="date"></label><label>إلى <input id="order-to" type="date"></label>';
+ $("orders").prepend(toolbar);
+ const apply=()=>{
+  const term=($("order-search").value||"").trim().toLowerCase();
+  const from=$("order-from").value?new Date($("order-from").value+"T00:00:00"):null;
+  const to=$("order-to").value?new Date($("order-to").value+"T23:59:59.999"):null;
+  $("orders").querySelectorAll("article.item").forEach(card=>{
+   const id=(card.querySelector(".row b")?.textContent||"").replace(/\D/g,"");
+   const o=orders.find(x=>String(x.id)===id);
+   const textValue=card.textContent.toLowerCase();
+   const d=o?.created_at?new Date(o.created_at):null;
+   card.hidden=!!(term&&!textValue.includes(term)||from&&(!d||d<from)||to&&(!d||d>to));
+  });
+ };
+ ["order-search","order-from","order-to"].forEach(id=>$(id).addEventListener(id==="order-search"?"input":"change",apply));
+};
+initReportDates();
+</script>
+
 </body></html>
