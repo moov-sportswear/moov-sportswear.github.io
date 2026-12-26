@@ -448,12 +448,13 @@ drawOrders=function(){
  previousDrawOrders();
  const toolbar=document.createElement("div");
  toolbar.className="report-tools order-report-tools";
- toolbar.innerHTML='<input id="order-search" type="search" dir="rtl" placeholder="بحث برقم الطلب أو العميل أو الهاتف"><label><span>من</span><input id="order-from" type="text" inputmode="numeric" autocomplete="off" dir="ltr" placeholder="YYYY-MM-DD" aria-label="من تاريخ"></label><label><span>إلى</span><input id="order-to" type="text" inputmode="numeric" autocomplete="off" dir="ltr" placeholder="YYYY-MM-DD" aria-label="إلى تاريخ"></label>';
+ toolbar.innerHTML='<input id="order-search" type="search" dir="rtl" placeholder="بحث برقم الطلب أو العميل أو الهاتف"><label><span>من</span><input id="order-from" type="text" inputmode="numeric" autocomplete="off" lang="en" dir="ltr" placeholder="MM/DD/YYYY" aria-label="From date"></label><label><span>إلى</span><input id="order-to" type="text" inputmode="numeric" autocomplete="off" lang="en" dir="ltr" placeholder="MM/DD/YYYY" aria-label="To date"></label>';
  $("orders").prepend(toolbar);
  const apply=()=>{
   const term=($("order-search").value||"").trim().toLowerCase();
-  const from=/^\\d{4}-\\d{2}-\\d{2}$/.test($("order-from").value)?new Date($("order-from").value+"T00:00:00"):null;
-  const to=/^\\d{4}-\\d{2}-\\d{2}$/.test($("order-to").value)?new Date($("order-to").value+"T23:59:59.999"):null;
+  const parseUsDate=value=>{const m=/^(\\d{2})\\/(\\d{2})\\/(\\d{4})$/.exec(value.trim());if(!m)return null;const month=Number(m[1]),day=Number(m[2]),year=Number(m[3]),d=new Date(year,month-1,day);return d.getFullYear()===year&&d.getMonth()===month-1&&d.getDate()===day?d:null;};
+  const from=parseUsDate($("order-from").value);
+  const to=parseUsDate($("order-to").value);if(from)from.setHours(0,0,0,0);if(to)to.setHours(23,59,59,999);
   $("orders").querySelectorAll("article.item").forEach(card=>{
    const id=(card.querySelector(".row b")?.textContent||"").replace(/\D/g,"");
    const o=orders.find(x=>String(x.id)===id);
