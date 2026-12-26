@@ -1736,6 +1736,15 @@ document.getElementById("auth-form").onsubmit = async e => {
   const { data, error } = authMode === "register"
     ? await db.auth.signUp({ email, password, options: { data: { name } } })
     : await db.auth.signInWithPassword({ email, password });
+
+  if (!error && authMode === "register" && data?.user) {
+    state.cart = [];
+    state.customer = { name: "", phone: "", address: "" };
+    state.promoCode = "";
+    state.orders = [];
+    save();
+  }
+
   msg.textContent = error ? error.message : (data.session ? "" : "افتح إيميلك لتأكيد الحساب.");
   if (data?.session) { e.target.reset(); closeOverlays(); }
 };
