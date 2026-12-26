@@ -1008,7 +1008,7 @@ function relatedProducts(product) {
     x.id !== product.id &&
     x.category === product.category &&
     typeof x.img === "string" &&
-    /^(https?:\\/\\/|data:image\\/)/i.test(x.img)
+    /^(https?:\/\/|data:image\/)/i.test(x.img)
   ).slice(0, 4);
   if (!related.length) return "";
   const cards = related.map(x =>
