@@ -1684,7 +1684,7 @@ function validateCustomerInfo() {
 }
 
 let sending = false;
-async function placeOrder(paidNotice) {
+async function placeOrder(paidNotice, isShippingTransferNotice = false) {
   if (new URLSearchParams(location.search).has("preview")) { alert("دي معاينة، الطلب مش هيتسجل"); return; }
   if (sending || !state.cart.length) return;
   const cust = validateCustomerInfo();
@@ -1708,7 +1708,7 @@ async function placeOrder(paidNotice) {
   state.promoCode = "";
   orderMsg.textContent = `Order #${order.id} confirmed.`;
   closeOverlays();
-  const url = buildWhatsAppMessage(order, paidNotice);
+  const url = buildWhatsAppMessage(order, isShippingTransferNotice);
   if (win) { win.location.href = url; location.href = "track.html?id=" + order.id; } // صفحة متابعة الطلب
   else location.href = url;
 }
