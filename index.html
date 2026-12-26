@@ -1149,7 +1149,8 @@ if (!p.img) return false;
   });
 
   if (!filtered.length) {
-    grid.innerHTML = `<div class="p-card"><div class="p-body"><span class="p-cat">${state.category || "ALL"}</span><h4 class="p-title">No matching products</h4><p style="margin:0;color:var(--muted);font-size:13px;">Try another size, keyword, or reset filters.</p></div></div>`;
+    const hasCatalog = state.products.length > 0;
+    grid.innerHTML = `<div class="catalog-empty" role="status"><h3>${hasCatalog ? "مفيش منتجات مطابقة دلوقتي" : "قريبًا في MOOV"}</h3><p>${hasCatalog ? "جرّب تغيّر البحث أو المقاس أو اختار قسم تاني." : "بنجهّز تشكيلة المنتجات الجديدة. تابعنا قريبًا."}</p>${state.category || q ? '<button type="button" onclick="goHome()">عرض كل الأقسام</button>' : ""}</div>`;
     return;
   }
 
@@ -1442,8 +1443,19 @@ const toOrder = r => ({ id: r.id, date: r.created_at.slice(0, 10), customer: r.c
 
 async function refresh() {
   const products = await db.from("products").select("*").order("id");
-  if (products.error) orderMsg.textContent = "تعذر تحميل المنتجات، حدّث الصفحة.";
-  else state.products = normalizeProducts(products.data);
+  if (products.error) {
+    orderMsg.textContent = "تعذر تحميل المنتجات، حدّث الصفحة.";
+  } else {
+    state.products = normalizeProducts(products.data);
+    // لا تترك سلة أو مفضلة محلية تشير إلى منتجات حُذفت من قاعدة البيانات.
+    const liveIds = new Set(state.products.map(p => String(p.id)));
+    state.cart = state.cart.filter(item => liveIds.has(String(item.id)));
+    state.favorites = state.favorites.filter(id => liveIds.has(String(id)));
+    if (!state.products.some(p => String(p.id) === String(state.productId))) {
+      state.productId = null;
+      document.body.classList.remove("product-page");
+    }
+  }
   productsLoaded = true;
   if (user) {
     const orders = await db.from("orders").select("*").order("id", { ascending: false });
@@ -2313,6 +2325,12 @@ renderCart();
 .pdp-related-card span{font-size:13px;font-weight:700}
 .pdp-related-card b{font-size:13px;color:var(--brand)}
 @media(min-width:700px){.pdp-related-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.pdp-pic{max-width:620px}.pdp-body{max-width:620px}}
+</style>
+<style id="moov-empty-catalog">
+.catalog-empty{grid-column:1/-1;max-width:680px;margin:28px auto;padding:34px 22px;text-align:center;border:1px solid var(--line);background:#fff;color:var(--ink);direction:rtl}
+.catalog-empty h3{margin:0 0 10px;font-size:22px}
+.catalog-empty p{margin:0;color:var(--muted);line-height:1.9}
+.catalog-empty button{margin-top:18px;padding:11px 22px;border:0;background:var(--brand);color:#fff;font-weight:700}
 </style>
 </body>
 </html>
