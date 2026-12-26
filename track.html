@@ -57,7 +57,10 @@ const picture=i=>{const p=products.find(x=>x.id===i.productId);return p?.colors?
 function draw(){
  const id=new URLSearchParams(location.search).get("id"),o=orders.find(x=>String(x.id)===id);
  let html;
- if(!o)html=orders.map(o=>`<a class="card" href="?id=${o.id}"><div class="row"><b>طلب #${o.id}</b><b>${NAME[o.status]||esc(o.status)}</b></div><div class="row muted"><span>${day(o.created_at)}</span><span>${Number(o.total)} ج.م</span></div></a>`).join("")||`<p class="card">لسه مفيش طلبات.</p>`;
+ if(!o){
+  if(id)html=`<p class="card">الطلب ده مش موجود في حسابك، أو رقم الطلب غير صحيح.</p>`;
+  else html=orders.map(o=>`<a class="card" href="?id=${o.id}"><div class="row"><b>طلب #${o.id}</b><b>${NAME[o.status]||esc(o.status)}</b></div><div class="row muted"><span>${day(o.created_at)}</span><span>${Number(o.total)} ج.م</span></div></a>`).join("")||`<p class="card">لسه مفيش طلبات.</p>`;
+ }
  else{
   const at=STEPS.findIndex(s=>s[0]===o.status),h=o.status_history||{};
   html=`<p><a href="track.html">كل طلباتي</a></p><h2>طلب #${o.id}</h2>`+
