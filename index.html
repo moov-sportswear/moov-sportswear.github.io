@@ -786,7 +786,16 @@ function normalizeProducts(list) {
   });
 }
 
-const savedRaw = JSON.parse(localStorage.getItem("moov_v16_state") || "null");
+const savedRaw = (() => {
+  try {
+    const raw = localStorage.getItem("moov_v16_state");
+    return raw ? JSON.parse(raw) : null;
+  } catch (error) {
+    console.warn("MOOV: saved browser state was invalid; starting with an empty session.", error);
+    try { localStorage.removeItem("moov_v16_state"); } catch {}
+    return null;
+  }
+})();
 let state = savedRaw ? {
   category: savedRaw.category || null,
   sizeFilter: null,
