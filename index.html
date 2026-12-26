@@ -1003,9 +1003,17 @@ ${dots(p)}
 }
 
 function relatedProducts(product) {
-  const related = state.products.filter(x => x.id !== product.id && x.category === product.category && x.img).slice(0, 4);
+  // اعرض الصور ذات المصادر القابلة للتحميل فقط؛ أسماء الملفات النسبية القديمة مثل bg3.jpg لا تعمل على رابط المتجر.
+  const related = state.products.filter(x =>
+    x.id !== product.id &&
+    x.category === product.category &&
+    typeof x.img === "string" &&
+    /^(https?:\\/\\/|data:image\\/)/i.test(x.img)
+  ).slice(0, 4);
   if (!related.length) return "";
-  const cards = related.map(x => '<button type="button" class="pdp-related-card" onclick="openProduct(' + Number(x.id) + ')"><img src="' + safe(x.img) + '" alt="' + safe(x.name) + '" loading="lazy"><span>' + safe(x.name) + '</span><b>' + (Number(x.price) || 0) + ' EGP</b></button>').join("");
+  const cards = related.map(x =>
+    '<button type="button" class="pdp-related-card" onclick="openProduct(' + Number(x.id) + ')"><img src="' + safe(x.img) + '" alt="' + safe(x.name) + '" loading="lazy" onerror="this.closest(\'.pdp-related-card\').remove()"><span>' + safe(x.name) + '</span><b>' + (Number(x.price) || 0) + ' EGP</b></button>'
+  ).join("");
   return '<section class="pdp-related" aria-label="منتجات مشابهة"><h2>منتجات ممكن تعجبك</h2><div class="pdp-related-grid">' + cards + '</div></section>';
 }
 
@@ -2301,7 +2309,7 @@ renderCart();
 .pdp-favorite[aria-pressed="true"]{background:#fff0f4;color:#a12b55;border-color:#f2c8d5}
 .pdp-related{max-width:1120px;margin:30px auto 0;padding:0 16px;direction:rtl}
 .pdp-related h2{font-size:20px;margin:0 0 14px}
-.pdp-related-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pdp-related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),280px));justify-content:center;gap:12px}
 .pdp-related-card{display:flex;flex-direction:column;gap:8px;text-align:right;border:1px solid var(--line);background:#fff;padding:8px;color:var(--ink);min-width:0}
 .pdp-related-card img{width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--soft)}
 .pdp-related-card span{font-size:13px;font-weight:700}
