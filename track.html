@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>MOOV | طلباتي</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#f4f3f7;color:#1c1430;font-size:15px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#110919;color:#fff;font-weight:800}
+header a{color:#c9b6ef;text-decoration:none;font-size:14px}main{max-width:520px;margin:auto;padding:14px}
+.card{background:#fff;border-radius:18px;padding:16px;margin-bottom:12px;display:block;color:inherit;text-decoration:none}
+h2{font-size:16px;margin:0 0 10px}.muted{color:#77727f;font-size:13px}.row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:4px 0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-size:12px}
+.step{position:relative;color:#aaa5b2}.step i{display:grid;place-items:center;width:44px;height:44px;margin:0 auto 6px;border-radius:50%;border:2px solid #e3e0e8;background:#fff;font-style:normal;font-size:19px;position:relative;z-index:1;filter:grayscale(1)}
+.step+.step:before{content:"";position:absolute;top:21px;right:-50%;width:100%;height:3px;background:#e3e0e8}
+.step.done{color:#1c1430;font-weight:700}.step.done i{border-color:#2e9e62;background:#e7f7ed;filter:none;opacity:1}.step.done:before{background:#2e9e62}.step small{display:block;font-weight:400;color:#77727f}
+img{width:62px;height:78px;object-fit:cover;border-radius:10px;background:#eee}
+.total{font-size:19px;font-weight:800;border-top:1px dashed #ddd;margin-top:8px;padding-top:10px}
+button{width:100%;font:inherit;padding:13px;border-radius:12px;border:1px solid #f1c4c4;background:#fff;color:#b42323;font-weight:700}
+main p a{color:#5b3fa6}
+.bad{background:#fdecec;color:#b42323;text-align:center;font-weight:700}
+</style></head><body>
+<div id="loader" role="status" aria-label="جاري التحميل"><svg viewBox="0 0 24 24"><path d="M8 3 3 6l2 5 2-1v11h10V10l2 1 2-5-5-3a4 4 0 0 1-8 0z"/></svg><svg viewBox="0 0 24 24"><path d="M9 3C7 4 6 6 6 8l-3 4v7h3v2h12v-2h3v-7l-3-4c0-2-1-4-3-5-1 3-5 3-6 0zM9 16h6"/></svg><svg viewBox="0 0 24 24"><path d="M2 17v-6l4 1 3-4 4 5 7 2c2 1 2 2 2 3v1H2zM9 12l2-1M11 14l2-1"/></svg><svg viewBox="0 0 24 24"><path d="M4 15a8 8 0 0 1 16 0zM20 15c2 0 3 1 3 3-4-1-7-2-9-3M12 7V5"/></svg></div>
+<style>
+#loader{position:fixed;inset:0;z-index:999;display:flex;direction:ltr;align-items:center;justify-content:center;gap:10px;background:#f2f3f7;transition:opacity .3s,visibility .3s}
+#loader.off{opacity:0;visibility:hidden}
+#loader svg{width:36px;height:36px;fill:none;stroke:#2a1745;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round;animation:hop 1.2s ease-in-out infinite}
+#loader svg:nth-child(2){animation-delay:.15s}#loader svg:nth-child(3){animation-delay:.3s}#loader svg:nth-child(4){animation-delay:.45s}
+@keyframes hop{0%,60%,100%{transform:none}30%{transform:translateY(-14px) scale(1.15)}}
+</style>
+<script>
+(() => {
+  const el = document.getElementById("loader");
+  let timer;
+  window.hideLoader = () => el.classList.add("off");
+  window.showLoader = () => { el.classList.remove("off"); clearTimeout(timer); timer = setTimeout(hideLoader, 8000); };
+  showLoader();
+  const check = setInterval(() => {
+    const m = document.getElementById("m");
+    let ready = false;
+    try { ready = m ? document.readyState !== "loading" && !m.textContent.includes("جاري التحميل") : productsLoaded; } catch (e) {}
+    if (ready) { clearInterval(check); hideLoader(); }
+  }, 150);
+  setTimeout(() => clearInterval(check), 8000);
+  addEventListener("beforeunload", showLoader);
+  addEventListener("pageshow", e => { if (e.persisted) hideLoader(); });
+})();
+</script>
+
+<header><a href="index.html">→ المتجر</a><span>MOOV · طلباتي</span></header>
+<main id="m"><p class="muted">جاري التحميل…</p></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const db = supabase.createClient("https://enidwwpskrucmdrmedzg.supabase.co", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVuaWR3d3Bza3J1Y21kcm1lZHpnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyMTMzNjksImV4cCI6MjExMzc4OTM2OX0.pCkrqq3RrtFj8Dy3kolWmiarkODsASMJhp8bO_ZmD0Y");
+const STEPS=[["Processing","استلمنا الطلب","✅"],["Preparing","تم التغليف","📦"],["Shipped","تم الإرسال","🚚"],["Delivered","تم التسليم","📍"]];
+const NAME={...Object.fromEntries(STEPS.map(s=>[s[0],s[1]])),Cancelled:"ملغي"};
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const day=d=>d?new Date(d).toLocaleDateString("ar-EG",{day:"numeric",month:"long"}):"";
+const m=document.getElementById("m");let orders=[],products=[],last="";
+const picture=i=>{const p=products.find(x=>x.id===i.productId);return p?.colors?.find(c=>c.name===i.color)?.imgs?.[0]||p?.img||""};
+function draw(){
+ const id=new URLSearchParams(location.search).get("id"),o=orders.find(x=>String(x.id)===id);
+ let html;
+ if(!o)html=orders.map(o=>`<a class="card" href="?id=${o.id}"><div class="row"><b>طلب #${o.id}</b><b>${NAME[o.status]||esc(o.status)}</b></div><div class="row muted"><span>${day(o.created_at)}</span><span>${Number(o.total)} ج.م</span></div></a>`).join("")||`<p class="card">لسه مفيش طلبات.</p>`;
+ else{
+  const at=STEPS.findIndex(s=>s[0]===o.status),h=o.status_history||{};
+  html=`<p><a href="track.html">كل طلباتي</a></p><h2>طلب #${o.id}</h2>`+
+  (o.status==="Cancelled"?`<div class="card bad">الطلب اتلغى ${day(h.Cancelled)}</div>`:
+  `<div class="card steps">${STEPS.map(([k,l,icon],n)=>`<div class="step ${n<=at?"done":""}"><i>${icon}</i>${l}<small>${n<=at?day(h[k]):""}</small></div>`).join("")}</div>`)+
+  `<div class="card"><h2>التوصيل إلى</h2><div>${esc(o.customer_address)}</div><div class="muted">${esc(o.customer)} · <bdi dir="ltr">${esc(o.customer_phone)}</bdi></div></div>
+  <div class="card"><h2>ملخص الطلب</h2>${(o.items||[]).map(i=>`<div class="row" style="justify-content:flex-start">${picture(i)?`<img src="${esc(picture(i))}" alt="">`:""}<div><b>${esc(i.name)}</b><div class="muted">${[i.size==="One Size"?"":i.size,i.color,"× "+i.qty].filter(Boolean).map(esc).join(" · ")}</div><b>${Number(i.price)*Number(i.qty)} ج.م</b></div></div>`).join("")}</div>
+  <div class="card"><h2>ملخص الفاتورة</h2><div class="row"><span>الدفع</span><span>${o.payment_method==="COD"?"نقداً عند الاستلام":esc(o.payment_method)}</span></div><div class="row"><span>المجموع الفرعي</span><span>${Number(o.subtotal)} ج.م</span></div>${o.discount?`<div class="row"><span>الخصم</span><span>-${Number(o.discount)} ج.م</span></div>`:""}<div class="row"><span>الشحن</span><span>${Number(o.shipping_fee)} ج.م</span></div><div class="row total"><span>الإجمالي</span><span>${Number(o.total)} ج.م</span></div></div>
+  ${o.status==="Processing"||o.status==="Preparing"?`<button data-cancel="${o.id}">إلغاء الطلب</button>`:""}`;
+ }
+ if(html!==last)m.innerHTML=last=html;
+}
+async function load(){
+ const {data:{session}}=await db.auth.getSession();
+ if(!session){m.innerHTML=`<p class="card">سجل دخول من <a href="index.html">المتجر</a> علشان تشوف طلباتك.</p>`;return}
+ const [o,p]=await Promise.all([db.rpc("my_orders"),products.length?{data:products}:db.from("products").select("id,img,colors")]);
+ if(o.error){if(!last)m.innerHTML=`<p class="card">تعذر التحميل، حدّث الصفحة.</p>`;return}
+ orders=o.data;products=p.data||[];draw();
+}
+m.onclick=async e=>{const id=e.target.dataset.cancel;if(!id||!confirm("تلغي الطلب؟"))return;const {error}=await db.rpc("cancel_my_order",{p_id:+id});if(error)alert("مينفعش يتلغي دلوقتي");load()};
+load();setInterval(()=>{if(!document.hidden)load()},20000);document.onvisibilitychange=()=>{if(!document.hidden)load()};
+</script></body></html>
