@@ -1003,13 +1003,11 @@ ${dots(p)}
 }
 
 function relatedProducts(product) {
-  // اعرض الصور ذات المصادر القابلة للتحميل فقط؛ أسماء الملفات النسبية القديمة مثل bg3.jpg لا تعمل على رابط المتجر.
-  const related = state.products.filter(x =>
-    x.id !== product.id &&
-    x.category === product.category &&
-    typeof x.img === "string" &&
-    /^(https?:\/\/|data:image\/)/i.test(x.img)
-  ).slice(0, 4);
+  // فضّل نفس القسم، ولو مفيش صور صالحة فيه اعرض منتجات أخرى بصور قابلة للتحميل.
+  const isUsableImage = x => typeof x.img === "string" && /^(https?:\/\/|data:image\/)/i.test(x.img);
+  const candidates = state.products.filter(x => x.id !== product.id && isUsableImage(x));
+  const sameCategory = candidates.filter(x => x.category === product.category);
+  const related = [...sameCategory, ...candidates.filter(x => x.category !== product.category)].slice(0, 4);
   if (!related.length) return "";
   const cards = related.map(x =>
     '<button type="button" class="pdp-related-card" onclick="openProduct(' + Number(x.id) + ')"><img src="' + safe(x.img) + '" alt="' + safe(x.name) + '" loading="lazy" onerror="this.closest(\'.pdp-related-card\').remove()"><span>' + safe(x.name) + '</span><b>' + (Number(x.price) || 0) + ' EGP</b></button>'
