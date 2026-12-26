@@ -1664,13 +1664,19 @@ resetBtn.onclick = () => { if (state.category) goHome(); else { state.sizeFilter
 
 function validateCustomerInfo() {
   const name = custNameInput.value.trim();
-  const phone = custPhoneInput.value.trim();
+  const rawPhone = custPhoneInput.value.trim();
+  const phone = rawPhone.replace(/[٠-٩]/g, c => c.charCodeAt(0) - 1632).replace(/[^0-9]/g, "");
   const address = custAddressInput.value.trim();
-  if (!name || !phone || !address) {
+  if (!name || !rawPhone || !address) {
     promoMsg.textContent = "من فضلك اكتب اسم العميل ورقم الموبايل والعنوان التفصيلي.";
     if (!name) custNameInput.focus();
-    else if (!phone) custPhoneInput.focus();
+    else if (!rawPhone) custPhoneInput.focus();
     else custAddressInput.focus();
+    return null;
+  }
+  if (!/^01[0125][0-9]{8}$/.test(phone)) {
+    promoMsg.textContent = "اكتب رقم موبايل مصري صحيح مكوّن من 11 رقم.";
+    custPhoneInput.focus();
     return null;
   }
   state.customer = { name, phone, address };
