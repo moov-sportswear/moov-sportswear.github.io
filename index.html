@@ -1144,7 +1144,7 @@ if (!p.img) return false;
     }).join("");
 
     const imgBlock = p.img
-      ? `<img onclick="openProduct(${p.id})" src="${p.img}" alt="${p.name}" onerror="this.closest('.p-card').remove()">`
+      ? `<img onclick="openProduct(${p.id})" src="${safe(p.img)}" alt="${safe(p.name)}" onerror="this.closest('.p-card').remove()">`
       : `<div style="height:175px;background:var(--soft);display:grid;place-items:center;color:var(--muted);font-size:12px;">Empty Slot</div>`;
 
     const devBtns = isDev
@@ -1157,13 +1157,13 @@ if (!p.img) return false;
         ${imgBlock}
         <div class="p-body">
           <div class="p-top">
-            <span class="p-cat">${p.category}</span>
+            <span class="p-cat">${safe(p.category)}</span>
             <span class="stock-pill ${stockClass}">${stockText}</span>
           </div>
-          <h4 class="p-title" onclick="openProduct(${p.id})">${p.name}</h4>
+          <h4 class="p-title" onclick="openProduct(${p.id})">${safe(p.name)}</h4>
           <div class="p-price">${p.price} EGP${p.old_price > p.price ? `<s class="old">${p.old_price}</s>` : ""}</div>
 <div style="display:flex;gap:5px">${(p.colors || []).map(c => `<i style="width:14px;height:14px;border-radius:50%;border:1px solid #ccc;background:${safe(c.hex)}"></i>`).join("")}</div>
-          <div class="size-row" aria-label="Sizes for ${p.name}">${sizeButtons}</div>
+          <div class="size-row" aria-label="Sizes for ${safe(p.name)}">${sizeButtons}</div>
           <div class="card-actions">
             <button class="add-btn" type="button" ${sizeQty <= 0 ? "disabled" : ""} onclick="addToCart(${p.id})">${sizeQty <= 0 ? "Out of Stock" : `Add (${activeSize})`}</button>
             ${devBtns}
@@ -1322,9 +1322,9 @@ function renderCart() {
 
   container.innerHTML = state.cart.map(i => `
     <div class="cart-item">
-      <div style="width:60px;height:60px;border-radius:8px;background:var(--soft);overflow:hidden;">${i.img ? `<img src="${i.img}" alt="${i.name}" onerror="this.remove()">` : ""}</div>
+      <div style="width:60px;height:60px;border-radius:8px;background:var(--soft);overflow:hidden;">${i.img ? `<img src="${safe(i.img)}" alt="${safe(i.name)}" onerror="this.remove()">` : ""}</div>
       <div>
-        <div style="font-weight:700;font-size:14px;">${i.name} ${i.size === "One Size" ? "" : `<span class="size-chip">${i.size}</span>`} <small>${safe(i.color)}</small></div>
+        <div style="font-weight:700;font-size:14px;">${safe(i.name)} ${i.size === "One Size" ? "" : `<span class="size-chip">${safe(i.size)}</span>`} <small>${safe(i.color)}</small></div>
         <div style="color:var(--brand);font-weight:700;font-size:13px;">${i.price} EGP</div>
         <div class="qty-box">
           <button type="button" onclick="changeQty(${i.id},'${i.size}',-1,'${safe(i.color)}')">-</button>
