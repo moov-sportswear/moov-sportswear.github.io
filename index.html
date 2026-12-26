@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar">
 <head>
 <title>MOOV | ملابس رياضية رجالي أونلاين في مصر</title>
 <meta name="description" content="متجر MOOV للملابس الرياضية الرجالي: ترينجات وهوديز وتيشيرتات أندية وكوتشيات. اطلب أونلاين.">
@@ -1677,6 +1677,13 @@ function validateCustomerInfo() {
 let sending = false;
 async function placeOrder(paidNotice) {
   if (new URLSearchParams(location.search).has("preview")) { alert("دي معاينة، الطلب مش هيتسجل"); return; }
+  if (!user) {
+    promoMsg.textContent = "سجل دخولك أو اعمل حساب الأول عشان نقدر نسجل طلبك وتتابعه.";
+    closeOverlays();
+    authModal.classList.add("show");
+    backdrop.classList.add("show");
+    return;
+  }
   if (sending || !state.cart.length) return;
   const cust = validateCustomerInfo();
   if (!cust) return;
