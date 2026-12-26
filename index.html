@@ -1745,10 +1745,20 @@ document.getElementById("logout-btn").onclick = async () => { await db.auth.sign
 
 db.auth.onAuthStateChange((event, session) => {
   setTimeout(async () => {
-    const wasUser = user;
-    user = session?.user || null;
+    const previousUserId = user?.id || null;
+    const nextUser = session?.user || null;
+    const nextUserId = nextUser?.id || null;
+
+    // Keep carts and customer details isolated between guest sessions and accounts.
+    if (previousUserId !== nextUserId) {
+      state.cart = [];
+      state.customer = { name: "", phone: "", address: "" };
+      state.promoCode = "";
+      state.orders = [];
+    }
+
+    user = nextUser;
     isDev = false; // لوحة التحكم في admin.html
-    if (wasUser && !user) state.orders = [];
     await refresh();
   }, 0);
 });
