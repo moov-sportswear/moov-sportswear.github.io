@@ -154,7 +154,18 @@ $("list").onclick=e=>{
  if(del&&confirm("تحذف المنتج؟"))done(db.from("products").delete().eq("id",del),"اتحذف");
  if(edit){const p=products.find(x=>String(x.id)===edit);reset();editId=p.id;$("msg").textContent="";$("name").value=p.name;$("cat").value=p.category;$("price").value=p.price;$("old").value=p.old_price||"";$("isnew").checked=p.is_new!==false;colors=p.colors?.length?JSON.parse(JSON.stringify(p.colors)):[{...blank(),name:"أساسي",imgs:p.img?[p.img]:[]}];if(colors.length===1&&!colors[0].stock)colors[0].stock={...p.stock};else if(!colors.some(c=>c.stock))$("msg").textContent="وزّع الكمية على الألوان. القديم: "+sizesFor(p.category).map(z=>z+"="+(Number(p.stock?.[z])||0)).join("، ");drawColors();show("add");scrollTo(0,0)}
 };
-$("orders").onchange=e=>{const id=e.target.dataset.st;if(id)done(db.from("orders").update({status:e.target.value}).eq("id",id),"اتحدثت الحالة")};
+$("orders").onchange=async e=>{
+ const id=e.target.dataset.st;
+ if(!id)return;
+ const order=orders.find(o=>String(o.id)===String(id));
+ if(!order)return;
+ const nextStatus=e.target.value;
+ if(nextStatus==="Cancelled"&&order.status!=="Cancelled"&&!confirm("تأكيد إلغاء الطلب؟ سيتم إعادة الكميات للمخزون.")){
+  e.target.value=order.status||"Processing";
+  return;
+ }
+ await done(db.from("orders").update({status:nextStatus}).eq("id",id),"اتحدثت الحالة");
+};
 function csv(){const q=v=>{v=String(v??"");if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};const rows=[["id","date","customer","phone","address","payment","total","status","items"],...orders.map(o=>[o.id,o.created_at,o.customer,o.customer_phone,o.customer_address,o.payment_method,o.total,o.status,(o.items||[]).map(i=>`${i.name} [${i.size}] x${i.qty}`).join(" | ")])];const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+rows.map(r=>r.map(q).join(",")).join("\n")],{type:"text/csv"}));a.download="moov-orders.csv";a.click()}
 $("orders").onclick=e=>{if(e.target.id==="csv")return csv();if(e.target.dataset.f){flt=e.target.dataset.f;return drawOrders()}const id=e.target.dataset.paid;if(id)done(db.from("orders").update({shipping_paid:true}).eq("id",id),"اتأكد الدفع")};
 let colors=[];
