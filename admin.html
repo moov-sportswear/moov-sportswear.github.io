@@ -411,15 +411,15 @@ function renderAnalytics(){
  box.innerHTML=`<h3>📈 ملخص المبيعات</h3>
  <div class="report-tools"><label>من <input id="report-from" type="date" value="${esc(reportFrom)}"></label><label>إلى <input id="report-to" type="date" value="${esc(reportTo)}"></label><button id="report-reset">آخر 30 يوم</button></div>
  <div class="report-grid">
- <div class="report-card"><small>قيمة الطلبات غير الملغية</small><b>${moneyEGP(sales)}</b><div class="sub">${valid.length} طلب</div></div>
- <div class="report-card"><small>مبيعات الطلبات المسلّمة</small><b>${moneyEGP(deliveredSales)}</b><div class="sub">${delivered.length} طلب مكتمل</div></div>
+ <div class="report-card"><small>إجمالي قيمة الطلبات غير الملغية</small><b>${moneyEGP(sales)}</b><div class="sub">${valid.length} طلب</div></div>
+ <div class="report-card"><small>قيمة الطلبات المسلّمة</small><b>${moneyEGP(deliveredSales)}</b><div class="sub">${delivered.length} طلب مكتمل</div></div>
  <div class="report-card"><small>متوسط قيمة الطلب</small><b>${moneyEGP(avg)}</b><div class="sub">للطلبات غير الملغية</div></div>
  <div class="report-card"><small>طلبات قيد التنفيذ</small><b>${pending.length}</b><div class="sub">لا تشمل الملغي أو المسلّم</div></div>
  </div>
- <h3>🏆 المنتجات الأكثر مبيعاً (بالكمية)</h3>
+ <h3>🏆 المنتجات الأكثر طلباً (بالكمية)</h3>
  <div class="report-card">${best.length?`<table class="report-table"><thead><tr><th>المنتج</th><th>الكمية</th></tr></thead><tbody>${best.map(([n,q])=>`<tr><td>${esc(n)}</td><td>${q}</td></tr>`).join("")}</tbody></table>`:"لا توجد مبيعات في الفترة المحددة."}</div>
  <div class="report-actions"><button id="report-csv" class="main">تصدير تقرير الفترة CSV</button><button id="inventory-csv">تصدير المخزون CSV</button></div>
- <p class="muted">الأرقام تشمل الطلبات غير الملغية، وليست أرباحاً صافية. حساب الربح يحتاج إدخال تكلفة شراء كل منتج.</p>`;
+ <p class="muted">القيم إجماليات طلبات وليست تحصيلات مؤكدة أو أرباحاً صافية. حساب الربح يحتاج تسجيل تكلفة شراء كل منتج، والتحصيل يحتاج تأكيد الدفع.</p>`;
  $("report-from").onchange=e=>{reportFrom=e.target.value;renderAnalytics()};
  $("report-to").onchange=e=>{reportTo=e.target.value;renderAnalytics()};
  $("report-reset").onclick=()=>{initReportDates();renderAnalytics()};
