@@ -1759,7 +1759,7 @@ db.auth.onAuthStateChange((event, session) => {
     const nextUserId = nextUser?.id || null;
 
     // Keep carts and customer details isolated between guest sessions and accounts.
-    if (previousUserId !== nextUserId) {
+    if (event !== "INITIAL_SESSION" && previousUserId !== nextUserId) {
       state.cart = [];
       state.customer = { name: "", phone: "", address: "" };
       state.promoCode = "";
