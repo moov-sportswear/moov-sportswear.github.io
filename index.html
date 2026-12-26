@@ -2220,5 +2220,30 @@ const picked = book.list[book.sel];
 state.zone = picked ? zoneOf(picked.gov) : "";
 renderCart();
 </script>
+
+<style id="moov-desktop-layout">
+@media (min-width: 900px) {
+  nav { padding: 18px clamp(28px, 5vw, 84px); }
+  header#hero-banner { min-height: min(78vh, 760px); padding: 28px clamp(32px, 6vw, 100px) 52px; }
+  header#hero-banner h1 { font-size: clamp(38px, 4vw, 64px); }
+  .hero-stack { width: min(920px, 100%); }
+  .section-bar, .products-wrap, .size-filter-bar, .admin-box, .catalog-box, .orders-box {
+    max-width: 1480px; margin-left: auto; margin-right: auto;
+  }
+  .section-bar { padding: 30px 28px 14px; }
+  .products-wrap { padding: 0 28px 48px; }
+  .products-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px; }
+  .p-card > img { height: clamp(220px, 24vw, 340px); }
+  .size-filter-bar { padding-left: 28px; padding-right: 28px; }
+  .admin-box, .catalog-box, .orders-box { margin-top: 18px; margin-bottom: 24px; }
+  #pdp { max-width: 1180px; margin: 0 auto; }
+  .pdp-pic { max-width: 660px; }
+  .pdp-body { max-width: 660px; }
+}
+@media (min-width: 1400px) {
+  .products-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+</style>
+
 </body>
 </html>
