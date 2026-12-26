@@ -1689,28 +1689,52 @@ async function placeOrder(paidNotice, isShippingTransferNotice = false) {
   if (sending || !state.cart.length) return;
   const cust = validateCustomerInfo();
   if (!cust) return;
+
   sending = true;
-  const win = window.open("", "_blank"); // opened before waiting, so phones don't block it
-  const { data, error } = await db.rpc("place_order", {
-    p_name: cust.name, p_phone: cust.phone, p_address: cust.address,
-    p_payment: state.paymentMethod, p_shipping: state.shippingMethod, p_promo: state.promoCode,
-    p_items: state.cart.map(i => ({ id: i.id, size: i.size, qty: i.qty, color: i.color || "" }))
-  });
-  sending = false;
-  if (error) {
+  const win = paidNotice ? window.open("", "_blank") : null;
+  let response;
+  try {
+    response = await db.rpc("place_order", {
+      p_name: cust.name, p_phone: cust.phone, p_address: cust.address,
+      p_payment: state.paymentMethod, p_shipping: state.shippingMethod, p_promo: state.promoCode,
+      p_items: state.cart.map(i => ({ id: i.id, size: i.size, qty: i.qty, color: i.color || "" }))
+    });
+  } catch (err) {
     win?.close();
-    promoMsg.textContent = "الطلب متسجلش: " + error.message;
+    promoMsg.textContent = "حصلت مشكلة في الاتصال. الطلب ما اتأكدش؛ راجع طلباتك قبل ما تحاول تاني.";
+    sending = false;
+    return;
+  } finally {
+    sending = false;
+  }
+
+  const { data, error } = response || {};
+  if (error || !data) {
+    win?.close();
+    promoMsg.textContent = error
+      ? "الطلب متسجلش: " + error.message
+      : "ملقيناش تأكيد من السيرفر. راجع طلباتك قبل إعادة المحاولة.";
     return;
   }
+
   const order = toOrder(data);
   state.orders.unshift(order);
   state.cart = [];
   state.promoCode = "";
   orderMsg.textContent = `Order #${order.id} confirmed.`;
   closeOverlays();
-  const url = buildWhatsAppMessage(order, isShippingTransferNotice);
-  if (win) { win.location.href = url; location.href = "track.html?id=" + order.id; } // صفحة متابعة الطلب
-  else location.href = url;
+
+  if (paidNotice) {
+    const url = buildWhatsAppMessage(order, isShippingTransferNotice);
+    if (win) {
+      win.location.href = url;
+      location.href = "track.html?id=" + order.id;
+    } else {
+      location.href = url;
+    }
+  } else {
+    location.href = "track.html?id=" + order.id;
+  }
 }
 
 checkoutBtn.onclick = () => placeOrder(false);
