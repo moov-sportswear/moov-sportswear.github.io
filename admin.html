@@ -248,6 +248,7 @@ $("pf").onsubmit=async e=>{
  e.preventDefault();
  if(!colors.length||colors.some(c=>!c.name.trim()||!c.imgs.length)){$("msg").textContent="كل لون محتاج اسم وصورة على الأقل";scrollTo(0,0);return}
  if(new Set(colors.map(c=>c.name.trim())).size<colors.length){$("msg").textContent="فيه لونين بنفس الاسم";scrollTo(0,0);return}
+ if($("featured").value==="sale"&&(!(Number($("old").value)>Number($("price").value)))){$("msg").textContent="عشان المنتج يظهر في التخفيضات، لازم السعر قبل الخصم يكون أكبر من السعر الحالي";scrollTo(0,0);return}
  const stock={};colors.forEach(c=>{delete c.auto;c.name=c.name.trim();c.stock=Object.fromEntries(sizesFor($("cat").value).map(z=>{const n=Math.max(0,Math.floor(+c.stock?.[z]||0));stock[z]=(stock[z]||0)+n;return[z,n]}))});
  const row={name:$("name").value.trim(),category:$("cat").value,price:+$("price").value,old_price:+$("old").value||null,is_new:$("featured").value==="arrivals",featured_section:$("featured").value,img:colors[0].imgs[0],colors,stock};
  if(await done(editId?db.from("products").update(row).eq("id",editId):db.from("products").insert(row),"اتحفظ ✅")){reset();show("products")}
