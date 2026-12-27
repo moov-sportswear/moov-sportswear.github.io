@@ -1377,7 +1377,7 @@ function renderCart() {
   renderPaymentMethod();
 
   if (!hasItems) {
-    container.innerHTML = '<p style="color:var(--muted);margin:0;">سلتك فاضية.</p>';
+    container.innerHTML = (cartSyncNotice ? `<p class="cart-sync-notice" role="status">${safe(cartSyncNotice)}</p>` : "") + '<p style="color:var(--muted);margin:0;">سلتك فاضية.</p>';
     return;
   }
 
