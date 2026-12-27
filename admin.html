@@ -107,14 +107,13 @@ const getv=k=>{const [a,i]=k.split(".");return i===undefined?site[a]:site[a]?.[i
 function setv(k,v){const [a,i]=k.split(".");if(i===undefined)site[a]=v;else (site[a]=site[a]||[])[i]=v}
 function drawFront(){
  ensureHomeSections();
- const groups=GROUPS.map(([t,keys])=>`<h3>${t}</h3><div class="slots">${keys.map(k=>`<div class="slot">${getv(k)?`<img src="${esc(getv(k))}" alt="">`:k==="wide"?"مفيش صورة":"الصورة الأصلية"}<br>تغيير<input type="file" accept="image/*" data-s="${k}">${getv(k)?`<br><button data-back="${k}">${k==="wide"?"شيل الصورة":"رجّع الأصلية"}</button>`:""}</div>`).join("")}</div>`).join("");
- const controls=HOME_SECTIONS.map(([key,label])=>{const cfg=site.homeSections[key];return `<div class="card home-control"><b>${label}</b><label>${key==="catalog"?"قسم أساسي":"<input type='checkbox' data-home-enabled='"+key+"' "+(cfg.enabled?"checked":"")+"> إظهار القسم"}</label><label>ترتيب العرض<select data-home-order="${key}">${Array.from({length:9},(_,i)=>`<option value="${i+1}" ${cfg.order===i+1?"selected":""}>${i+1}</option>`).join("")}</select></label></div>`;}).join("");
+ const groups=GROUPS.map(([t,keys])=>"<h3>"+t+"</h3><div class=\"slots\">"+keys.map(k=>"<div class=\"slot\">"+(getv(k)?"<img src=\""+esc(getv(k))+"\" alt=\"\">":(k==="wide"?"مفيش صورة":"الصورة الأصلية"))+"<br>تغيير<input type=\"file\" accept=\"image/*\" data-s=\""+k+"\">"+(getv(k)?"<br><button data-back=\""+k+"\">"+(k==="wide"?"شيل الصورة":"رجّع الأصلية")+"</button>":"")+"</div>").join("")+"</div>").join("");
+ const controls=HOME_SECTIONS.map(([key,label])=>{const cfg=site.homeSections[key];return "<div class=\"card home-control\"><b>"+label+"</b><label>"+(key==="catalog"?"قسم أساسي":"<input type='checkbox' data-home-enabled='"+key+"' "+(cfg.enabled?"checked":"")+"> إظهار القسم")+"</label><label>ترتيب العرض<select data-home-order=\""+key+"\">"+Array.from({length:9},(_,i)=>"<option value=\""+(i+1)+"\" "+(cfg.order===i+1?"selected":"")+">"+(i+1)+"</option>").join("")+"</select></label></div>"}).join("");
  const images=Array.isArray(site.bigSaleImages)?site.bigSaleImages:[];
- const wideImages=(Array.isArray(site.wideImages)?site.wideImages:(site.wide?[site.wide]:[])).filter(Boolean).slice(0,3);
- $("front").innerHTML=groups+`<h3>الصورة العريضة · عرض المنتجات 360°</h3><p class="muted">ارفع من صورة إلى 3 صور بخلفية شفافة لعرض المنتجات وهي تدور. صورة واحدة في المنتصف، صورتان يمين وشمال، وثلاث صور بتوزيع متوازن.</p><div class="slots">${Array.from({length:3},(_,i)=>`<div class="slot">${wideImages[i]?`<img src="${esc(wideImages[i])}" alt="منتج يدور">`:"مفيش صورة"}<br>الصورة ${i+1}<label>إضافة / تغيير<input type="file" accept="image/*" data-wide-image="${i}" ${i>wideImages.length?"disabled":""}></label>${wideImages[i]?`<br><button type="button" data-wide-remove="${i}">حذف الصورة</button>`:""}</div>`).join("")}</div>
- <h3>التحكم في أقسام الواجهة</h3><p class="muted">فعّل أو أخفِ أي قسم، وحدد ترتيبه. قسم المنتجات يظل متاحاً دائماً.</p>${controls}
- <h3>BIG SALE · الصور</h3><p class="muted">ارفع حتى 6 صور. هتتحرك تلقائياً ناحية اليمين في المتجر.</p>
- <div class="slots">${Array.from({length:6},(_,i)=>`<div class="slot">${images[i]?`<img src="${esc(images[i])}" alt="BIG SALE">`:"مفيش صورة"}<br>صورة ${i+1}<label>تغيير<input type="file" accept="image/*" data-big-sale-image="${i}"></label>${images[i]?`<br><button type="button" data-big-sale-remove="${i}">حذف الصورة</button>`:""}</div>`).join("")}</div>`;
+ const wideProducts=Array.isArray(site.wideProducts)?site.wideProducts:(Array.isArray(site.wideImages)?site.wideImages.filter(Boolean).map(src=>({frames:[src]})):(site.wide?[{frames:[site.wide]}]:[]));
+ const wideMarkup="<h3>الصورة العريضة · دوران حقيقي 360°</h3><p class=\"muted\">لكل منتج اختار 12 إلى 36 صورة متتابعة من زوايا مختلفة (24 صورة أفضل). الذكاء الاصطناعي هيشيل الخلفية محلياً بدون رصيد أو مفتاح API. سمّي الصور بترتيب 01، 02، 03... عشان ترتيب الزوايا يفضل مضبوط.</p><div class=\"slots\">"+Array.from({length:3},(_,i)=>{const frames=wideProducts[i]?.frames||[];return "<div class=\"slot\">"+(frames[0]?"<img src=\""+esc(frames[0])+"\" alt=\"معاينة المنتج\">":"مفيش صور")+"<br>المنتج "+(i+1)+"<br>"+frames.length+" زاوية<label>رفع صور الزوايا<input type=\"file\" accept=\"image/*\" multiple data-wide-product=\""+i+"\"></label>"+(frames.length?"<br><button type=\"button\" data-wide-product-remove=\""+i+"\">حذف مجموعة الصور</button>":"")+"</div>"}).join("")+"</div>";
+ const saleMarkup="<h3>BIG SALE · الصور</h3><p class=\"muted\">ارفع حتى 6 صور. هتتحرك تلقائياً ناحية اليمين في المتجر.</p><div class=\"slots\">"+Array.from({length:6},(_,i)=>"<div class=\"slot\">"+(images[i]?"<img src=\""+esc(images[i])+"\" alt=\"BIG SALE\">":"مفيش صورة")+"<br>صورة "+(i+1)+"<label>تغيير<input type=\"file\" accept=\"image/*\" data-big-sale-image=\""+i+"\"></label>"+(images[i]?"<br><button type=\"button\" data-big-sale-remove=\""+i+"\">حذف الصورة</button>":"")+"</div>").join("")+"</div>";
+ $("front").innerHTML=groups+wideMarkup+"<h3>التحكم في أقسام الواجهة</h3><p class=\"muted\">فعّل أو أخفِ أي قسم، وحدد ترتيبه. قسم المنتجات يظل متاحاً دائماً.</p>"+controls+saleMarkup;
 }
 async function saveSite(){if(await done(db.from("site_settings").upsert({id:1,data:site}),"اتحفظ ✅"))drawFront()}
 $("front").onchange=async e=>{
@@ -123,12 +122,20 @@ $("front").onchange=async e=>{
  const orderKey=e.target.dataset.homeOrder;
  if(orderKey){ensureHomeSections();site.homeSections[orderKey].order=Number(e.target.value);await saveSite();return}
  const saleIndex=e.target.dataset.bigSaleImage;
- const wideIndex=e.target.dataset.wideImage;
+ const wideIndex=e.target.dataset.wideProduct;
  const k=e.target.dataset.s;
  if(wideIndex!==undefined){
-  try{const file=e.target.files?.[0];if(!file)return;site.wideImages=Array.isArray(site.wideImages)?site.wideImages:[];site.wideImages[Number(wideIndex)]=await shrink(file);site.wideImages=site.wideImages.filter(Boolean).slice(0,3);delete site.wide;}
-  catch{$("msg").textContent="الصورة دي مش مدعومة";return}
-  await saveSite();return;
+  const files=Array.from(e.target.files||[]).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+  if(files.length<12||files.length>36){$("msg").textContent="ارفع من 12 إلى 36 صورة للمنتج الواحد؛ الأفضل 24 زاوية.";return}
+  try{
+   $("msg").textContent="جاري تحميل نموذج إزالة الخلفية المجاني لأول مرة...";
+   const remover=await getWideBgRemover(),frames=[];
+   for(let i=0;i<files.length;i++){ $("msg").textContent="إزالة الخلفية بالذكاء الاصطناعي: "+(i+1)+" / "+files.length;frames.push(await removeWideBackground(files[i],remover)); }
+   site.wideProducts=Array.isArray(site.wideProducts)?site.wideProducts:(Array.isArray(site.wideImages)?site.wideImages.filter(Boolean).map(src=>({frames:[src]})):(site.wide?[{frames:[site.wide]}]:[]));
+   site.wideProducts[Number(wideIndex)]={frames};delete site.wideImages;delete site.wide;
+   await saveSite();$("msg").textContent="تم تجهيز "+frames.length+" زاوية بخلفية شفافة وحفظها.";
+  }catch(error){$("msg").textContent="تعذرت معالجة الصور: "+(error?.message||"خطأ غير معروف")+" — لم يتم استبدال المجموعة السابقة.";return}
+  return;
  }
  if(saleIndex!==undefined){
   try{site.bigSaleImages=Array.isArray(site.bigSaleImages)?site.bigSaleImages:[];site.bigSaleImages[Number(saleIndex)]=await shrink(e.target.files[0])}
@@ -140,8 +147,8 @@ $("front").onchange=async e=>{
  await saveSite();scrollTo(0,0)
 };
 $("front").onclick=e=>{
- const wideIndex=e.target.dataset.wideRemove;
- if(wideIndex!==undefined){site.wideImages=(Array.isArray(site.wideImages)?site.wideImages:(site.wide?[site.wide]:[])).filter(Boolean);site.wideImages.splice(Number(wideIndex),1);delete site.wide;saveSite();return}
+ const wideIndex=e.target.dataset.wideProductRemove;
+ if(wideIndex!==undefined){site.wideProducts=Array.isArray(site.wideProducts)?site.wideProducts:(Array.isArray(site.wideImages)?site.wideImages.filter(Boolean).map(src=>({frames:[src]})):(site.wide?[{frames:[site.wide]}]:[]));site.wideProducts[Number(wideIndex)]=null;delete site.wideImages;delete site.wide;saveSite();return}
  const saleIndex=e.target.dataset.bigSaleRemove;
  if(saleIndex!==undefined){site.bigSaleImages=Array.isArray(site.bigSaleImages)?site.bigSaleImages:[];site.bigSaleImages[Number(saleIndex)]=null;saveSite();return}
  const k=e.target.dataset.back;if(k){setv(k,null);saveSite()}
@@ -225,6 +232,24 @@ let colors=[];
 const blank=()=>({name:"",hex:"#000000",imgs:[]});
 function drawColors(){$("colors").innerHTML=colors.map((c,k)=>`<div class="card"><input data-n="${k}" placeholder="اسم اللون" value="${esc(c.name)}" class="col" required><input type="color" data-h="${k}" value="${esc(c.hex)}" style="width:60px;height:46px;padding:4px"><button type="button" data-x="${k}">✕</button><div style="width:100%;display:flex;gap:6px;flex-wrap:wrap">${c.imgs.map((u,n)=>`<img src="${esc(u)}" data-r="${k}:${n}" alt="صورة اللون ${k+1} رقم ${n+1}" title="دوس للحذف">`).join("")}</div><label>صور اللون <input type="file" accept="image/*" multiple data-f="${k}"></label><b style="width:100%">كمية اللون ده</b>${sizeInputs(c,k)}</div>`).join("")}
 async function shrink(f){const b=await createImageBitmap(f),k=Math.min(1,700/b.width),c=document.createElement("canvas");c.width=b.width*k;c.height=b.height*k;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.7)}
+let wideBgRemoverPromise=null;
+async function getWideBgRemover(){
+ if(!wideBgRemoverPromise)wideBgRemoverPromise=(async()=>{
+  const {pipeline}=await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1");
+  return pipeline("background-removal","Orangebot/ormbg-ONNX",{device:"wasm",dtype:"uint8"});
+ })();
+ try{return await wideBgRemoverPromise}catch(error){wideBgRemoverPromise=null;throw error}
+}
+async function removeWideBackground(file,remover){
+ const url=URL.createObjectURL(file);
+ try{
+  const output=await remover([url]),blob=await output[0].toBlob(),bitmap=await createImageBitmap(blob);
+  const scale=Math.min(1,480/Math.max(bitmap.width,bitmap.height)),canvas=document.createElement("canvas");
+  canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+  const ctx=canvas.getContext("2d",{alpha:true});ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close?.();
+  return canvas.toDataURL("image/webp",.78);
+ }finally{URL.revokeObjectURL(url)}
+}
 $("addc").onclick=()=>{colors.push(blank());drawColors()};
 $("colors").oninput=e=>{const {n,h,cs,z}=e.target.dataset;if(cs!==undefined)(colors[cs].stock=colors[cs].stock||{})[z]=e.target.value;if(n)delete colors[n].auto;if(h)delete colors[h].auto;if(n)colors[n].name=e.target.value.replace(/[<>"'&\\]/g,"");if(h)colors[h].hex=e.target.value};
 $("colors").onclick=e=>{const {x,r}=e.target.dataset;if(x){colors.splice(x,1);drawColors()}if(r){const [k,n]=r.split(":");colors[k].imgs.splice(n,1);drawColors()}};
