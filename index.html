@@ -1767,25 +1767,29 @@ async function placeOrder(paidNotice, isShippingTransferNotice = false) {
   const cust = validateCustomerInfo();
   if (!cust) return;
 
-  // تأكد من أحدث سعر ومخزون قبل إنشاء الطلب؛ قاعدة البيانات تظل المرجع النهائي.
-  const latestProducts = await db.from("products").select("*").order("id");
-  if (latestProducts.error) {
-    promoMsg.textContent = "مش قادرين نتحقق من الأسعار والمخزون حاليًا. حاول تاني بعد لحظات.";
-    return;
-  }
-  const syncResult = syncCartWithProducts(latestProducts.data || []);
-  state.products = normalizeProducts(latestProducts.data || []);
-  if (syncResult.changed || !state.cart.length) {
-    save();
-    promoMsg.textContent = cartSyncNotice || "بعض المنتجات لم تعد متاحة. راجع السلة قبل إتمام الطلب.";
-    return;
-  }
-
+  // اقفل التأكيد فورًا لمنع الضغط المتكرر أثناء التحقق من السعر والمخزون.
   sending = true;
   renderPaymentMethod();
+  // افتح النافذة بشكل متزامن مع ضغطة المستخدم لتقليل احتمال حظرها من المتصفح.
   const win = paidNotice ? window.open("", "_blank") : null;
   let response;
   try {
+    // قاعدة البيانات تظل المرجع النهائي للسعر والمخزون.
+    const latestProducts = await db.from("products").select("*").order("id");
+    if (latestProducts.error) {
+      win?.close();
+      promoMsg.textContent = "مش قادرين نتحقق من الأسعار والمخزون حاليًا. حاول تاني بعد لحظات.";
+      return;
+    }
+    const syncResult = syncCartWithProducts(latestProducts.data || []);
+    state.products = normalizeProducts(latestProducts.data || []);
+    if (syncResult.changed || !state.cart.length) {
+      save();
+      win?.close();
+      promoMsg.textContent = cartSyncNotice || "بعض المنتجات لم تعد متاحة. راجع السلة قبل إتمام الطلب.";
+      return;
+    }
+
     response = await db.rpc("place_order", {
       p_name: cust.name, p_phone: cust.phone, p_address: cust.address,
       p_payment: state.paymentMethod, p_shipping: state.shippingMethod, p_promo: state.promoCode,
@@ -1794,7 +1798,6 @@ async function placeOrder(paidNotice, isShippingTransferNotice = false) {
   } catch (err) {
     win?.close();
     promoMsg.textContent = "حصلت مشكلة في الاتصال. الطلب ما اتأكدش؛ راجع طلباتك قبل ما تحاول تاني.";
-    sending = false;
     return;
   } finally {
     sending = false;
@@ -2030,9 +2033,10 @@ function renderSheet() {
   </div>
   <p class="payment-instruction">${pay === "COD" ? "الدفع عند الاستلام: حوّل مصاريف الشحن فقط الآن، والباقي عند استلام الطلب." : "حوّل إجمالي الطلب إلى وسيلة الدفع المختارة. بعد التأكيد هتنتقل لواتساب لإرسال تفاصيل الطلب وإرفاق صورة التحويل يدويًا."}</p>
   <p class="msg">${safe(sheetMsg)}</p>
-  <button type="button" class="go" onclick="confirmSheet(this)">تأكيد الطلب وإرسال التفاصيل لواتساب</button></div>`;
+  <button type="button" class="go" ${sending ? "disabled" : ""} onclick="confirmSheet(this)">تأكيد الطلب وإرسال التفاصيل لواتساب</button></div>`;
 }
 async function confirmSheet(btn) {
+  if (sending) return;
   btn.disabled = true;
   await placeOrder(true, state.paymentMethod === "COD");
   if (!state.cart.length) return closeSheet();
