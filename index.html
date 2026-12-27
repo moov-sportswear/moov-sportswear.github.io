@@ -401,6 +401,22 @@ body.product-page>:not(nav):not(#pdp):not(#menu):not(#backdrop):not(#cart-drawer
 #wide[hidden]{display:none!important}
 .dev-badge{position:fixed;top:72px;left:8px;z-index:30}
 </style>
+<style id="moov-big-sale-style">
+.big-sale-section{position:relative;overflow:hidden;padding:30px 0 24px;background:linear-gradient(180deg,#110919,#1b1028);border-block:1px solid #ffffff18}
+.big-sale-heading{text-align:center;margin:0 14px 20px;color:#fff;font-family:Alexandria,Cairo,sans-serif;font-size:clamp(25px,5vw,42px);font-weight:700;letter-spacing:5px;text-shadow:0 0 18px #c9b8e866}
+.big-sale-heading span{display:inline-block;padding:4px 22px;border-bottom:1px solid #c9b8e888}
+.big-sale-viewport{width:100%;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.big-sale-track{display:flex;align-items:center;gap:14px;width:max-content;padding:4px 0;animation:moovBigSaleMove 32s linear infinite;will-change:transform}
+.big-sale-track:hover{animation-play-state:paused}
+.big-sale-card{position:relative;flex:0 0 clamp(190px,27vw,300px);height:clamp(235px,36vw,380px);overflow:hidden;background:#241a32;border:1px solid #c9b8e855;box-shadow:0 8px 26px #0008}
+.big-sale-card img{display:block;width:100%;height:100%;object-fit:cover;filter:brightness(.9);transition:transform .7s ease,filter .7s ease}
+.big-sale-card:after{content:"";position:absolute;inset:-20% auto -20% -65%;width:38%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,#ffffff66,transparent);animation:moovBigSaleShine 4.5s ease-in-out infinite;pointer-events:none}
+.big-sale-card:hover img{transform:scale(1.045);filter:brightness(1.06)}
+@keyframes moovBigSaleMove{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes moovBigSaleShine{0%,25%{left:-65%;opacity:0}40%{opacity:.8}65%,100%{left:130%;opacity:0}}
+@media(prefers-reduced-motion:reduce){.big-sale-track,.big-sale-card:after{animation:none!important}.big-sale-viewport{overflow-x:auto}}
+body.cat-page #big-sale{display:none!important}
+</style>
 </head>
 <body>
 <div id="loader" role="status" aria-label="جاري التحميل"><svg viewBox="0 0 24 24"><path d="M8 3 3 6l2 5 2-1v11h10V10l2 1 2-5-5-3a4 4 0 0 1-8 0z"/></svg><svg viewBox="0 0 24 24"><path d="M9 3C7 4 6 6 6 8l-3 4v7h3v2h12v-2h3v-7l-3-4c0-2-1-4-3-5-1 3-5 3-6 0zM9 16h6"/></svg><svg viewBox="0 0 24 24"><path d="M2 17v-6l4 1 3-4 4 5 7 2c2 1 2 2 2 3v1H2zM9 12l2-1M11 14l2-1"/></svg><svg viewBox="0 0 24 24"><path d="M4 15a8 8 0 0 1 16 0zM20 15c2 0 3 1 3 3-4-1-7-2-9-3M12 7V5"/></svg></div>
@@ -474,6 +490,11 @@ body.product-page>:not(nav):not(#pdp):not(#menu):not(#backdrop):not(#cart-drawer
     <button class="hero-cta" id="shop-now-cta" type="button">&#8592; تسوق الآن</button>
   </div>
 </header>
+
+<section id="big-sale" class="big-sale-section" hidden aria-label="BIG SALE">
+ <div class="big-sale-heading"><span>BIG SALE</span></div>
+ <div class="big-sale-viewport" dir="ltr"><div class="big-sale-track" id="big-sale-track"></div></div>
+</section>
 
 <section class="collage" dir="rtl">
   <div class="c-col"><i></i><i></i></div><div class="c-col"><i></i><i></i></div><div class="c-col"><i></i><i></i></div>
@@ -1608,6 +1629,37 @@ function renderArrivals() {
   });
 }
 
+function renderBigSale(images,enabled=true) {
+ const section=document.getElementById("big-sale"),track=document.getElementById("big-sale-track");
+ const urls=Array.isArray(images)?images.filter(u=>typeof u==="string"&&u.trim()):[];
+ section.hidden=!enabled||!urls.length;
+ track.replaceChildren();
+ if(section.hidden)return;
+ const cardWidth=window.innerWidth>=900?300:190;
+ const copies=Math.max(2,Math.ceil(window.innerWidth/cardWidth/urls.length)+1);
+ const base=Array.from({length:copies*urls.length},(_,i)=>urls[i%urls.length]);
+ [...base,...base].forEach((url,i)=>{
+  const card=document.createElement("div");card.className="big-sale-card";card.setAttribute("aria-hidden",i>=base.length?"true":"false");
+  const img=document.createElement("img");img.src=url;img.alt="BIG SALE";img.loading="lazy";img.decoding="async";
+  card.appendChild(img);track.appendChild(card);
+ });
+ track.style.animationDuration=Math.max(28,base.length*4)+"s";
+}
+function placeBigSale(position="hero") {
+ const section=document.getElementById("big-sale");
+ const categories=document.getElementById("st-cats")?.closest(".st");
+ const targets={
+  hero:[document.getElementById("hero-banner"),"afterend"],
+  collage:[document.querySelector(".collage"),"afterend"],
+  wide:[document.getElementById("wide"),"afterend"],
+  beforeArrivals:[document.getElementById("arrivals"),"beforebegin"],
+  afterArrivals:[document.getElementById("arrivals"),"afterend"],
+  categories:[categories,"afterend"]
+ };
+ const [anchor,where]=targets[position]||targets.hero;
+ if(anchor?.parentNode)anchor.insertAdjacentElement(where,section);
+}
+
 function renderAll() {
   renderArrivals();
 renderSale();
@@ -1937,8 +1989,10 @@ route();
 // Luxe hero: model photo instead of HERO_COVER_IMAGE
 document.getElementById("hero-banner").style.backgroundImage = `linear-gradient(180deg,#11091900 45%,#110919 100%),url("${PHOTOS[1]}")`;
 db.from("site_settings").select("data").eq("id", 1).maybeSingle().then(({ data }) => {
-const d = data?.data;
-if (!d) return;
+const d = data?.data||{};
+renderBigSale(d.bigSaleImages||[],d.bigSaleEnabled!==false);
+placeBigSale(d.bigSalePosition||"hero");
+if (!data?.data) return;
 if (d.wide) { const w = document.getElementById("wide"); w.querySelector("img").src = d.wide; w.hidden = false; }
 (d.photos || []).forEach((u, i) => { if (u) PHOTOS[i] = u; });
 const hero = d.hero || d.photos?.[1];
