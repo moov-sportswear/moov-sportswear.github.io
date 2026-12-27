@@ -49,7 +49,7 @@ a.btn{border:1px solid #bfe5cc;border-radius:12px;background:#e7f7ed;color:#146a
 <select id="cat"></select>
 <input id="price" type="number" min="0" placeholder="السعر" required>
 <input id="old" type="number" min="0" placeholder="السعر قبل الخصم (اختياري)">
-<label><input id="isnew" type="checkbox" checked> يظهر في "وصل حديثاً"</label>
+<label for="featured" style="font-weight:700">مكان ظهور المنتج</label><select id="featured"><option value="arrivals" selected>وصل حديثاً</option><option value="big_sale">BIG SALE</option><option value="sale">التخفيضات</option><option value="none">عدم عرضه في الأقسام الثلاثة</option></select>
 <b>الألوان والصور</b><div id="colors"></div><button type="button" id="addc">+ لون</button>
 <button class="main">حفظ المنتج</button><button type="button" id="clear">إلغاء</button></form></section>
 <section id="orders"></section>
@@ -193,7 +193,7 @@ async function done(query,text){
 $("list").onclick=e=>{
  const {edit,del}=e.target.dataset;
  if(del&&confirm("تحذف المنتج؟"))done(db.from("products").delete().eq("id",del),"اتحذف");
- if(edit){const p=products.find(x=>String(x.id)===edit);reset();editId=p.id;$("msg").textContent="";$("name").value=p.name;$("cat").value=p.category;$("price").value=p.price;$("old").value=p.old_price||"";$("isnew").checked=p.is_new!==false;colors=p.colors?.length?JSON.parse(JSON.stringify(p.colors)):[{...blank(),name:"أساسي",imgs:p.img?[p.img]:[]}];if(colors.length===1&&!colors[0].stock)colors[0].stock={...p.stock};else if(!colors.some(c=>c.stock))$("msg").textContent="وزّع الكمية على الألوان. القديم: "+sizesFor(p.category).map(z=>z+"="+(Number(p.stock?.[z])||0)).join("، ");drawColors();show("add");scrollTo(0,0)}
+ if(edit){const p=products.find(x=>String(x.id)===edit);reset();editId=p.id;$("msg").textContent="";$("name").value=p.name;$("cat").value=p.category;$("price").value=p.price;$("old").value=p.old_price||"";$("featured").value=p.featured_section||(p.is_new!==false?"arrivals":p.old_price>p.price?"sale":"none");colors=p.colors?.length?JSON.parse(JSON.stringify(p.colors)):[{...blank(),name:"أساسي",imgs:p.img?[p.img]:[]}];if(colors.length===1&&!colors[0].stock)colors[0].stock={...p.stock};else if(!colors.some(c=>c.stock))$("msg").textContent="وزّع الكمية على الألوان. القديم: "+sizesFor(p.category).map(z=>z+"="+(Number(p.stock?.[z])||0)).join("، ");drawColors();show("add");scrollTo(0,0)}
 };
 $("orders").onchange=async e=>{
  const id=e.target.dataset.st;
@@ -249,7 +249,7 @@ $("pf").onsubmit=async e=>{
  if(!colors.length||colors.some(c=>!c.name.trim()||!c.imgs.length)){$("msg").textContent="كل لون محتاج اسم وصورة على الأقل";scrollTo(0,0);return}
  if(new Set(colors.map(c=>c.name.trim())).size<colors.length){$("msg").textContent="فيه لونين بنفس الاسم";scrollTo(0,0);return}
  const stock={};colors.forEach(c=>{delete c.auto;c.name=c.name.trim();c.stock=Object.fromEntries(sizesFor($("cat").value).map(z=>{const n=Math.max(0,Math.floor(+c.stock?.[z]||0));stock[z]=(stock[z]||0)+n;return[z,n]}))});
- const row={name:$("name").value.trim(),category:$("cat").value,price:+$("price").value,old_price:+$("old").value||null,is_new:$("isnew").checked,img:colors[0].imgs[0],colors,stock};
+ const row={name:$("name").value.trim(),category:$("cat").value,price:+$("price").value,old_price:+$("old").value||null,is_new:$("featured").value==="arrivals",featured_section:$("featured").value,img:colors[0].imgs[0],colors,stock};
  if(await done(editId?db.from("products").update(row).eq("id",editId):db.from("products").insert(row),"اتحفظ ✅")){reset();show("products")}
 };
 async function start(){
