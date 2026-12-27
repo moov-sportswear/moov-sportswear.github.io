@@ -23,7 +23,7 @@ test("tracking page renders a safe not-found state for unknown order IDs", () =>
       ["Shipped", "تم الإرسال", "→"], ["Delivered", "تم التسليم", "•"]],
     NAME: { Processing: "استلمنا الطلب", Cancelled: "ملغي" },
     esc: value => String(value ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";"),
-    day: () => "", m, orders, products, location,
+    day: () => "", m, orders, products, picture: () => "", location,
     URLSearchParams, Number
   };
   const draw = new Function(...Object.keys(deps), drawSource + "; return draw;")(...Object.values(deps));
@@ -51,7 +51,7 @@ test("tracking page escapes customer-provided fields before rendering", () => {
       ["Shipped", "تم الإرسال", "→"], ["Delivered", "تم التسليم", "•"]],
     NAME: { Processing: "استلمنا الطلب", Cancelled: "ملغي" },
     esc: value => String(value ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";"),
-    day: () => "", m, orders, products, location, URLSearchParams, Number
+    day: () => "", m, orders, products, picture: () => "", location, URLSearchParams, Number
   };
   const draw = new Function(...Object.keys(deps), drawSource + "; return draw;")(...Object.values(deps));
   draw();
@@ -79,7 +79,7 @@ test("tracking page only offers cancellation for Processing or Preparing orders"
         ["Shipped", "تم الإرسال", "→"], ["Delivered", "تم التسليم", "•"]],
       NAME: { Processing: "استلمنا الطلب", Cancelled: "ملغي" },
       esc: value => String(value ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";"),
-      day: () => "", m, orders, products: [], location: { search: "?id=42" },
+      day: () => "", m, orders, products: [], picture: () => "", location: { search: "?id=42" },
       URLSearchParams, Number
     };
     const draw = new Function(...Object.keys(deps), drawSource + "; return draw;")(...Object.values(deps));
@@ -98,14 +98,15 @@ test("admin order status update restores previous status when saving fails", asy
   const order = { id: 42, status: "Processing" };
   const orders = [order];
   const element = { value: "Shipped", dataset: { st: "42" } };
+  let onchange;
   const deps = {
-    $: () => ({}), orders,
+    $: () => ({ set onchange(fn) { onchange = fn; } }), orders,
     confirm: () => true,
     done: async () => false,
     db: {},
   };
-  const run = new Function(...Object.keys(deps), handlerSource + "; return true;")(...Object.values(deps));
-  await run;
+  new Function(...Object.keys(deps), handlerSource)(...Object.values(deps));
+  await onchange({ target: element });
   assert.equal(element.value, "Processing");
 });
 
@@ -117,14 +118,15 @@ test("admin cancellation asks for confirmation and restores status when declined
   const order = { id: 42, status: "Processing" };
   const element = { value: "Cancelled", dataset: { st: "42" } };
   let writes = 0;
+  let onchange;
   const deps = {
-    $: () => ({}), orders: [order],
+    $: () => ({ set onchange(fn) { onchange = fn; } }), orders: [order],
     confirm: () => false,
     done: async () => { writes++; return true; },
     db: {},
   };
-  const run = new Function(...Object.keys(deps), handlerSource + "; return true;")(...Object.values(deps));
-  await run;
+  new Function(...Object.keys(deps), handlerSource)(...Object.values(deps));
+  await onchange({ target: element });
   assert.equal(element.value, "Processing");
   assert.equal(writes, 0);
 });
