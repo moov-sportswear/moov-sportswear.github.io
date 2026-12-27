@@ -73,9 +73,9 @@ function draw(){
  }
  if(html!==last)m.innerHTML=last=html;
 }
-let trackingLoadInProgress=false,cancellingOrder=false;
+let trackingLoadInProgress=false,trackingReloadQueued=false,cancellingOrder=false;
 async function load(){
- if(trackingLoadInProgress)return;
+ if(trackingLoadInProgress){trackingReloadQueued=true;return;}
  trackingLoadInProgress=true;
  try{
   const {data:{session}}=await db.auth.getSession();
@@ -89,6 +89,7 @@ async function load(){
   if(!last||!orders.length)m.innerHTML=`<p class="card">تعذر تحميل الطلبات بسبب مشكلة في الاتصال. حاول تحديث الصفحة.</p>`;
  }finally{
   trackingLoadInProgress=false;
+  if(trackingReloadQueued){trackingReloadQueued=false;load();}
  }
 }
 m.onclick=async e=>{
