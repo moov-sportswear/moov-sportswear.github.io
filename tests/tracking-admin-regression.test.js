@@ -153,3 +153,38 @@ test("admin order filters include all orders and isolate each selected status", 
   assert.match(container.innerHTML, /طلب #2/);
   assert.match(container.innerHTML, /طلب #3/);
 });
+
+
+test("admin dashboard requires a server-verified admin membership before opening", () => {
+  const source = scriptOf("admin.html");
+  const start = source.indexOf("async function start(){");
+  const end = source.indexOf('\n$("lf").onsubmit=', start);
+  assert.ok(start >= 0 && end > start, "admin startup gate exists");
+  const gate = source.slice(start, end);
+  const sessionCheck = gate.indexOf('db.auth.getSession()');
+  const membershipCheck = gate.indexOf('db.rpc("is_admin")');
+  const denial = gate.indexOf('if(data!==true)');
+  const openDashboard = gate.indexOf('$("app").hidden=false');
+  assert.ok(sessionCheck >= 0, "checks for an authenticated session");
+  assert.ok(membershipCheck > sessionCheck, "checks admin membership on the server");
+  assert.ok(denial > membershipCheck && denial < openDashboard,
+    "rejects non-admin accounts before revealing the dashboard");
+  assert.match(gate.slice(denial, openDashboard), /db\.auth\.signOut\(\)/,
+    "signs out a non-admin account");
+});
+
+test("admin cancellation is a status update scoped to the selected order", () => {
+  const source = scriptOf("admin.html");
+  const start = source.indexOf('$("orders").onchange=async e=>{');
+  const end = source.indexOf("\nfunction csv()", start);
+  const handler = source.slice(start, end);
+  assert.match(handler, /db\.from\("orders"\)\.update\(\{status:nextStatus\}\)\.eq\("id",id\)/);
+  assert.match(handler, /nextStatus==="Cancelled".*confirm\(/);
+  assert.match(handler, /if\(!updated\)e\.target\.value=order\.status\|\|"Processing"/);
+});
+
+test("admin shipping payment confirmation only updates the selected order flag", () => {
+  const source = scriptOf("admin.html");
+  assert.match(source,
+    /db\.from\("orders"\)\.update\(\{shipping_paid:true\}\)\.eq\("id",id\)/);
+});
