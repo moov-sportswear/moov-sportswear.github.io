@@ -55,8 +55,8 @@ test("tracking page escapes customer-provided fields before rendering", () => {
   };
   const draw = new Function(...Object.keys(deps), drawSource + "; return draw;")(...Object.values(deps));
   draw();
-  assert.match(m.innerHTML, /&lt;script&gt;alert/);
-  assert.match(m.innerHTML, /&lt;svg onload/);
+  assert.match(m.innerHTML, /&#60;script&#62;alert/);
+  assert.match(m.innerHTML, /&#60;svg onload/);
   assert.doesNotMatch(m.innerHTML, /<script>alert/);
   assert.doesNotMatch(m.innerHTML, /<svg onload/);
 });
