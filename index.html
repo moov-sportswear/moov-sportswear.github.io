@@ -399,10 +399,10 @@ body.product-page>:not(nav):not(#pdp):not(#menu):not(#backdrop):not(#cart-drawer
 .old{color:#888;margin-inline-start:8px;font-weight:400}
 #arrivals,#st-cats{scroll-margin-top:90px}
 #wide[hidden]{display:none!important}
-#wide{padding:24px 16px;margin:16px auto;max-width:1480px}
+#wide{padding:24px 16px;margin:16px auto;max-width:1480px;background:transparent!important}
 .wide-spin-stage{width:100%;display:grid;grid-template-columns:repeat(var(--wide-count,1),minmax(0,1fr));align-items:center;justify-items:center;gap:clamp(14px,3vw,48px);max-width:1200px;margin:0 auto}
-.wide-spin-item{width:100%;min-width:0;display:grid;place-items:center;min-height:220px;background:transparent}
-.wide-spin-item video{display:block;width:100%;height:clamp(220px,34vw,390px);object-fit:contain;object-position:center;filter:drop-shadow(0 18px 20px #00000024);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-drag:none;background:transparent}
+.wide-spin-item{width:100%;min-width:0;display:grid;place-items:center;min-height:220px;background:transparent!important}
+.wide-spin-item video{display:block;width:100%;height:clamp(220px,34vw,390px);object-fit:contain;object-position:center;filter:drop-shadow(0 18px 20px #00000024);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-drag:none;background:transparent!important}
 .wide-spin-item.is-dragging video{cursor:grabbing}
 @media(max-width:600px){#wide{padding:12px 10px}.wide-spin-stage{gap:8px}.wide-spin-item{min-height:150px}.wide-spin-item video{height:clamp(150px,48vw,230px)}}
 .dev-badge{position:fixed;top:72px;left:8px;z-index:30}
