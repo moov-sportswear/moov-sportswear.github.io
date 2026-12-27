@@ -1958,23 +1958,23 @@ function renderSheet() {
   const radio = (key, val, label) => `<label class="opt${state[key] === val ? " on" : ""}"><input type="radio" ${state[key] === val ? "checked" : ""} onchange="pick('${key}','${val}')">${label}</label>`;
   const num = getTransferNumber(pay === "COD" ? state.shippingMethod : pay);
   sheet.innerHTML = `<div class="panel">
-  <header class="sheet-head"><div><span class="sheet-kicker">MOOV SPORTSWEAR</span><h2>إتمام الطلب</h2><p>راجع منتجاتك وبيانات التوصيل قبل التأكيد</p></div><button type="button" class="x" aria-label="إغلاق نافذة إتمام الطلب" onclick="closeSheet()">✕</button></header>
-  <section class="card order-items"><h3>🛍️ منتجاتك</h3>${state.cart.map(i => `<div class="line"><span>${safe(i.name)} ${i.size === "One Size" ? "" : safe(i.size)} ${safe(i.color)} × ${i.qty}</span><b>${i.price * i.qty} ج.م</b></div>`).join("")}</section>
-  <details class="card address-card" ${done ? "" : "open"}><summary>🏠 <span>${done ? "بيانات التوصيل" : "أدخل بيانات التوصيل"}</span><small>${done ? safe(c.name) : "الاسم ورقم الهاتف والعنوان"}</small></summary>
-    <label class="field-label" for="sheet-customer-name">الاسم الثلاثي</label><input id="sheet-customer-name" autocomplete="name" placeholder="اكتب اسمك بالكامل" value="${safe(c.name)}" oninput="setCust('name',this.value)">
-    <label class="field-label" for="sheet-customer-phone">رقم الموبايل</label><input id="sheet-customer-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" value="${safe(c.phone)}" oninput="setCust('phone',this.value)">
-    <label class="field-label" for="sheet-customer-zone">المحافظة / منطقة التوصيل</label><select id="sheet-customer-zone" autocomplete="address-level1" aria-label="المحافظة" onchange="pick('zone',this.value)"><option value="">اختار منطقتك</option>${Object.entries(SHIPPING_ZONES).map(([k, z]) => `<option value="${k}"${state.zone === k ? " selected" : ""}>${z.label} (${z.fee} ج)</option>`).join("")}</select>
-    <label class="field-label" for="sheet-customer-address">العنوان بالتفصيل</label><textarea id="sheet-customer-address" autocomplete="street-address" placeholder="المنطقة، الشارع، رقم العمارة، الدور والشقة" oninput="setCust('address',this.value)">${safe(c.address)}</textarea>
+  <button type="button" class="x" onclick="closeSheet()">إغلاق ✕</button>
+  <div class="card">${state.cart.map(i => `<div class="line"><span>${safe(i.name)} ${i.size === "One Size" ? "" : safe(i.size)} ${safe(i.color)} × ${i.qty}</span><b>${i.price * i.qty} ج.م</b></div>`).join("")}</div>
+  <details class="card" ${done ? "" : "open"}><summary>🏠 ${done ? safe(c.name) + " - " + safe(c.address) : "عنوان التوصيل"}</summary>
+    <input placeholder="الاسم الثلاثي" value="${safe(c.name)}" oninput="setCust('name',this.value)">
+    <input type="tel" placeholder="رقم الموبايل" value="${safe(c.phone)}" oninput="setCust('phone',this.value)">
+    <select aria-label="المحافظة" onchange="pick('zone',this.value)"><option value="">اختار منطقتك</option>${Object.entries(SHIPPING_ZONES).map(([k, z]) => `<option value="${k}"${state.zone === k ? " selected" : ""}>${z.label} (${z.fee} ج)</option>`).join("")}</select>
+    <textarea placeholder="المنطقة، الشارع، العمارة، الدور" oninput="setCust('address',this.value)">${safe(c.address)}</textarea>
   </details>
-  <section class="card shipping-card"><h3>🚚 الشحن</h3><div class="line"><span>${state.zone ? SHIPPING_ZONES[state.zone].label : "اختار المحافظة الأول"}</span><b>${state.zone ? t.shipping + " ج.م" : "حدد منطقة التوصيل لحساب الشحن"}</b></div></section>
-  <section class="card payment-card"><h3>💳 طريقة الدفع</h3>
+  <div class="card"><b>🚚 الشحن</b><div class="line"><span>${state.zone ? SHIPPING_ZONES[state.zone].label : "اختار المحافظة الأول"}</span><b>${state.zone ? t.shipping + " ج.م" : ""}</b></div></div>
+  <div class="card"><b>ادفع باستخدام</b>
     ${radio("paymentMethod", "InstaPay", "InstaPay")}${radio("paymentMethod", "Vodafone Cash", "Vodafone Cash")}${radio("paymentMethod", "COD", "الدفع عند الاستلام")}
     ${pay === "COD" ? `<p>حوّل الشحن مقدمًا عن طريق:</p>${radio("shippingMethod", "InstaPay", "InstaPay")}${radio("shippingMethod", "Vodafone Cash", "Vodafone Cash")}` : ""}
     <div class="line"><span>رقم التحويل: <b>${num}</b></span><button type="button" onclick="copyPaymentRef('${num}');this.textContent='اتنسخ ✓'">نسخ</button></div>
   </div>
   <details class="card" ${state.promoCode ? "open" : ""}><summary>وفّر أكتر: عندك كود خصم؟</summary><input id="s-promo" placeholder="كود الخصم" value="${safe(state.promoCode)}" onchange="pick('promoCode',this.value.trim().toUpperCase())">${state.promoCode ? `<p>${t.validCode ? "الكود اتطبق ✓" : "الكود غير صحيح"}</p>` : ""}</details>
-  <section class="card totals-card">
-    <h3>ملخص المبلغ</h3>
+  <div class="card">
+    <b>ملخص الطلب</b>
     <div class="line"><span>المنتجات</span><span>${t.subtotal} ج.م</span></div>
     <div class="line"><span>الخصم</span><span>-${t.discount} ج.م</span></div>
     <div class="line"><span>الشحن</span><span>${t.shipping} ج.م</span></div>
@@ -1982,8 +1982,8 @@ function renderSheet() {
     ${pay === "COD" ? `<div class="line"><span>تحويل الشحن الآن</span><b>${t.shipping} ج.م</b></div><div class="line"><span>المتبقي عند الاستلام</span><b>${t.dueOnDelivery} ج.م</b></div>` : `<div class="line"><b>المبلغ المطلوب تحويله</b><b>${t.total} ج.م</b></div>`}
   </div>
   <p class="payment-instruction">${pay === "COD" ? "الدفع عند الاستلام: حوّل مصاريف الشحن فقط الآن، والباقي عند استلام الطلب." : "حوّل إجمالي الطلب إلى وسيلة الدفع المختارة. بعد التأكيد هتنتقل لواتساب لإرسال تفاصيل الطلب وإرفاق صورة التحويل يدويًا."}</p>
-  <div class="sheet-actions"><p class="msg">${safe(sheetMsg)}</p>
-  <button type="button" class="go" onclick="confirmSheet(this)">تأكيد الطلب وإرسال التفاصيل لواتساب</button><small>بالضغط على التأكيد سيتم تسجيل الطلب ثم فتح واتساب لإرسال التفاصيل.</small></div></div>`;
+  <p class="msg">${safe(sheetMsg)}</p>
+  <button type="button" class="go" onclick="confirmSheet(this)">تأكيد الطلب وإرسال التفاصيل لواتساب</button></div>`;
 }
 async function confirmSheet(btn) {
   btn.disabled = true;
@@ -2347,48 +2347,6 @@ renderCart();
 .payment-due-lines span{display:flex;justify-content:space-between;gap:12px;font-size:13px}
 .wa-screen-btn:disabled{opacity:.5;cursor:not-allowed}
 @media(min-width:700px){.cart-next-hint,.payment-instruction,.payment-due-lines{font-size:14px}}
-</style>
-<style id="moov-checkout-ui-v2">
-#sheet{padding:0 14px;box-sizing:border-box;backdrop-filter:blur(5px);background:rgba(13,10,24,.66)}
-#sheet .panel{position:relative;left:auto;right:auto;bottom:auto;width:100%;max-width:600px;max-height:min(92dvh,900px);margin:4dvh auto 0;overflow-y:auto;overscroll-behavior:contain;background:#f7f7fb;color:#171326;border:1px solid rgba(255,255,255,.7);border-radius:26px 26px 18px 18px;padding:18px 18px calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 24px 80px #0005;scrollbar-width:thin}
-#sheet .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 2px 16px;border-bottom:1px solid #e6e4ed;margin-bottom:14px}
-#sheet .sheet-kicker{font-size:10px;letter-spacing:3px;color:#6650a4;font-weight:800}
-#sheet .sheet-head h2{font-size:23px;margin:4px 0;color:#171326}
-#sheet .sheet-head p{font-size:12px;color:#777487;margin:0}
-#sheet .x{width:38px;height:38px;flex:0 0 38px;margin:0;border-radius:50%;background:#eceaf2;color:#393349;font-size:18px}
-#sheet .card{border:1px solid #e9e7ef;border-radius:17px;padding:15px;margin-bottom:11px;box-shadow:0 3px 12px #20163b08}
-#sheet .card h3{font-size:15px;margin:0 0 12px;color:#201a32}
-#sheet .order-items .line{padding:7px 0;border-bottom:1px solid #f0eff4;align-items:flex-start;gap:14px;line-height:1.6}
-#sheet .order-items .line:last-child{border-bottom:0}
-#sheet .line{align-items:center;gap:12px;line-height:1.6}
-#sheet .line b{white-space:nowrap;color:#201a32}
-#sheet .address-card summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-#sheet .address-card summary small{width:100%;padding-right:27px;color:#777487;font-weight:400;font-size:12px}
-#sheet .field-label{display:block;margin:12px 0 2px;font-size:12px;font-weight:800;color:#4c465b}
-#sheet input:not([type=radio]),#sheet select,#sheet textarea{box-sizing:border-box;margin-top:4px;min-height:46px;padding:12px 13px;border:1px solid #dedbe8;border-radius:11px;background:#fff;color:#201a32;font-size:14px;outline:none}
-#sheet input:focus,#sheet select:focus,#sheet textarea:focus{border-color:#6650a4;box-shadow:0 0 0 3px #6650a41c}
-#sheet textarea{min-height:82px;resize:vertical}
-#sheet .opt{border:1px solid #e9e7ef;margin-top:7px;border-radius:11px;background:#fff;font-weight:700}
-#sheet .opt.on{background:#f0edfa;border-color:#6650a4;color:#49367f}
-#sheet .opt input{accent-color:#55418e}
-#sheet .totals-card{background:#f0eef8;border-color:#e1dcef}
-#sheet .totals-card .line{padding:4px 0}
-#sheet .totals-card .line:last-of-type{margin-top:8px;padding-top:12px;border-top:1px solid #d8d2e7;font-size:16px}
-#sheet .payment-instruction{padding:12px 14px;border-radius:12px;background:#f0eef8;color:#49425a;font-size:13px;line-height:1.8}
-#sheet .sheet-actions{position:sticky;bottom:-1px;margin:12px -18px calc(-14px - env(safe-area-inset-bottom,0px));padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,#f7f7fbeb,#f7f7fb 25%);border-top:1px solid #e8e6ef}
-#sheet .go{min-height:52px;border-radius:13px;background:#1b2f68;font-size:16px;box-shadow:0 6px 16px #1b2f6828}
-#sheet .go:disabled{opacity:.55;cursor:wait}
-#sheet .sheet-actions small{display:block;text-align:center;margin-top:8px;color:#777487;font-size:10px;line-height:1.5}
-#sheet .msg:empty{display:none}
-@media(max-width:600px){
- #sheet{padding:0}
- #sheet .panel{width:100%;max-width:none;max-height:96dvh;height:auto;margin:auto 0 0;border-radius:24px 24px 0 0;padding:15px 13px calc(12px + env(safe-area-inset-bottom,0px))}
- #sheet .sheet-actions{margin-left:-13px;margin-right:-13px;padding-left:13px;padding-right:13px}
- #sheet .sheet-head h2{font-size:21px}
-}
-@media(min-width:900px){#sheet .panel{margin:4dvh auto;border-radius:24px}}
-@media(prefers-reduced-motion:no-preference){#sheet.show .panel{animation:moovSheetIn .24s ease-out}}
-@keyframes moovSheetIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 </style>
 </body>
 </html>
