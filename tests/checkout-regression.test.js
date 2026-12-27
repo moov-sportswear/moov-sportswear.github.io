@@ -170,3 +170,20 @@ test("all inline JavaScript blocks in storefront pages parse", () => {
     assert.ok(checked > 0, file + " should contain inline scripts");
   }
 });
+
+
+test("checkout restores a valid saved shipping zone and rejects invalid values", () => {
+  const html = fs.readFileSync("index.html", "utf8");
+  const start = html.indexOf("const savedRaw = (() => {");
+  const end = html.indexOf("\nlet isDev = false;", start);
+  assert.ok(start >= 0 && end > start, "storefront state initializer exists");
+  const initializer = html.slice(start, end);
+  const load = saved => new Function("localStorage", "SHIPPING_ZONES", "normalizeProducts",
+    initializer + "; return state;")(
+      { getItem: () => JSON.stringify(saved), removeItem: () => {} },
+      { cairo: { label: "Cairo", fee: 80 }, delta: { label: "Delta", fee: 100 } },
+      value => value
+    );
+  assert.equal(load({ zone: "cairo" }).zone, "cairo");
+  assert.equal(load({ zone: "unknown" }).zone, "");
+});
