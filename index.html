@@ -402,10 +402,10 @@ body.product-page>:not(nav):not(#pdp):not(#menu):not(#backdrop):not(#cart-drawer
 #wide{padding:24px 16px;margin:16px auto;max-width:1480px}
 .wide-spin-stage{width:100%;display:grid;grid-template-columns:repeat(var(--wide-count,1),minmax(0,1fr));align-items:center;justify-items:center;gap:clamp(14px,3vw,48px);max-width:1200px;margin:0 auto;perspective:1000px}
 .wide-spin-item{width:100%;min-width:0;display:grid;place-items:center;min-height:220px}
-.wide-spin-item img{display:block;width:100%;height:clamp(220px,34vw,390px);object-fit:contain;filter:drop-shadow(0 18px 20px #00000024);transform-style:preserve-3d;animation:wideSpin 8s linear infinite;will-change:transform}
-.wide-spin-item:nth-child(2) img{animation-delay:-2.6s}
-.wide-spin-item:nth-child(3) img{animation-delay:-5.2s}
-@keyframes wideSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.wide-spin-item img{display:block;width:100%;height:clamp(220px,34vw,390px);object-fit:contain;filter:drop-shadow(0 18px 20px #00000024);transform-style:preserve-3d;animation:wideSpin 8s linear infinite;will-change:transform;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-drag:none}
+.wide-spin-item img:active{cursor:grabbing}
+.wide-spin-item.is-dragging img{animation-play-state:paused;cursor:grabbing}
+@keyframes wideSpin{from{transform:rotateY(0deg)}to{transform:rotateY(360deg)}}
 @media(max-width:600px){#wide{padding:12px 10px}.wide-spin-stage{gap:8px}.wide-spin-item{min-height:150px}.wide-spin-item img{height:clamp(150px,48vw,230px)}}
 @media(prefers-reduced-motion:reduce){.wide-spin-item img{animation:none}}
 .dev-badge{position:fixed;top:72px;left:8px;z-index:30}
@@ -1676,7 +1676,18 @@ function renderWideImages(images=[]){
  if(!stage)return;
  const valid=(Array.isArray(images)?images:[]).filter(Boolean).slice(0,3);
  stage.style.setProperty("--wide-count",String(Math.max(1,valid.length)));
- stage.innerHTML=valid.map((src,i)=>`<div class="wide-spin-item"><img src="${safe(src)}" alt="منتج MOOV يدور 360 درجة" loading="lazy" style="animation-delay:${-i*2.6}s"></div>`).join("");
+ stage.innerHTML=valid.map((src,i)=>`<div class="wide-spin-item"><img src="${safe(src)}" alt="منتج MOOV يدور 360 درجة - اسحب للتدوير" loading="lazy" draggable="false" style="animation-delay:${-i*2.6}s"></div>`).join("");
+ stage.querySelectorAll(".wide-spin-item img").forEach(img=>{
+  let startX=0,angle=0,dragging=false;
+  const begin=e=>{dragging=true;startX=e.clientX;img.parentElement.classList.add("is-dragging");if(img.setPointerCapture)img.setPointerCapture(e.pointerId);};
+  const move=e=>{if(!dragging)return;const dx=e.clientX-startX;startX=e.clientX;angle=(angle+dx*.9)%360;img.style.animation="none";img.style.transform=`rotateY(${angle}deg)`;};
+  const end=()=>{if(!dragging)return;dragging=false;img.parentElement.classList.remove("is-dragging");img.style.transform="";img.style.animation="";};
+  img.addEventListener("pointerdown",begin);
+  img.addEventListener("pointermove",move);
+  img.addEventListener("pointerup",end);
+  img.addEventListener("pointercancel",end);
+  img.addEventListener("lostpointercapture",end);
+ });
  const section=document.getElementById("wide");
  if(section)section.hidden=valid.length===0;
 }
