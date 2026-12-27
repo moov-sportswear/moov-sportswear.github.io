@@ -662,7 +662,7 @@ InstaPay • Vodafone Cash • الدفع عند الاستلام<br>MOOV &copy;
     <div class="cart-actions">
       <button class="continue-btn" id="continue-shopping-btn" type="button">أكمل التسوق</button>
       <button class="pay-now-btn" id="pay-now-btn" type="button">ادفع الآن</button>
-      <p class="cart-next-hint">راجع بياناتك واختار طريقة الدفع، وبعدها أكد الطلب من زر الدفع بالأسفل.</p>
+      <button class="checkout-btn" id="checkout-btn" type="button">متابعة لإتمام الطلب</button>
     </div>
   </div>
 </aside>
@@ -854,6 +854,7 @@ const custNameInput = document.getElementById("cust-name");
 const custPhoneInput = document.getElementById("cust-phone");
 const custAddressInput = document.getElementById("cust-address");
 const payNowBtn = document.getElementById("pay-now-btn");
+const checkoutBtn = document.getElementById("checkout-btn");
 
 const productForm = document.getElementById("product-form");
 const formTitle = document.getElementById("form-title");
@@ -1328,6 +1329,7 @@ function renderCart() {
 
   const hasItems = state.cart.length > 0;
   payNowBtn.disabled = !hasItems;
+  checkoutBtn.disabled = !hasItems;
 
   promoInput.value = state.promoCode || "";
   if (validCode) {
@@ -1971,13 +1973,21 @@ function renderSheet() {
     <div class="line"><span>رقم التحويل: <b>${num}</b></span><button type="button" onclick="copyPaymentRef('${num}');this.textContent='اتنسخ ✓'">نسخ</button></div>
   </div>
   <details class="card" ${state.promoCode ? "open" : ""}><summary>وفّر أكتر: عندك كود خصم؟</summary><input id="s-promo" placeholder="كود الخصم" value="${safe(state.promoCode)}" onchange="pick('promoCode',this.value.trim().toUpperCase())">${state.promoCode ? `<p>${t.validCode ? "الكود اتطبق ✓" : "الكود غير صحيح"}</p>` : ""}</details>
-  <details class="card"><summary>المجموع: ${t.total} ج.م</summary><div class="line"><span>المنتجات</span><span>${t.subtotal} ج.م</span></div><div class="line"><span>الخصم</span><span>${t.discount} ج.م</span></div>${state.zone ? `<div class="line"><span>الشحن</span><span>${t.shipping} ج.م</span></div>` : ""}</details>
+  <div class="card">
+    <b>ملخص الطلب</b>
+    <div class="line"><span>المنتجات</span><span>${t.subtotal} ج.م</span></div>
+    <div class="line"><span>الخصم</span><span>-${t.discount} ج.م</span></div>
+    <div class="line"><span>الشحن</span><span>${t.shipping} ج.م</span></div>
+    <div class="line"><b>إجمالي الطلب</b><b>${t.total} ج.م</b></div>
+    ${pay === "COD" ? `<div class="line"><span>تحويل الشحن الآن</span><b>${t.shipping} ج.م</b></div><div class="line"><span>المتبقي عند الاستلام</span><b>${t.dueOnDelivery} ج.م</b></div>` : `<div class="line"><b>المبلغ المطلوب تحويله</b><b>${t.total} ج.م</b></div>`}
+  </div>
+  <p class="payment-instruction">${pay === "COD" ? "الدفع عند الاستلام: حوّل مصاريف الشحن فقط الآن، والباقي عند استلام الطلب." : "حوّل إجمالي الطلب إلى وسيلة الدفع المختارة. بعد التأكيد هتنتقل لواتساب لإرسال تفاصيل الطلب وإرفاق صورة التحويل يدويًا."}</p>
   <p class="msg">${safe(sheetMsg)}</p>
-  <button type="button" class="go" onclick="confirmSheet(this)">تأكيد الطلبية</button></div>`;
+  <button type="button" class="go" onclick="confirmSheet(this)">تأكيد الطلب وإرسال التفاصيل لواتساب</button></div>`;
 }
 async function confirmSheet(btn) {
   btn.disabled = true;
-  await placeOrder(false);
+  await placeOrder(true, state.paymentMethod === "COD");
   if (!state.cart.length) return closeSheet();
   sheetMsg = promoMsg.textContent;
   renderSheet();
