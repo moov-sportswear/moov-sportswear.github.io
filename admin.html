@@ -94,25 +94,32 @@ document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{$("msg").textC
 $("clear").onclick=reset;
 let site={photos:[],banners:[]};
 const GROUPS=[["صورة الهيرو (أعلى الصفحة)",["hero"]],["الـ 6 صور",[0,1,2,3,4,5].map(i=>"photos."+i)],["الصورة العريضة (فوق وصل حديثاً)",["wide"]],["بانرات الأقسام: الأندية، الترينجات، الهوديز",[0,1,2].map(i=>"banners."+i)]];
+const HOME_SECTIONS=[["hero","الصورة الرئيسية",1],["bigSale","BIG SALE",2],["collage","الصور الستة المتحركة",3],["catalog","قسم المنتجات والتصنيفات",4],["sale","التخفيضات",5],["wide","الصورة العريضة",6],["arrivals","وصل حديثاً",7],["categories","تسوق حسب القسم",8]];
+function ensureHomeSections(){
+ const saved=site.homeSections&&typeof site.homeSections==="object"?site.homeSections:{};
+ const legacy={hero:2,collage:4,wide:7,beforeArrivals:7,afterArrivals:8,categories:9};
+ site.homeSections=Object.fromEntries(HOME_SECTIONS.map(([key,label,order])=>{
+  const old=saved[key]&&typeof saved[key]==="object"?saved[key]:{};
+  return [key,{enabled:key==="catalog"?true:(typeof old.enabled==="boolean"?old.enabled:(key==="bigSale"?site.bigSaleEnabled!==false:true)),order:Number.isFinite(Number(old.order))&&Number(old.order)>0?Number(old.order):(key==="bigSale"?(legacy[site.bigSalePosition]||2):order)}];
+ }));
+}
 const getv=k=>{const [a,i]=k.split(".");return i===undefined?site[a]:site[a]?.[i]};
 function setv(k,v){const [a,i]=k.split(".");if(i===undefined)site[a]=v;else (site[a]=site[a]||[])[i]=v}
 function drawFront(){
+ ensureHomeSections();
  const groups=GROUPS.map(([t,keys])=>`<h3>${t}</h3><div class="slots">${keys.map(k=>`<div class="slot">${getv(k)?`<img src="${esc(getv(k))}" alt="">`:k==="wide"?"مفيش صورة":"الصورة الأصلية"}<br>تغيير<input type="file" accept="image/*" data-s="${k}">${getv(k)?`<br><button data-back="${k}">${k==="wide"?"شيل الصورة":"رجّع الأصلية"}</button>`:""}</div>`).join("")}</div>`).join("");
+ const controls=HOME_SECTIONS.map(([key,label])=>{const cfg=site.homeSections[key];return `<div class="card home-control"><b>${label}</b><label>${key==="catalog"?"قسم أساسي":"<input type='checkbox' data-home-enabled='"+key+"' "+(cfg.enabled?"checked":"")+"> إظهار القسم"}</label><label>ترتيب العرض<select data-home-order="${key}">${HOME_SECTIONS.map((_,i)=>`<option value="${i+1}" ${cfg.order===i+1?"selected":""}>${i+1}</option>`).join("")}</select></label></div>`;}).join("");
  const images=Array.isArray(site.bigSaleImages)?site.bigSaleImages:[];
- const positions=[["hero","بعد الصورة الكبيرة مباشرة"],["collage","بعد الصور الستة المتحركة"],["wide","بعد الصورة العريضة"],["beforeArrivals","قبل وصل حديثاً"],["afterArrivals","بعد وصل حديثاً"],["categories","بعد تسوق حسب القسم"]];
- $("front").innerHTML=groups+`<h3>BIG SALE</h3>
- <div class="card" style="margin-bottom:12px">
- <label style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><input id="big-sale-enabled" type="checkbox" ${site.bigSaleEnabled!==false?"checked":""}> إظهار قسم BIG SALE على المتجر</label>
- <label style="display:block">مكان ظهور القسم
- <select id="big-sale-position" style="width:100%;margin-top:6px;padding:10px;border:1px solid #ddd;border-radius:10px">${positions.map(([v,l])=>`<option value="${v}" ${(site.bigSalePosition||"hero")===v?"selected":""}>${l}</option>`).join("")}</select></label>
- <p class="muted">ارفع حتى 6 صور. هتتحرك تلقائياً ناحية اليمين في المتجر.</p>
- </div>
+ $("front").innerHTML=groups+`<h3>التحكم في أقسام الواجهة</h3><p class="muted">فعّل أو أخفِ أي قسم، وحدد ترتيبه. قسم المنتجات يظل متاحاً دائماً.</p>${controls}
+ <h3>BIG SALE · الصور</h3><p class="muted">ارفع حتى 6 صور. هتتحرك تلقائياً ناحية اليمين في المتجر.</p>
  <div class="slots">${Array.from({length:6},(_,i)=>`<div class="slot">${images[i]?`<img src="${esc(images[i])}" alt="BIG SALE">`:"مفيش صورة"}<br>صورة ${i+1}<label>تغيير<input type="file" accept="image/*" data-big-sale-image="${i}"></label>${images[i]?`<br><button type="button" data-big-sale-remove="${i}">حذف الصورة</button>`:""}</div>`).join("")}</div>`;
 }
 async function saveSite(){if(await done(db.from("site_settings").upsert({id:1,data:site}),"اتحفظ ✅"))drawFront()}
 $("front").onchange=async e=>{
- if(e.target.id==="big-sale-enabled"){site.bigSaleEnabled=e.target.checked;await saveSite();return}
- if(e.target.id==="big-sale-position"){site.bigSalePosition=e.target.value;await saveSite();return}
+ const enabledKey=e.target.dataset.homeEnabled;
+ if(enabledKey){ensureHomeSections();site.homeSections[enabledKey].enabled=e.target.checked;if(enabledKey==="bigSale")site.bigSaleEnabled=e.target.checked;await saveSite();return}
+ const orderKey=e.target.dataset.homeOrder;
+ if(orderKey){ensureHomeSections();site.homeSections[orderKey].order=Number(e.target.value);await saveSite();return}
  const saleIndex=e.target.dataset.bigSaleImage;
  const k=e.target.dataset.s;
  if(saleIndex!==undefined){
@@ -136,6 +143,7 @@ async function load(){
  site.photos=Array.isArray(site.photos)?site.photos:[];
  site.banners=Array.isArray(site.banners)?site.banners:[];
  site.bigSaleImages=Array.isArray(site.bigSaleImages)?site.bigSaleImages:[];
+ ensureHomeSections();
  drawFront();
  const p=await db.from("products").select("*").order("id",{ascending:false});
  const o=await db.from("orders").select("*").order("id",{ascending:false});
@@ -256,6 +264,7 @@ $("pvx").onclick=()=>{$("pvbox").hidden=true;$("pvf").src="about:blank"};
 $("out").onclick=async()=>{await db.auth.signOut();location.reload()};
 start();
 </script><style>
+.home-control{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}.home-control b{grid-column:1/-1}.home-control label{display:flex;align-items:center;gap:6px;font-size:13px}.home-control input[type=checkbox]{width:18px;height:18px}.home-control select{min-width:62px;padding:8px}
 #colors .shot{position:relative}
 #colors .shot img{width:140px;height:180px;object-fit:contain;cursor:crosshair}
 #colors .shot button{position:absolute;top:4px;left:4px;padding:2px 9px;border-radius:999px;font-size:12px}
