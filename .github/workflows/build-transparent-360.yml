@@ -1,0 +1,71 @@
+name: Build transparent 360 video
+
+on:
+  push:
+    paths:
+      - ".github/workflows/build-transparent-360.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  remove-background:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install video tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade pip
+          pip install "rembg[cpu]" opencv-python-headless pillow
+
+      - name: Download current store video
+        run: |
+          curl --fail --location --retry 3 --output source.mp4 "https://enidwwpskrucmdrmedzg.supabase.co/storage/v1/object/public/moov-products/wide360/product-1-1798379330157.mp4"
+          test -s source.mp4
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 source.mp4
+
+      - name: Extract and remove background
+        run: |
+          mkdir -p frames
+          ffmpeg -hide_banner -loglevel error -i source.mp4 -vf "fps=12,scale='min(720,iw)':-2" -frames:v 600 frames/frame-%06d.png
+          cat > /tmp/remove_bg.py <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          from rembg import remove, new_session
+          import io, sys
+          files = sorted(Path("frames").glob("frame-*.png"))
+          if not files:
+              raise SystemExit("No video frames were extracted")
+          if len(files) > 600:
+              raise SystemExit("Video is too long for this safe processing run (max 600 frames)")
+          session = new_session("u2netp")
+          out = Path("transparent")
+          out.mkdir(exist_ok=True)
+          for n, path in enumerate(files, 1):
+              raw = path.read_bytes()
+              result = remove(raw, session=session)
+              im = Image.open(io.BytesIO(result)).convert("RGBA")
+              im.save(out / path.name, format="PNG", optimize=True)
+              if n % 24 == 0 or n == len(files):
+                  print(f"Processed {n}/{len(files)} frames", flush=True)
+          PY
+          python /tmp/remove_bg.py
+
+      - name: Encode WebM with alpha channel
+        run: |
+          ffmpeg -hide_banner -y -framerate 12 -i transparent/frame-%06d.png \
+            -c:v libvpx-vp9 -pix_fmt yuva420p -auto-alt-ref 0 -b:v 0 -crf 32 \
+            -an moov-product-transparent.webm
+          ffprobe -v error -show_entries stream=codec_name,pix_fmt,width,height -of default=noprint_wrappers=1 moov-product-transparent.webm
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: moov-product-transparent-webm
+          path: moov-product-transparent.webm
+          if-no-files-found: error
+          retention-days: 7
