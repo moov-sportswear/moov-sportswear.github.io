@@ -243,10 +243,13 @@ async function getWideBgRemover(){
 async function removeWideBackground(file,remover){
  const url=URL.createObjectURL(file);
  try{
-  const output=await remover([url]),blob=await output[0].toBlob(),bitmap=await createImageBitmap(blob);
-  const scale=Math.min(1,480/Math.max(bitmap.width,bitmap.height)),canvas=document.createElement("canvas");
-  canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
-  const ctx=canvas.getContext("2d",{alpha:true});ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close?.();
+  const output=await remover([url]),result=output[0];
+  if(!result||result.channels!==4)throw new Error("نموذج إزالة الخلفية لم يُرجع صورة شفافة");
+  const scale=Math.min(1,480/Math.max(result.width,result.height)),canvas=document.createElement("canvas");
+  canvas.width=Math.max(1,Math.round(result.width*scale));canvas.height=Math.max(1,Math.round(result.height*scale));
+  const source=document.createElement("canvas");source.width=result.width;source.height=result.height;
+  source.getContext("2d").putImageData(new ImageData(new Uint8ClampedArray(result.data),result.width,result.height),0,0);
+  const ctx=canvas.getContext("2d",{alpha:true});ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(source,0,0,canvas.width,canvas.height);
   return canvas.toDataURL("image/webp",.78);
  }finally{URL.revokeObjectURL(url)}
 }
