@@ -953,6 +953,40 @@ let productsLoaded = false;
 const colorSel = {};
 const colorName = p => p?.colors?.[colorSel[p.id] || 0]?.name || "";
 const stockOf = (p, name = colorName(p)) => p?.colors?.some(c => c.stock) ? (p.colors.find(c => c.name === name)?.stock || {}) : (p?.stock || {});
+
+let cartSyncNotice = "";
+function syncCartWithProducts(products) {
+  const catalog = normalizeProducts(products);
+  const byId = new Map(catalog.map(p => [String(p.id), p]));
+  const next = [];
+  let removed = 0, adjusted = 0, repriced = 0;
+  for (const item of state.cart) {
+    const product = byId.get(String(item.id));
+    if (!product) { removed++; continue; }
+    const variant = product.colors?.length
+      ? product.colors.find(c => String(c.name || "") === String(item.color || ""))
+      : null;
+    if (product.colors?.some(c => c.stock) && !variant) { removed++; continue; }
+    const availableStock = product.colors?.some(c => c.stock)
+      ? Number(variant?.stock?.[item.size]) || 0
+      : Number(product.stock?.[item.size]) || 0;
+    if (availableStock <= 0) { removed++; continue; }
+    if (Number(item.qty) > availableStock) {
+      item.qty = availableStock;
+      adjusted++;
+    }
+    if (Number(item.price) !== Number(product.price)) repriced++;
+    item.name = product.name;
+    item.price = product.price;
+    item.img = variant?.imgs?.[0] || product.img || item.img || "";
+    next.push(item);
+  }
+  state.cart = next;
+  cartSyncNotice = removed || adjusted || repriced
+    ? "تم تحديث السلة حسب الأسعار والمخزون الحالي. راجع الكميات والأسعار قبل إتمام الطلب."
+    : "";
+  return { changed: removed > 0 || adjusted > 0 || repriced > 0, removed, adjusted, repriced };
+}
 const safe = t => String(t ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 function gallery(p) {
 if (!p.colors?.length) return p.img ? `<img class="pdp-pic" src="${safe(p.img)}" alt="${safe(p.name)}">` : "";
@@ -1347,7 +1381,7 @@ function renderCart() {
     return;
   }
 
-  container.innerHTML = state.cart.map(i => `
+  container.innerHTML = (cartSyncNotice ? `<p class="cart-sync-notice" role="status">${safe(cartSyncNotice)}</p>` : "") + state.cart.map(i => `
     <div class="cart-item">
       <div style="width:60px;height:60px;border-radius:8px;background:var(--soft);overflow:hidden;">${i.img ? `<img src="${safe(i.img)}" alt="${safe(i.name)}" onerror="this.remove()">` : ""}</div>
       <div>
@@ -1448,9 +1482,8 @@ async function refresh() {
     orderMsg.textContent = "تعذر تحميل المنتجات، حدّث الصفحة.";
   } else {
     state.products = normalizeProducts(products.data);
-    // لا تترك سلة أو مفضلة محلية تشير إلى منتجات حُذفت من قاعدة البيانات.
+    syncCartWithProducts(products.data);
     const liveIds = new Set(state.products.map(p => String(p.id)));
-    state.cart = state.cart.filter(item => liveIds.has(String(item.id)));
     state.favorites = state.favorites.filter(id => liveIds.has(String(id)));
     if (!state.products.some(p => String(p.id) === String(state.productId))) {
       state.productId = null;
@@ -1734,6 +1767,20 @@ async function placeOrder(paidNotice, isShippingTransferNotice = false) {
   const cust = validateCustomerInfo();
   if (!cust) return;
 
+  // تأكد من أحدث سعر ومخزون قبل إنشاء الطلب؛ قاعدة البيانات تظل المرجع النهائي.
+  const latestProducts = await db.from("products").select("*").order("id");
+  if (latestProducts.error) {
+    promoMsg.textContent = "مش قادرين نتحقق من الأسعار والمخزون حاليًا. حاول تاني بعد لحظات.";
+    return;
+  }
+  const syncResult = syncCartWithProducts(latestProducts.data || []);
+  state.products = normalizeProducts(latestProducts.data || []);
+  if (syncResult.changed || !state.cart.length) {
+    save();
+    promoMsg.textContent = cartSyncNotice || "بعض المنتجات لم تعد متاحة. راجع السلة قبل إتمام الطلب.";
+    return;
+  }
+
   sending = true;
   renderPaymentMethod();
   const win = paidNotice ? window.open("", "_blank") : null;
@@ -1959,7 +2006,7 @@ function renderSheet() {
   const num = getTransferNumber(pay === "COD" ? state.shippingMethod : pay);
   sheet.innerHTML = `<div class="panel">
   <button type="button" class="x" onclick="closeSheet()">إغلاق ✕</button>
-  <div class="card">${state.cart.map(i => `<div class="line"><span>${safe(i.name)} ${i.size === "One Size" ? "" : safe(i.size)} ${safe(i.color)} × ${i.qty}</span><b>${i.price * i.qty} ج.م</b></div>`).join("")}</div>
+  <div class="card">${cartSyncNotice ? `<p class="msg" role="status">${safe(cartSyncNotice)}</p>` : ""}${state.cart.map(i => `<div class="line"><span>${safe(i.name)} ${i.size === "One Size" ? "" : safe(i.size)} ${safe(i.color)} × ${i.qty}</span><b>${i.price * i.qty} ج.م</b></div>`).join("")}</div>
   <details class="card" ${done ? "" : "open"}><summary>🏠 ${done ? safe(c.name) + " - " + safe(c.address) : "عنوان التوصيل"}</summary>
     <input placeholder="الاسم الثلاثي" value="${safe(c.name)}" oninput="setCust('name',this.value)">
     <input type="tel" placeholder="رقم الموبايل" value="${safe(c.phone)}" oninput="setCust('phone',this.value)">
