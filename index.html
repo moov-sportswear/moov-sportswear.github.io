@@ -402,9 +402,9 @@ body.product-page>:not(nav):not(#pdp):not(#menu):not(#backdrop):not(#cart-drawer
 #wide{padding:24px 16px;margin:16px auto;max-width:1480px}
 .wide-spin-stage{width:100%;display:grid;grid-template-columns:repeat(var(--wide-count,1),minmax(0,1fr));align-items:center;justify-items:center;gap:clamp(14px,3vw,48px);max-width:1200px;margin:0 auto}
 .wide-spin-item{width:100%;min-width:0;display:grid;place-items:center;min-height:220px;background:transparent}
-.wide-spin-item img{display:block;width:100%;height:clamp(220px,34vw,390px);object-fit:contain;object-position:center;filter:drop-shadow(0 18px 20px #00000024);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-drag:none}
-.wide-spin-item.is-dragging img{cursor:grabbing}
-@media(max-width:600px){#wide{padding:12px 10px}.wide-spin-stage{gap:8px}.wide-spin-item{min-height:150px}.wide-spin-item img{height:clamp(150px,48vw,230px)}}
+.wide-spin-item video{display:block;width:100%;height:clamp(220px,34vw,390px);object-fit:contain;object-position:center;filter:drop-shadow(0 18px 20px #00000024);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-drag:none;background:transparent}
+.wide-spin-item.is-dragging video{cursor:grabbing}
+@media(max-width:600px){#wide{padding:12px 10px}.wide-spin-stage{gap:8px}.wide-spin-item{min-height:150px}.wide-spin-item video{height:clamp(150px,48vw,230px)}}
 .dev-badge{position:fixed;top:72px;left:8px;z-index:30}
 </style>
 <style id="moov-big-sale-style">
@@ -1669,21 +1669,19 @@ function renderBigSale(images,enabled=true) {
  renderBigSaleProducts();
 }
 function renderWideImages(products=[]){
- const stage=document.getElementById("wide-spin-stage");
- if(!stage)return;
- const valid=(Array.isArray(products)?products:[]).map(item=>typeof item==="string"?{frames:[item]}:(item&&Array.isArray(item.frames)?{frames:item.frames.filter(src=>typeof src==="string"&&src).slice(0,36)}:null)).filter(item=>item&&item.frames.length).slice(0,3);
+ const stage=document.getElementById("wide-spin-stage");if(!stage)return;
+ const valid=(Array.isArray(products)?products:[]).filter(item=>item&&typeof item.video==="string"&&item.video).slice(0,3);
  stage.style.setProperty("--wide-count",String(Math.max(1,valid.length)));stage.replaceChildren();
  valid.forEach(product=>{
-  const frames=product.frames,card=document.createElement("div"),img=document.createElement("img");card.className="wide-spin-item";img.alt="منتج MOOV - اسحب لمشاهدة جميع الزوايا";img.loading="lazy";img.draggable=false;img.src=frames[0];card.appendChild(img);stage.appendChild(card);
-  if(frames.length<2)return;
-  let frame=0,dragging=false,lastX=0,remainder=0,timer=null;
-  const show=n=>{frame=(n%frames.length+frames.length)%frames.length;img.src=frames[frame]};
-  const stop=()=>{if(timer){clearInterval(timer);timer=null}};
-  const play=()=>{if(!timer&&!dragging)timer=setInterval(()=>show(frame+1),95)};
-  const end=()=>{if(!dragging)return;dragging=false;card.classList.remove("is-dragging");play()};
-  card.addEventListener("pointerdown",e=>{dragging=true;lastX=e.clientX;remainder=0;stop();card.classList.add("is-dragging");try{card.setPointerCapture(e.pointerId)}catch{}});
-  card.addEventListener("pointermove",e=>{if(!dragging)return;remainder+=e.clientX-lastX;lastX=e.clientX;const steps=Math.trunc(remainder/7);if(steps){show(frame+steps);remainder-=steps*7}});
-  card.addEventListener("pointerup",end);card.addEventListener("pointercancel",end);card.addEventListener("lostpointercapture",end);play();
+  const card=document.createElement("div"),video=document.createElement("video");card.className="wide-spin-item";
+  video.src=product.video;video.muted=true;video.loop=true;video.autoplay=true;video.playsInline=true;video.preload="metadata";video.controls=false;
+  video.setAttribute("aria-label","اسحب يميناً أو يساراً للتحكم في دوران المنتج 360 درجة");card.appendChild(video);stage.appendChild(card);
+  let dragging=false,lastX=0;const duration=()=>Number.isFinite(video.duration)&&video.duration>0?video.duration:0;
+  const end=()=>{if(!dragging)return;dragging=false;card.classList.remove("is-dragging");video.play().catch(()=>{})};
+  card.addEventListener("pointerdown",ev=>{if(!duration())return;dragging=true;lastX=ev.clientX;video.pause();card.classList.add("is-dragging");try{card.setPointerCapture(ev.pointerId)}catch{}});
+  card.addEventListener("pointermove",ev=>{if(!dragging)return;const d=duration();if(!d)return;const dx=ev.clientX-lastX;lastX=ev.clientX;video.currentTime=Math.max(0,Math.min(d-.01,video.currentTime+dx/Math.max(160,card.clientWidth)*d*2))});
+  card.addEventListener("pointerup",end);card.addEventListener("pointercancel",end);card.addEventListener("lostpointercapture",end);
+  video.addEventListener("loadedmetadata",()=>video.play().catch(()=>{}));
  });
  const section=document.getElementById("wide");if(section)section.hidden=valid.length===0;
 }
@@ -2042,7 +2040,7 @@ db.from("site_settings").select("data").eq("id", 1).maybeSingle().then(({ data }
 const d = data?.data||{};
 renderBigSale(d.bigSaleImages||[],d.bigSaleEnabled!==false);
 if (!data?.data) { applyHomeSections({},true,"hero"); return; }
-const wideProducts=Array.isArray(d.wideProducts)?d.wideProducts:(Array.isArray(d.wideImages)?d.wideImages.filter(Boolean).map(src=>({frames:[src]})):(d.wide?[{frames:[d.wide]}]:[]));renderWideImages(wideProducts);
+const wideProducts=Array.isArray(d.wideProducts)?d.wideProducts:[];renderWideImages(wideProducts);
 (d.photos || []).forEach((u, i) => { if (u) PHOTOS[i] = u; });
 const hero = d.hero || d.photos?.[1];
 if (hero) document.getElementById("hero-banner").style.backgroundImage = `linear-gradient(180deg,#11091900 45%,#110919 100%),url("${hero}")`;
