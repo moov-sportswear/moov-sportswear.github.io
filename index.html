@@ -806,6 +806,7 @@ let state = savedRaw ? {
     phone: savedRaw.customer?.phone || "",
     address: savedRaw.customer?.address || ""
   },
+  zone: Object.prototype.hasOwnProperty.call(SHIPPING_ZONES, savedRaw.zone) ? savedRaw.zone : "",
   promoCode: savedRaw.promoCode || "",
   paymentMethod: ["InstaPay", "Vodafone Cash", "COD"].includes(savedRaw.paymentMethod) ? savedRaw.paymentMethod : "InstaPay",
   shippingMethod: ["InstaPay", "Vodafone Cash"].includes(savedRaw.shippingMethod) ? savedRaw.shippingMethod : "InstaPay",
@@ -819,6 +820,7 @@ let state = savedRaw ? {
   selectedSizes: {},
   cart: [],
   customer: { name: "", phone: "", address: "" },
+  zone: "",
   promoCode: "",
   paymentMethod: "InstaPay",
   shippingMethod: "InstaPay",
