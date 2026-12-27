@@ -111,7 +111,7 @@ function drawFront(){
  const controls=HOME_SECTIONS.map(([key,label])=>{const cfg=site.homeSections[key];return "<div class=\"card home-control\"><b>"+label+"</b><label>"+(key==="catalog"?"قسم أساسي":"<input type='checkbox' data-home-enabled='"+key+"' "+(cfg.enabled?"checked":"")+"> إظهار القسم")+"</label><label>ترتيب العرض<select data-home-order=\""+key+"\">"+Array.from({length:9},(_,i)=>"<option value=\""+(i+1)+"\" "+(cfg.order===i+1?"selected":"")+">"+(i+1)+"</option>").join("")+"</select></label></div>"}).join("");
  const images=Array.isArray(site.bigSaleImages)?site.bigSaleImages:[];
  const wideProducts=Array.isArray(site.wideProducts)?site.wideProducts:[];
- const wideMarkup="<h3>الصورة العريضة · فيديو 360°</h3><p class=\"muted\">ارفع فيديو MP4 واحد لكل منتج، ويفضل أن يكون دوران المنتج كاملاً في لقطة متصلة. العميل يقدر يسحب يمين وشمال للتحكم في زاوية الدوران. يفضّل فيديو H.264 بحجم أقل من 50MB لتحميل أسرع على الموبايل.</p><div class=\"slots\">"+Array.from({length:3},(_,i)=>{const item=wideProducts[i],video=item?.video;return "<div class=\"slot\">"+(video?"<video src=\""+esc(video)+"\" muted playsinline controls preload=\"metadata\" style=\"width:100%;max-height:150px;object-fit:contain\"></video>":"مفيش فيديو")+"<br>المنتج "+(i+1)+(video?"<br>تم رفع الفيديو":"")+"<label>رفع فيديو 360° (MP4)<input type=\"file\" accept=\"video/mp4,.mp4\" data-wide-video=\""+i+"\"></label>"+(video?"<br><button type=\"button\" data-wide-video-remove=\""+i+"\">حذف الفيديو</button>":"")+"</div>"}).join("")+"</div>";
+ const wideMarkup="<h3>الصورة العريضة · فيديو 360°</h3><p class=\"muted\">ارفع فيديو MP4 واحد لكل منتج، ويفضل أن يكون دوران المنتج كاملاً في لقطة متصلة. العميل يقدر يسحب يمين وشمال للتحكم في زاوية الدوران. يفضّل فيديو H.264 بحجم أقل من 40MB لتحميل أسرع على الموبايل.</p><div class=\"slots\">"+Array.from({length:3},(_,i)=>{const item=wideProducts[i],video=item?.video;return "<div class=\"slot\">"+(video?"<video src=\""+esc(video)+"\" muted playsinline controls preload=\"metadata\" style=\"width:100%;max-height:150px;object-fit:contain\"></video>":"مفيش فيديو")+"<br>المنتج "+(i+1)+(video?"<br>تم رفع الفيديو":"")+"<label>رفع فيديو 360° (MP4)<input type=\"file\" accept=\"video/mp4,.mp4\" data-wide-video=\""+i+"\"></label>"+(video?"<br><button type=\"button\" data-wide-video-remove=\""+i+"\">حذف الفيديو</button>":"")+"</div>"}).join("")+"</div>";
  const saleMarkup="<h3>BIG SALE · الصور</h3><p class=\"muted\">ارفع حتى 6 صور. هتتحرك تلقائياً ناحية اليمين في المتجر.</p><div class=\"slots\">"+Array.from({length:6},(_,i)=>"<div class=\"slot\">"+(images[i]?"<img src=\""+esc(images[i])+"\" alt=\"BIG SALE\">":"مفيش صورة")+"<br>صورة "+(i+1)+"<label>تغيير<input type=\"file\" accept=\"image/*\" data-big-sale-image=\""+i+"\"></label>"+(images[i]?"<br><button type=\"button\" data-big-sale-remove=\""+i+"\">حذف الصورة</button>":"")+"</div>").join("")+"</div>";
  $("front").innerHTML=groups+wideMarkup+"<h3>التحكم في أقسام الواجهة</h3><p class=\"muted\">فعّل أو أخفِ أي قسم، وحدد ترتيبه. قسم المنتجات يظل متاحاً دائماً.</p>"+controls+saleMarkup;
 }
@@ -127,7 +127,7 @@ $("front").onchange=async e=>{
  if(videoIndex!==undefined){
   const file=e.target.files?.[0];if(!file)return;
   if(file.type!=="video/mp4"&&!file.name.toLowerCase().endsWith(".mp4")){$("msg").textContent="ارفع فيديو MP4 فقط لضمان تشغيله على أغلب الأجهزة.";e.target.value="";return}
-  if(file.size>100*1024*1024){$("msg").textContent="حجم الفيديو أكبر من 100MB. اضغطه إلى أقل من 50MB لتحميل أسرع.";e.target.value="";return}
+  if(file.size>45*1024*1024){$("msg").textContent="حجم الفيديو أكبر من 45MB. اضغطه إلى أقل من 40MB لتحميل أسرع.";e.target.value="";return}
   const slot=Number(videoIndex),old=Array.isArray(site.wideProducts)?site.wideProducts[slot]:null,path="wide360/product-"+(slot+1)+"-"+Date.now()+".mp4";
   try{
    $("msg").textContent="جاري رفع فيديو 360°...";
@@ -136,7 +136,7 @@ $("front").onchange=async e=>{
    const {data:publicData}=db.storage.from("moov-products").getPublicUrl(uploaded.path);
    site.wideProducts=Array.isArray(site.wideProducts)?site.wideProducts:[];site.wideProducts[slot]={video:publicData.publicUrl,storagePath:uploaded.path,fileName:file.name};
    if(await saveSite()){$("msg").textContent="تم رفع فيديو المنتج "+(slot+1)+" وحفظه بنجاح.";if(old?.storagePath)db.storage.from("moov-products").remove([old.storagePath]).then(({error})=>{if(error)console.warn("Old 360 video cleanup failed:",error)})}
-   else{site.wideProducts[slot]=old||null;$("msg").textContent="الفيديو اترفع لكن إعدادات المتجر لم تُحفظ؛ أعد المحاولة."}
+   else{site.wideProducts[slot]=old||null;db.storage.from("moov-products").remove([uploaded.path]).then(({error})=>{if(error)console.warn("Uncommitted 360 video cleanup failed:",error)});$("msg").textContent="الفيديو اترفع لكن إعدادات المتجر لم تُحفظ؛ أعد المحاولة."}
   }catch(error){$("msg").textContent="فشل رفع الفيديو: "+(error?.message||"خطأ غير معروف")+" — الفيديو السابق لم يتغير."}
   finally{e.target.value=""}return;
  }
