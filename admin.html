@@ -246,7 +246,7 @@ let wideBgRemoverPromise=null;
 async function getWideBgRemover(){
  if(!wideBgRemoverPromise)wideBgRemoverPromise=(async()=>{
   const {pipeline}=await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1");
-  return pipeline("background-removal","Orangebot/ormbg-ONNX",{device:"wasm",dtype:"uint8"});
+  return pipeline("background-removal","Xenova/modnet",{device:"wasm"});
  })();
  try{return await wideBgRemoverPromise}catch(error){wideBgRemoverPromise=null;throw error}
 }
