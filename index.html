@@ -415,6 +415,7 @@ body.product-page>:not(nav):not(#pdp):not(#menu):not(#backdrop):not(#cart-drawer
 @keyframes moovBigSaleMove{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 @keyframes moovBigSaleShine{0%,25%{left:-65%;opacity:0}40%{opacity:.8}65%,100%{left:130%;opacity:0}}
 @media(prefers-reduced-motion:reduce){.big-sale-track,.big-sale-card:after{animation:none!important}.big-sale-viewport{overflow-x:auto}}
+.big-sale-products{margin:22px 14px 0;direction:rtl;position:relative;z-index:1}.big-sale-products .st-item{color:#fff}.big-sale-products .st-pic{border:1px solid #c9b8e855}.big-sale-products .st-item span:not(.st-pic){color:#fff!important}
 body.cat-page #big-sale{display:none!important}
 </style>
 </head>
@@ -495,6 +496,7 @@ body.cat-page #big-sale{display:none!important}
 <section id="big-sale" class="big-sale-section" hidden aria-label="BIG SALE">
  <div class="big-sale-heading"><span>BIG SALE</span></div>
  <div class="big-sale-viewport" dir="ltr"><div class="big-sale-track" id="big-sale-track"></div></div>
+ <div class="st-row big-sale-products" id="big-sale-products" aria-label="منتجات BIG SALE"></div>
 </section>
 
 <section class="collage" dir="rtl">
@@ -1608,13 +1610,13 @@ exportOrdersCsvBtn.onclick = () => {
 };
 
 function renderSale() {
-const items = state.products.filter(p => p.img && p.old_price > p.price);
+const items = state.products.filter(p => p.img && (p.featured_section ? p.featured_section === "sale" : p.old_price > p.price));
 document.getElementById("sale").style.display = items.length ? "" : "none";
-document.getElementById("sale-row").innerHTML = items.map(p => `<button type="button" class="st-item" onclick="openProduct(${p.id})"><span class="st-pic" style="position:relative;background-image:url('${safe(p.img)}')"><i class="off" dir="ltr">-${Math.round((1 - p.price / p.old_price) * 100)}%</i></span><b>${safe(p.name)}</b><span style="color:#e32b2b">${p.price} EGP</span><s class="old">${p.old_price}</s></button>`).join("");
+document.getElementById("sale-row").innerHTML = items.map(p => `<button type="button" class="st-item" onclick="openProduct(${p.id})"><span class="st-pic" style="position:relative;background-image:url('${safe(p.img)}')">${p.old_price>p.price?`<i class="off" dir="ltr">-${Math.round((1 - p.price / p.old_price) * 100)}%</i>`:""}</span><b>${safe(p.name)}</b><span style="color:#e32b2b">${p.price} EGP</span>${p.old_price>p.price?`<s class="old">${p.old_price}</s>`:""}</button>`).join("");
 }
 
 function renderArrivals() {
-  const items = [...state.products].filter(p => p.img && p.is_new !== false).reverse().slice(0, 8);
+  const items = [...state.products].filter(p => p.img && (p.featured_section ? p.featured_section === "arrivals" : p.is_new !== false)).reverse().slice(0, 8);
   document.getElementById("arrivals").style.display = items.length ? "" : "none";
   const row = document.getElementById("arrivals-row");
   row.innerHTML = "";
@@ -1633,21 +1635,32 @@ function renderArrivals() {
   });
 }
 
+let bigSaleEnabledOnHome=true,bigSaleAllowedByLayout=true;
+function renderBigSaleProducts() {
+ const row=document.getElementById("big-sale-products"),section=document.getElementById("big-sale");
+ if(!row||!section)return;
+ const items=(state.products||[]).filter(p=>p.img&&p.featured_section==="big_sale");
+ row.innerHTML=items.map(p=>`<button type="button" class="st-item" onclick="openProduct(${p.id})"><span class="st-pic" style="background-image:url('${safe(p.img)}')"></span><b>${safe(p.name)}</b><span>${p.price} EGP</span>${p.old_price>p.price?`<s class="old">${p.old_price}</s>`:""}</button>`).join("");
+ const hasImages=!!document.getElementById("big-sale-track")?.children.length;
+ section.hidden=!bigSaleEnabledOnHome||!bigSaleAllowedByLayout||(!hasImages&&!items.length);
+}
 function renderBigSale(images,enabled=true) {
- const section=document.getElementById("big-sale"),track=document.getElementById("big-sale-track");
+ const track=document.getElementById("big-sale-track");
  const urls=Array.isArray(images)?images.filter(u=>typeof u==="string"&&u.trim()):[];
- section.hidden=!enabled||!urls.length;
+ bigSaleEnabledOnHome=enabled!==false;
  track.replaceChildren();
- if(section.hidden)return;
- const cardWidth=window.innerWidth>=900?300:190;
- const copies=Math.max(2,Math.ceil(window.innerWidth/cardWidth/urls.length)+1);
- const base=Array.from({length:copies*urls.length},(_,i)=>urls[i%urls.length]);
- [...base,...base].forEach((url,i)=>{
-  const card=document.createElement("div");card.className="big-sale-card";card.setAttribute("aria-hidden",i>=base.length?"true":"false");
-  const img=document.createElement("img");img.src=url;img.alt="BIG SALE";img.loading="lazy";img.decoding="async";
-  card.appendChild(img);track.appendChild(card);
- });
- track.style.animationDuration=Math.max(28,base.length*4)+"s";
+ if(urls.length){
+  const cardWidth=window.innerWidth>=900?300:190;
+  const copies=Math.max(2,Math.ceil(window.innerWidth/cardWidth/urls.length)+1);
+  const base=Array.from({length:copies*urls.length},(_,i)=>urls[i%urls.length]);
+  [...base,...base].forEach((url,i)=>{
+   const card=document.createElement("div");card.className="big-sale-card";card.setAttribute("aria-hidden",i>=base.length?"true":"false");
+   const img=document.createElement("img");img.src=url;img.alt="BIG SALE";img.loading="lazy";img.decoding="async";
+   card.appendChild(img);track.appendChild(card);
+  });
+  track.style.animationDuration=Math.max(28,base.length*4)+"s";
+ }
+ renderBigSaleProducts();
 }
 function applyHomeSections(settings={},legacyEnabled=true,legacyPosition="hero") {
  const flow=document.getElementById("home-flow");
@@ -1662,7 +1675,7 @@ function applyHomeSections(settings={},legacyEnabled=true,legacyPosition="hero")
   const node=sections[key];
   if(node&&key!=="catalog"){
    if(key==="wide")node.hidden=!enabled||!node.querySelector("img")?.getAttribute("src");
-   else if(key==="bigSale")node.hidden=!enabled||!document.getElementById("big-sale-track")?.children.length;
+   else if(key==="bigSale"){bigSaleAllowedByLayout=enabled;node.hidden=!enabled||(!document.getElementById("big-sale-track")?.children.length&&!document.getElementById("big-sale-products")?.children.length);}
    else node.hidden=!enabled;
   }
   return {node,order,defaultOrder:defaults[key]};
@@ -1674,6 +1687,7 @@ function applyHomeSections(settings={},legacyEnabled=true,legacyPosition="hero")
 function renderAll() {
   renderArrivals();
 renderSale();
+renderBigSaleProducts();
   document.querySelector(".section-bar").style.display = state.category || state.sizeFilter ? "" : "none";
   document.querySelector(".products-wrap").style.display = state.products.length || state.category ? "" : "none";
   applyDevMode();
