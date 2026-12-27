@@ -399,6 +399,15 @@ body.product-page>:not(nav):not(#pdp):not(#menu):not(#backdrop):not(#cart-drawer
 .old{color:#888;margin-inline-start:8px;font-weight:400}
 #arrivals,#st-cats{scroll-margin-top:90px}
 #wide[hidden]{display:none!important}
+#wide{padding:24px 16px;margin:16px auto;max-width:1480px}
+.wide-spin-stage{width:100%;display:grid;grid-template-columns:repeat(var(--wide-count,1),minmax(0,1fr));align-items:center;justify-items:center;gap:clamp(14px,3vw,48px);max-width:1200px;margin:0 auto;perspective:1000px}
+.wide-spin-item{width:100%;min-width:0;display:grid;place-items:center;min-height:220px}
+.wide-spin-item img{display:block;width:100%;height:clamp(220px,34vw,390px);object-fit:contain;filter:drop-shadow(0 18px 20px #00000024);transform-style:preserve-3d;animation:wideSpin 8s linear infinite;will-change:transform}
+.wide-spin-item:nth-child(2) img{animation-delay:-2.6s}
+.wide-spin-item:nth-child(3) img{animation-delay:-5.2s}
+@keyframes wideSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@media(max-width:600px){#wide{padding:12px 10px}.wide-spin-stage{gap:8px}.wide-spin-item{min-height:150px}.wide-spin-item img{height:clamp(150px,48vw,230px)}}
+@media(prefers-reduced-motion:reduce){.wide-spin-item img{animation:none}}
 .dev-badge{position:fixed;top:72px;left:8px;z-index:30}
 </style>
 <style id="moov-big-sale-style">
@@ -530,7 +539,7 @@ body.cat-page #big-sale{display:none!important}
 </div>
 
 <section class="st" id="sale"><h2 class="st-title"><span>تخفيضات</span></h2><div class="st-row" id="sale-row"></div></section>
-<section class="st" id="wide" hidden><img alt="" style="display:block;width:100%;height:auto"></section>
+<section class="st" id="wide" hidden aria-label="منتجات تدور 360 درجة"><div class="wide-spin-stage" id="wide-spin-stage"></div></section>
 <section class="st" id="arrivals"><h2 class="st-title">وصل حديثاً</h2><div class="st-row" id="arrivals-row"></div></section>
 <section class="st" id="home-categories"><h2 class="st-title">تسوق حسب القسم</h2><div class="st-cats" id="st-cats"></div></section>
 </div>
@@ -1662,6 +1671,15 @@ function renderBigSale(images,enabled=true) {
  }
  renderBigSaleProducts();
 }
+function renderWideImages(images=[]){
+ const stage=document.getElementById("wide-spin-stage");
+ if(!stage)return;
+ const valid=(Array.isArray(images)?images:[]).filter(Boolean).slice(0,3);
+ stage.style.setProperty("--wide-count",String(Math.max(1,valid.length)));
+ stage.innerHTML=valid.map((src,i)=>`<div class="wide-spin-item"><img src="${safe(src)}" alt="منتج MOOV يدور 360 درجة" loading="lazy" style="animation-delay:${-i*2.6}s"></div>`).join("");
+ const section=document.getElementById("wide");
+ if(section)section.hidden=valid.length===0;
+}
 function applyHomeSections(settings={},legacyEnabled=true,legacyPosition="hero") {
  const flow=document.getElementById("home-flow");
  const sections={hero:document.getElementById("hero-banner"),bigSale:document.getElementById("big-sale"),collage:document.querySelector(".collage"),catalog:document.getElementById("catalog-area"),sale:document.getElementById("sale"),wide:document.getElementById("wide"),arrivals:document.getElementById("arrivals"),categories:document.getElementById("home-categories")};
@@ -1674,7 +1692,7 @@ function applyHomeSections(settings={},legacyEnabled=true,legacyPosition="hero")
   const enabled=key==="catalog"?true:(typeof saved.enabled==="boolean"?saved.enabled:(key==="bigSale"?legacyEnabled!==false:true));
   const node=sections[key];
   if(node&&key!=="catalog"){
-   if(key==="wide")node.hidden=!enabled||!node.querySelector("img")?.getAttribute("src");
+   if(key==="wide")node.hidden=!enabled||!node.querySelector("#wide-spin-stage")?.children.length;
    else if(key==="bigSale"){bigSaleAllowedByLayout=enabled;node.hidden=!enabled||(!document.getElementById("big-sale-track")?.children.length&&!document.getElementById("big-sale-products")?.children.length);}
    else node.hidden=!enabled;
   }
@@ -2017,7 +2035,7 @@ db.from("site_settings").select("data").eq("id", 1).maybeSingle().then(({ data }
 const d = data?.data||{};
 renderBigSale(d.bigSaleImages||[],d.bigSaleEnabled!==false);
 if (!data?.data) { applyHomeSections({},true,"hero"); return; }
-if (d.wide) { const w = document.getElementById("wide"); w.querySelector("img").src = d.wide; w.hidden = false; }
+const wideImages=Array.isArray(d.wideImages)?d.wideImages.filter(Boolean).slice(0,3):(d.wide?[d.wide]:[]);renderWideImages(wideImages);
 (d.photos || []).forEach((u, i) => { if (u) PHOTOS[i] = u; });
 const hero = d.hero || d.photos?.[1];
 if (hero) document.getElementById("hero-banner").style.backgroundImage = `linear-gradient(180deg,#11091900 45%,#110919 100%),url("${hero}")`;
