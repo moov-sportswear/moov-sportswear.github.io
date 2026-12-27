@@ -73,14 +73,36 @@ function draw(){
  }
  if(html!==last)m.innerHTML=last=html;
 }
+let trackingLoadInProgress=false,cancellingOrder=false;
 async function load(){
- const {data:{session}}=await db.auth.getSession();
- if(!session){m.innerHTML=`<p class="card">سجل دخول من <a href="index.html">المتجر</a> علشان تشوف طلباتك.</p>`;return}
- const [o,p]=await Promise.all([db.rpc("my_orders"),products.length?{data:products}:db.from("products").select("id,img,colors")]);
- if(o.error){if(!last)m.innerHTML=`<p class="card">تعذر التحميل، حدّث الصفحة.</p>`;return}
- orders=o.data;products=p.data||[];draw();
+ if(trackingLoadInProgress)return;
+ trackingLoadInProgress=true;
+ try{
+  const {data:{session}}=await db.auth.getSession();
+  if(!session){m.innerHTML=`<p class="card">سجل دخول من <a href="index.html">المتجر</a> علشان تشوف طلباتك.</p>`;last=m.innerHTML;return}
+  const [o,p]=await Promise.all([db.rpc("my_orders"),products.length?{data:products}:db.from("products").select("id,img,colors")]);
+  if(o.error)throw o.error;
+  orders=o.data||[];
+  if(!p.error)products=p.data||[];
+  draw();
+ }catch(error){
+  if(!last||!orders.length)m.innerHTML=`<p class="card">تعذر تحميل الطلبات بسبب مشكلة في الاتصال. حاول تحديث الصفحة.</p>`;
+ }finally{
+  trackingLoadInProgress=false;
+ }
 }
-m.onclick=async e=>{const id=e.target.dataset.cancel;if(!id||!confirm("تلغي الطلب؟"))return;const {error}=await db.rpc("cancel_my_order",{p_id:+id});if(error)alert("مينفعش يتلغي دلوقتي");load()};
+m.onclick=async e=>{
+ const button=e.target.closest("[data-cancel]");
+ const id=button?.dataset.cancel;
+ if(!id||cancellingOrder||!confirm("تلغي الطلب؟"))return;
+ cancellingOrder=true;button.disabled=true;button.textContent="جاري الإلغاء…";
+ try{
+  const {error}=await db.rpc("cancel_my_order",{p_id:+id});
+  if(error)throw error;
+  await load();
+ }catch(error){alert("تعذر إلغاء الطلب. حاول مرة أخرى.");button.disabled=false;button.textContent="إلغاء الطلب"}
+ finally{cancellingOrder=false}
+};
 load();setInterval(()=>{if(!document.hidden)load()},20000);document.onvisibilitychange=()=>{if(!document.hidden)load()};
 </script>
 <style id="moov-desktop-layout">
