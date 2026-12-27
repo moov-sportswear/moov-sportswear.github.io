@@ -662,8 +662,7 @@ InstaPay • Vodafone Cash • الدفع عند الاستلام<br>MOOV &copy;
     <div class="cart-actions">
       <button class="continue-btn" id="continue-shopping-btn" type="button">أكمل التسوق</button>
       <button class="pay-now-btn" id="pay-now-btn" type="button">ادفع الآن</button>
-      <button class="checkout-btn" id="checkout-btn" type="button">تأكيد الطلب وإرسال واتساب</button>
-      <button class="wa-btn" id="whatsapp-btn" type="button">إرسال الأوردر + سكرين التحويل على واتساب</button>
+      <p class="cart-next-hint">راجع بياناتك واختار طريقة الدفع، وبعدها أكد الطلب من زر الدفع بالأسفل.</p>
     </div>
   </div>
 </aside>
@@ -855,8 +854,6 @@ const custNameInput = document.getElementById("cust-name");
 const custPhoneInput = document.getElementById("cust-phone");
 const custAddressInput = document.getElementById("cust-address");
 const payNowBtn = document.getElementById("pay-now-btn");
-const checkoutBtn = document.getElementById("checkout-btn");
-const whatsappBtn = document.getElementById("whatsapp-btn");
 
 const productForm = document.getElementById("product-form");
 const formTitle = document.getElementById("form-title");
@@ -1255,7 +1252,7 @@ function renderPaymentMethod() {
     btn.classList.toggle("active", btn.dataset.pay === state.paymentMethod);
   });
 
-  const disabledAttr = state.cart.length === 0 ? "disabled" : "";
+  const disabledAttr = state.cart.length === 0 || sending ? "disabled" : "";
 
   if (state.paymentMethod === "InstaPay") {
     payInfo.innerHTML = `
@@ -1263,7 +1260,8 @@ function renderPaymentMethod() {
         <span>InstaPay: <strong>${INSTAPAY_NUMBER}</strong></span>
         <button class="copy-btn" type="button" onclick="copyPaymentRef('${INSTAPAY_NUMBER}')">نسخ الرقم</button>
       </div>
-      <button class="wa-screen-btn" type="button" ${disabledAttr} onclick="placeOrder(true, false)">حوّلت إنستا باي؟ إرسال الأوردر + السكرين لواتساب</button>
+      <p class="payment-instruction">حوّل المبلغ الموضح في ملخص الطلب، ثم أكد الطلب. هتنتقل لواتساب لإرسال التفاصيل وإرفاق صورة التحويل يدويًا.</p>
+      <button class="wa-screen-btn" type="button" ${disabledAttr} onclick="placeOrder(true, false)">تأكيد الطلب وإرسال التفاصيل لواتساب</button>
     `;
   } else if (state.paymentMethod === "Vodafone Cash") {
     payInfo.innerHTML = `
@@ -1271,12 +1269,14 @@ function renderPaymentMethod() {
         <span>Vodafone Cash: <strong>${VODAFONE_CASH_NUMBER}</strong></span>
         <button class="copy-btn" type="button" onclick="copyPaymentRef('${VODAFONE_CASH_NUMBER}')">نسخ الرقم</button>
       </div>
-      <button class="wa-screen-btn" type="button" ${disabledAttr} onclick="placeOrder(true, false)">حوّلت فودافون كاش؟ إرسال الأوردر + السكرين لواتساب</button>
+      <p class="payment-instruction">حوّل المبلغ الموضح في ملخص الطلب، ثم أكد الطلب. هتنتقل لواتساب لإرسال التفاصيل وإرفاق صورة التحويل يدويًا.</p>
+      <button class="wa-screen-btn" type="button" ${disabledAttr} onclick="placeOrder(true, false)">تأكيد الطلب وإرسال التفاصيل لواتساب</button>
     `;
   } else if (state.paymentMethod === "COD") {
     const shipNum = getTransferNumber(state.shippingMethod);
     payInfo.innerHTML = `
-      <div style="direction:rtl;text-align:right;font-weight:700;">مصاريف الشحن (${shippingFee()} ج.م) تُحوّل مقدمًا، والباقي عند الاستلام:</div>
+      <div class="payment-instruction">الدفع عند الاستلام: حوّل مصاريف الشحن فقط الآن، وادفع قيمة المنتجات بعد الخصم عند استلام الطلب.</div>
+      <div class="payment-due-lines"><span>المطلوب تحويله الآن: <strong>${shippingFee()} جنيه</strong></span><span>المتبقي عند الاستلام: <strong>${calcCartTotals().dueOnDelivery} جنيه</strong></span></div>
       <div class="ship-method-row">
         <button class="ship-chip${state.shippingMethod === "InstaPay" ? " active" : ""}" type="button" onclick="setShippingMethod('InstaPay')">شحن InstaPay (${INSTAPAY_NUMBER})</button>
         <button class="ship-chip${state.shippingMethod === "Vodafone Cash" ? " active" : ""}" type="button" onclick="setShippingMethod('Vodafone Cash')">شحن Vodafone Cash (${VODAFONE_CASH_NUMBER})</button>
@@ -1285,7 +1285,8 @@ function renderPaymentMethod() {
         <span>رقم تحويل الشحن: <strong>${shipNum}</strong></span>
         <button class="copy-btn" type="button" onclick="copyPaymentRef('${shipNum}')">نسخ الرقم</button>
       </div>
-      <button class="wa-screen-btn" type="button" ${disabledAttr} onclick="placeOrder(true, true)">حوّلت الشحن؟ تأكيد الطلب + إرسال السكرين لواتساب</button>
+      <p class="payment-instruction">بعد تحويل مصاريف الشحن، أكد الطلب وانتقل لواتساب لإرسال التفاصيل وإرفاق صورة التحويل يدويًا.</p>
+      <button class="wa-screen-btn" type="button" ${disabledAttr} onclick="placeOrder(true, true)">تأكيد الطلب وإرسال التفاصيل لواتساب</button>
     `;
   }
 }
@@ -1318,17 +1319,15 @@ function renderCart() {
   const totalLabel = document.getElementById("cart-total-label");
   const totalEl = document.getElementById("cart-total");
   if (state.paymentMethod === "COD" && subtotal > 0) {
-    totalLabel.textContent = "الإجمالي (عند الاستلام)";
-    totalEl.textContent = `${total} EGP (شحن ${shipping} + استلام ${dueOnDelivery})`;
+    totalLabel.textContent = "إجمالي الطلب";
+    totalEl.textContent = `${total} EGP (تحويل الشحن ${shipping} + عند الاستلام ${dueOnDelivery})`;
   } else {
-    totalLabel.textContent = "الإجمالي";
+    totalLabel.textContent = "المبلغ المطلوب تحويله";
     totalEl.textContent = total + " EGP";
   }
 
   const hasItems = state.cart.length > 0;
-  checkoutBtn.disabled = !hasItems;
   payNowBtn.disabled = !hasItems;
-  whatsappBtn.disabled = !hasItems;
 
   promoInput.value = state.promoCode || "";
   if (validCode) {
@@ -1408,7 +1407,7 @@ function buildWhatsAppMessage(order, isShippingTransferNotice) {
     `الشحن: ${order.shippingFee || 0} EGP`,
     ...(order.promoCode ? [`Promo (${order.promoCode}): -${order.discount || 0} EGP`] : []),
     `Total: ${order.total} EGP`,
-    `مرفق سكرين التحويل.`
+    `يرجى إرفاق صورة التحويل يدويًا في المحادثة.`
   ];
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
 }
@@ -1734,6 +1733,7 @@ async function placeOrder(paidNotice, isShippingTransferNotice = false) {
   if (!cust) return;
 
   sending = true;
+  renderPaymentMethod();
   const win = paidNotice ? window.open("", "_blank") : null;
   let response;
   try {
@@ -1749,6 +1749,7 @@ async function placeOrder(paidNotice, isShippingTransferNotice = false) {
     return;
   } finally {
     sending = false;
+    renderPaymentMethod();
   }
 
   const { data, error } = response || {};
@@ -1779,9 +1780,6 @@ async function placeOrder(paidNotice, isShippingTransferNotice = false) {
     location.href = "track.html?id=" + order.id;
   }
 }
-
-checkoutBtn.onclick = () => placeOrder(false);
-whatsappBtn.onclick = () => placeOrder(true);
 
 const tabLogin = document.getElementById("tab-login");
 const tabRegister = document.getElementById("tab-register");
@@ -2331,6 +2329,14 @@ renderCart();
 .catalog-empty h3{margin:0 0 10px;font-size:22px}
 .catalog-empty p{margin:0;color:var(--muted);line-height:1.9}
 .catalog-empty button{margin-top:18px;padding:11px 22px;border:0;background:var(--brand);color:#fff;font-weight:700}
+</style>
+<style id="moov-cart-checkout-improvements">
+.cart-next-hint{grid-column:1/-1;margin:2px 0 0;color:var(--muted);font-size:12px;line-height:1.7;text-align:center}
+.payment-instruction{margin:10px 0;padding:10px 12px;border-radius:10px;background:var(--soft);color:var(--ink);font-size:13px;line-height:1.8;direction:rtl;text-align:right}
+.payment-due-lines{display:flex;flex-direction:column;gap:7px;margin:10px 0;padding:11px 12px;border:1px solid var(--line);border-radius:10px;direction:rtl}
+.payment-due-lines span{display:flex;justify-content:space-between;gap:12px;font-size:13px}
+.wa-screen-btn:disabled{opacity:.5;cursor:not-allowed}
+@media(min-width:700px){.cart-next-hint,.payment-instruction,.payment-due-lines{font-size:14px}}
 </style>
 </body>
 </html>
