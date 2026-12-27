@@ -160,10 +160,10 @@ test("preview mode never queries stock or creates an order", async () => {
 test("all inline JavaScript blocks in storefront pages parse", () => {
   for (const file of ["index.html", "admin.html", "track.html"]) {
     const page = fs.readFileSync(file, "utf8");
-    const blocks = [...page.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)];
+    const blocks = [...page.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
     let checked = 0;
     for (const [, attrs, body] of blocks) {
-      if (/\\bsrc\\s*=/.test(attrs) || /application\\/(?:ld\\+json|json)/.test(attrs)) continue;
+      if (/\bsrc\s*=/.test(attrs) || /application\/(?:ld\+json|json)/.test(attrs)) continue;
       new Function(body);
       checked += 1;
     }
