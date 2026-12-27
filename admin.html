@@ -96,13 +96,46 @@ let site={photos:[],banners:[]};
 const GROUPS=[["صورة الهيرو (أعلى الصفحة)",["hero"]],["الـ 6 صور",[0,1,2,3,4,5].map(i=>"photos."+i)],["الصورة العريضة (فوق وصل حديثاً)",["wide"]],["بانرات الأقسام: الأندية، الترينجات، الهوديز",[0,1,2].map(i=>"banners."+i)]];
 const getv=k=>{const [a,i]=k.split(".");return i===undefined?site[a]:site[a]?.[i]};
 function setv(k,v){const [a,i]=k.split(".");if(i===undefined)site[a]=v;else (site[a]=site[a]||[])[i]=v}
-function drawFront(){$("front").innerHTML=GROUPS.map(([t,keys])=>`<h3>${t}</h3><div class="slots">${keys.map(k=>`<div class="slot"><label>${getv(k)?`<img src="${esc(getv(k))}" alt="">`:k==="wide"?"مفيش صورة":"الصورة الأصلية"}<br>تغيير<input type="file" accept="image/*" data-s="${k}"></label>${getv(k)?`<br><button data-back="${k}">${k==="wide"?"شيل الصورة":"رجّع الأصلية"}</button>`:""}</div>`).join("")}</div>`).join("")}
+function drawFront(){
+ const groups=GROUPS.map(([t,keys])=>`<h3>${t}</h3><div class="slots">${keys.map(k=>`<div class="slot">${getv(k)?`<img src="${esc(getv(k))}" alt="">`:k==="wide"?"مفيش صورة":"الصورة الأصلية"}<br>تغيير<input type="file" accept="image/*" data-s="${k}">${getv(k)?`<br><button data-back="${k}">${k==="wide"?"شيل الصورة":"رجّع الأصلية"}</button>`:""}</div>`).join("")}</div>`).join("");
+ const images=Array.isArray(site.bigSaleImages)?site.bigSaleImages:[];
+ const positions=[["hero","بعد الصورة الكبيرة مباشرة"],["collage","بعد الصور الستة المتحركة"],["wide","بعد الصورة العريضة"],["beforeArrivals","قبل وصل حديثاً"],["afterArrivals","بعد وصل حديثاً"],["categories","بعد تسوق حسب القسم"]];
+ $("front").innerHTML=groups+`<h3>BIG SALE</h3>
+ <div class="card" style="margin-bottom:12px">
+ <label style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><input id="big-sale-enabled" type="checkbox" ${site.bigSaleEnabled!==false?"checked":""}> إظهار قسم BIG SALE على المتجر</label>
+ <label style="display:block">مكان ظهور القسم
+ <select id="big-sale-position" style="width:100%;margin-top:6px;padding:10px;border:1px solid #ddd;border-radius:10px">${positions.map(([v,l])=>`<option value="${v}" ${(site.bigSalePosition||"hero")===v?"selected":""}>${l}</option>`).join("")}</select></label>
+ <p class="muted">ارفع حتى 6 صور. هتتحرك تلقائياً ناحية اليمين في المتجر.</p>
+ </div>
+ <div class="slots">${Array.from({length:6},(_,i)=>`<div class="slot">${images[i]?`<img src="${esc(images[i])}" alt="BIG SALE">`:"مفيش صورة"}<br>صورة ${i+1}<label>تغيير<input type="file" accept="image/*" data-big-sale-image="${i}"></label>${images[i]?`<br><button type="button" data-big-sale-remove="${i}">حذف الصورة</button>`:""}</div>`).join("")}</div>`;
+}
 async function saveSite(){if(await done(db.from("site_settings").upsert({id:1,data:site}),"اتحفظ ✅"))drawFront()}
-$("front").onchange=async e=>{const k=e.target.dataset.s;if(!k)return;try{setv(k,await shrink(e.target.files[0]))}catch{$("msg").textContent="الصورة دي مش مدعومة";return}await saveSite();scrollTo(0,0)};
-$("front").onclick=e=>{const k=e.target.dataset.back;if(k){setv(k,null);saveSite()}};
+$("front").onchange=async e=>{
+ if(e.target.id==="big-sale-enabled"){site.bigSaleEnabled=e.target.checked;await saveSite();return}
+ if(e.target.id==="big-sale-position"){site.bigSalePosition=e.target.value;await saveSite();return}
+ const saleIndex=e.target.dataset.bigSaleImage;
+ const k=e.target.dataset.s;
+ if(saleIndex!==undefined){
+  try{site.bigSaleImages=Array.isArray(site.bigSaleImages)?site.bigSaleImages:[];site.bigSaleImages[Number(saleIndex)]=await shrink(e.target.files[0])}
+  catch{$("msg").textContent="الصورة دي مش مدعومة";return}
+  await saveSite();return;
+ }
+ if(!k)return;
+ try{setv(k,await shrink(e.target.files[0]))}catch{$("msg").textContent="الصورة دي مش مدعومة";return}
+ await saveSite();scrollTo(0,0)
+};
+$("front").onclick=e=>{
+ const saleIndex=e.target.dataset.bigSaleRemove;
+ if(saleIndex!==undefined){site.bigSaleImages=Array.isArray(site.bigSaleImages)?site.bigSaleImages:[];site.bigSaleImages[Number(saleIndex)]=null;saveSite();return}
+ const k=e.target.dataset.back;if(k){setv(k,null);saveSite()}
+};
 async function load(){
  const st=await db.from("site_settings").select("data").eq("id",1).maybeSingle();
- if(st.data)site=st.data.data;
+ if(st.data)site=st.data.data||{};
+ site=site&&typeof site==="object"?site:{};
+ site.photos=Array.isArray(site.photos)?site.photos:[];
+ site.banners=Array.isArray(site.banners)?site.banners:[];
+ site.bigSaleImages=Array.isArray(site.bigSaleImages)?site.bigSaleImages:[];
  drawFront();
  const p=await db.from("products").select("*").order("id",{ascending:false});
  const o=await db.from("orders").select("*").order("id",{ascending:false});
