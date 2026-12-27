@@ -23,7 +23,7 @@ test("tracking page renders a safe not-found state for unknown order IDs", () =>
       ["Shipped", "تم الإرسال", "→"], ["Delivered", "تم التسليم", "•"]],
     NAME: { Processing: "استلمنا الطلب", Cancelled: "ملغي" },
     esc: value => String(value ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";"),
-    day: () => "", m, orders, products, picture: () => "", location,
+    day: () => "", m, orders, products, picture: () => "", last: "", location,
     URLSearchParams, Number
   };
   const draw = new Function(...Object.keys(deps), drawSource + "; return draw;")(...Object.values(deps));
@@ -51,7 +51,7 @@ test("tracking page escapes customer-provided fields before rendering", () => {
       ["Shipped", "تم الإرسال", "→"], ["Delivered", "تم التسليم", "•"]],
     NAME: { Processing: "استلمنا الطلب", Cancelled: "ملغي" },
     esc: value => String(value ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";"),
-    day: () => "", m, orders, products, picture: () => "", location, URLSearchParams, Number
+    day: () => "", m, orders, products, picture: () => "", last: "", location, URLSearchParams, Number
   };
   const draw = new Function(...Object.keys(deps), drawSource + "; return draw;")(...Object.values(deps));
   draw();
@@ -79,7 +79,7 @@ test("tracking page only offers cancellation for Processing or Preparing orders"
         ["Shipped", "تم الإرسال", "→"], ["Delivered", "تم التسليم", "•"]],
       NAME: { Processing: "استلمنا الطلب", Cancelled: "ملغي" },
       esc: value => String(value ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";"),
-      day: () => "", m, orders, products: [], picture: () => "", location: { search: "?id=42" },
+      day: () => "", m, orders, products: [], picture: () => "", last: "", location: { search: "?id=42" },
       URLSearchParams, Number
     };
     const draw = new Function(...Object.keys(deps), drawSource + "; return draw;")(...Object.values(deps));
