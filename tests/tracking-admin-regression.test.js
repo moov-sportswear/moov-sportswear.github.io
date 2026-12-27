@@ -103,7 +103,7 @@ test("admin order status update restores previous status when saving fails", asy
     $: () => ({ set onchange(fn) { onchange = fn; } }), orders,
     confirm: () => true,
     done: async () => false,
-    db: {},
+    db: { from: () => ({ update: () => ({ eq: () => ({}) }) }) },
   };
   new Function(...Object.keys(deps), handlerSource)(...Object.values(deps));
   await onchange({ target: element });
