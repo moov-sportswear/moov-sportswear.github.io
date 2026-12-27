@@ -1040,7 +1040,7 @@ colorSel[id] = k;
 const title = document.querySelector("#pdp .pdp-body h1");
 if (title) title.textContent = colorProductName(p);
 const wa = document.querySelector("#pdp .pdp-wa");
-if (wa) wa.onclick = () => window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(`عايز أسأل عن ${colorProductName(p)}`));
+if (wa) wa.onclick = () => window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(`عايز أسأل عن ${colorProductName(p)}${p.category === "Bags" ? "" : " مقاس " + getSize(p)}`));
 save(); // المقاسات المتاحة بتتغير مع اللون
 showColor(k, true);
 document.getElementById("gal").scrollIntoView({ behavior: "smooth", block: "start" });
