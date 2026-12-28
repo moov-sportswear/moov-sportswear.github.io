@@ -399,7 +399,30 @@ body.product-page>:not(nav):not(#pdp):not(#menu):not(#backdrop):not(#cart-drawer
 .old{color:#888;margin-inline-start:8px;font-weight:400}
 #arrivals,#st-cats{scroll-margin-top:90px}
 #wide[hidden]{display:none!important}
+#wide{padding:24px 16px;margin:16px auto;max-width:1480px;background:transparent!important}
+.wide-spin-stage{width:100%;display:grid;grid-template-columns:repeat(var(--wide-count,1),minmax(0,1fr));align-items:center;justify-items:center;gap:clamp(14px,3vw,48px);max-width:1200px;margin:0 auto}
+.wide-spin-item{width:100%;min-width:0;display:grid;place-items:center;min-height:220px;background:transparent!important}
+.wide-spin-item video{display:block;width:100%;height:clamp(220px,34vw,390px);object-fit:contain;object-position:center;filter:drop-shadow(0 18px 20px #00000024);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-drag:none;background:transparent!important}
+.wide-spin-item.is-dragging video{cursor:grabbing}
+@media(max-width:600px){#wide{padding:12px 10px}.wide-spin-stage{gap:8px}.wide-spin-item{min-height:150px}.wide-spin-item video{height:clamp(150px,48vw,230px)}}
 .dev-badge{position:fixed;top:72px;left:8px;z-index:30}
+</style>
+<style id="moov-big-sale-style">
+.big-sale-section{position:relative;overflow:hidden;padding:30px 0 24px;background:linear-gradient(180deg,#110919,#1b1028);border-block:1px solid #ffffff18}
+.big-sale-heading{text-align:center;margin:0 14px 20px;color:#fff;font-family:Alexandria,Cairo,sans-serif;font-size:clamp(25px,5vw,42px);font-weight:700;letter-spacing:5px;text-shadow:0 0 18px #c9b8e866}
+.big-sale-heading span{display:inline-block;padding:4px 22px;border-bottom:1px solid #c9b8e888}
+.big-sale-viewport{width:100%;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.big-sale-track{display:flex;align-items:center;gap:14px;width:max-content;padding:4px 0;animation:moovBigSaleMove 32s linear infinite;will-change:transform}
+.big-sale-track:hover{animation-play-state:paused}
+.big-sale-card{position:relative;flex:0 0 clamp(190px,27vw,300px);height:clamp(235px,36vw,380px);overflow:hidden;background:#241a32;border:1px solid #c9b8e855;box-shadow:0 8px 26px #0008}
+.big-sale-card img{display:block;width:100%;height:100%;object-fit:cover;filter:brightness(.9);transition:transform .7s ease,filter .7s ease}
+.big-sale-card:after{content:"";position:absolute;inset:-20% auto -20% -65%;width:38%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,#ffffff66,transparent);animation:moovBigSaleShine 4.5s ease-in-out infinite;pointer-events:none}
+.big-sale-card:hover img{transform:scale(1.045);filter:brightness(1.06)}
+@keyframes moovBigSaleMove{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes moovBigSaleShine{0%,25%{left:-65%;opacity:0}40%{opacity:.8}65%,100%{left:130%;opacity:0}}
+@media(prefers-reduced-motion:reduce){.big-sale-track,.big-sale-card:after{animation:none!important}.big-sale-viewport{overflow-x:auto}}
+.big-sale-products{margin:22px 14px 0;direction:rtl;position:relative;z-index:1}.big-sale-products .st-item{color:#fff}.big-sale-products .st-pic{border:1px solid #c9b8e855}.big-sale-products .st-item span:not(.st-pic){color:#fff!important}
+body.cat-page #big-sale{display:none!important}
 </style>
 </head>
 <body>
@@ -456,6 +479,7 @@ body.product-page>:not(nav):not(#pdp):not(#menu):not(#backdrop):not(#cart-drawer
   </div>
 </div>
 
+<div id="home-flow">
 <header id="hero-banner">
   <div class="hero-head">
     <span class="hero-pill">MEN'S PERFORMANCE</span>
@@ -475,6 +499,12 @@ body.product-page>:not(nav):not(#pdp):not(#menu):not(#backdrop):not(#cart-drawer
   </div>
 </header>
 
+<section id="big-sale" class="big-sale-section" hidden aria-label="BIG SALE">
+ <div class="big-sale-heading"><span>BIG SALE</span></div>
+ <div class="big-sale-viewport" dir="ltr"><div class="big-sale-track" id="big-sale-track"></div></div>
+ <div class="st-row big-sale-products" id="big-sale-products" aria-label="منتجات BIG SALE"></div>
+</section>
+
 <section class="collage" dir="rtl">
   <div class="c-col"><i></i><i></i></div><div class="c-col"><i></i><i></i></div><div class="c-col"><i></i><i></i></div>
   <img class="c-product" src="product.png" alt="MOOV" onerror="this.remove()">
@@ -482,6 +512,7 @@ body.product-page>:not(nav):not(#pdp):not(#menu):not(#backdrop):not(#cart-drawer
 </section>
 
 
+<div id="catalog-area">
 <div class="section-bar">
   <h2 id="title">Shop by Category</h2>
   <button class="reset-btn" id="reset-cat" type="button">&#8592; Back to Home</button>
@@ -502,11 +533,13 @@ body.product-page>:not(nav):not(#pdp):not(#menu):not(#backdrop):not(#cart-drawer
 <div class="products-wrap">
   <div class="products-grid" id="products-grid"></div>
 </div>
+</div>
 
 <section class="st" id="sale"><h2 class="st-title"><span>تخفيضات</span></h2><div class="st-row" id="sale-row"></div></section>
-<section class="st" id="wide" hidden><img alt="" style="display:block;width:100%;height:auto"></section>
+<section class="st" id="wide" hidden aria-label="منتجات تدور 360 درجة"><div class="wide-spin-stage" id="wide-spin-stage"></div></section>
 <section class="st" id="arrivals"><h2 class="st-title">وصل حديثاً</h2><div class="st-row" id="arrivals-row"></div></section>
-<section class="st"><h2 class="st-title">تسوق حسب القسم</h2><div class="st-cats" id="st-cats"></div></section>
+<section class="st" id="home-categories"><h2 class="st-title">تسوق حسب القسم</h2><div class="st-cats" id="st-cats"></div></section>
+</div>
 
 <!-- Developer-only Add / Edit Product & Stock Form -->
 <section class="admin-box dev-only" id="product-form-section" aria-label="Add or Edit Product">
@@ -806,7 +839,6 @@ let state = savedRaw ? {
     phone: savedRaw.customer?.phone || "",
     address: savedRaw.customer?.address || ""
   },
-  zone: Object.prototype.hasOwnProperty.call(SHIPPING_ZONES, savedRaw.zone) ? savedRaw.zone : "",
   promoCode: savedRaw.promoCode || "",
   paymentMethod: ["InstaPay", "Vodafone Cash", "COD"].includes(savedRaw.paymentMethod) ? savedRaw.paymentMethod : "InstaPay",
   shippingMethod: ["InstaPay", "Vodafone Cash"].includes(savedRaw.shippingMethod) ? savedRaw.shippingMethod : "InstaPay",
@@ -820,7 +852,6 @@ let state = savedRaw ? {
   selectedSizes: {},
   cart: [],
   customer: { name: "", phone: "", address: "" },
-  zone: "",
   promoCode: "",
   paymentMethod: "InstaPay",
   shippingMethod: "InstaPay",
@@ -954,6 +985,7 @@ function sizeGuide(cat) {
 let productsLoaded = false;
 const colorSel = {};
 const colorName = p => p?.colors?.[colorSel[p.id] || 0]?.name || "";
+const colorProductName = p => String(p?.colors?.[colorSel[p.id] || 0]?.product_name || "").trim() || p?.name || "";
 const stockOf = (p, name = colorName(p)) => p?.colors?.some(c => c.stock) ? (p.colors.find(c => c.name === name)?.stock || {}) : (p?.stock || {});
 
 let cartSyncNotice = "";
@@ -978,7 +1010,7 @@ function syncCartWithProducts(products) {
       adjusted++;
     }
     if (Number(item.price) !== Number(product.price)) repriced++;
-    item.name = product.name;
+    item.name = String(variant?.product_name || "").trim() || product.name;
     item.price = product.price;
     item.img = variant?.imgs?.[0] || product.img || item.img || "";
     next.push(item);
@@ -1005,6 +1037,10 @@ if (im) g.scrollTo({ left: im.offsetLeft - g.firstElementChild.offsetLeft, behav
 function pickColor(id, k) {
 const p = state.products.find(x => x.id === id);
 colorSel[id] = k;
+const title = document.querySelector("#pdp .pdp-body h1");
+if (title) title.textContent = colorProductName(p);
+const wa = document.querySelector("#pdp .pdp-wa");
+if (wa) wa.onclick = () => window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(`عايز أسأل عن ${colorProductName(p)}${p.category === "Bags" ? "" : " مقاس " + getSize(p)}`));
 save(); // المقاسات المتاحة بتتغير مع اللون
 showColor(k, true);
 document.getElementById("gal").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1017,12 +1053,13 @@ function renderPdp() {
   const size = getSize(p), qty = stockOf(p)[size] || 0;
   const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   const sizes = sizesFor(p.category).map(z => `<button type="button" class="size-btn${z === size ? " active" : ""}" ${stockOf(p)[z] > 0 ? `onclick="setSize(${p.id},'${z}')"` : "disabled style='opacity:.35'"}>${z}</button>`).join("");
-  const msg = encodeURIComponent(`عايز أسأل عن ${p.name}${p.category === "Bags" ? "" : " مقاس " + size}`);
+  const activeProductName = colorProductName(p);
+  const msg = encodeURIComponent(`عايز أسأل عن ${activeProductName}${p.category === "Bags" ? "" : " مقاس " + size}`);
   setTimeout(() => showColor(colorSel[p.id] || 0));
 box.innerHTML = `${gallery(p)}
     <div class="pdp-body">
       <button class="pdp-back" type="button" onclick="selectCategory(cats[${cats.indexOf(p.category)}])">رجوع للقسم</button>
-      <h1>${esc(p.name)}</h1>
+      <h1>${esc(activeProductName)}</h1>
       <strong>${p.price} EGP${p.old_price > p.price ? `<s class="old">${p.old_price}</s>` : ""}</strong>
 ${dots(p)}
       ${p.category === "Bags" ? "" : "<span>المقاس</span>"}
@@ -1242,12 +1279,14 @@ function addToCart(id) {
   if (avail <= 0) return;
 
   const color = colorName(prod);
+  const selectedVariant = prod.colors?.[colorSel[id] || 0];
+  const itemName = String(selectedVariant?.product_name || "").trim() || prod.name;
 const existing = state.cart.find(i => i.id === id && i.size === size && (i.color || "") === color);
   const currentQty = existing ? existing.qty : 0;
   if (currentQty + 1 > avail) return;
 
   if (existing) existing.qty += 1;
-  else state.cart.push({ id: prod.id, name: prod.name, price: prod.price, img: prod.colors?.[colorSel[id] || 0]?.imgs[0] || prod.img, size, color, qty: 1 });
+  else state.cart.push({ id: prod.id, name: itemName, price: prod.price, img: selectedVariant?.imgs?.[0] || prod.img, size, color, qty: 1 });
   save();
 }
 
@@ -1585,13 +1624,13 @@ exportOrdersCsvBtn.onclick = () => {
 };
 
 function renderSale() {
-const items = state.products.filter(p => p.img && p.old_price > p.price);
+const items = state.products.filter(p => p.img && (p.featured_section ? p.featured_section === "sale" : p.old_price > p.price));
 document.getElementById("sale").style.display = items.length ? "" : "none";
-document.getElementById("sale-row").innerHTML = items.map(p => `<button type="button" class="st-item" onclick="openProduct(${p.id})"><span class="st-pic" style="position:relative;background-image:url('${safe(p.img)}')"><i class="off" dir="ltr">-${Math.round((1 - p.price / p.old_price) * 100)}%</i></span><b>${safe(p.name)}</b><span style="color:#e32b2b">${p.price} EGP</span><s class="old">${p.old_price}</s></button>`).join("");
+document.getElementById("sale-row").innerHTML = items.map(p => `<button type="button" class="st-item" onclick="openProduct(${p.id})"><span class="st-pic" style="position:relative;background-image:url('${safe(p.img)}')">${p.old_price>p.price?`<i class="off" dir="ltr">-${Math.round((1 - p.price / p.old_price) * 100)}%</i>`:""}</span><b>${safe(p.name)}</b><span style="color:#e32b2b">${p.price} EGP</span>${p.old_price>p.price?`<s class="old">${p.old_price}</s>`:""}</button>`).join("");
 }
 
 function renderArrivals() {
-  const items = [...state.products].filter(p => p.img && p.is_new !== false).reverse().slice(0, 8);
+  const items = [...state.products].filter(p => p.img && (p.featured_section ? p.featured_section === "arrivals" : p.is_new !== false)).reverse().slice(0, 8);
   document.getElementById("arrivals").style.display = items.length ? "" : "none";
   const row = document.getElementById("arrivals-row");
   row.innerHTML = "";
@@ -1610,9 +1649,76 @@ function renderArrivals() {
   });
 }
 
+let bigSaleEnabledOnHome=true,bigSaleAllowedByLayout=true;
+function renderBigSaleProducts() {
+ const row=document.getElementById("big-sale-products"),section=document.getElementById("big-sale");
+ if(!row||!section)return;
+ const items=(state.products||[]).filter(p=>p.img&&p.featured_section==="big_sale");
+ row.innerHTML=items.map(p=>`<button type="button" class="st-item" onclick="openProduct(${p.id})"><span class="st-pic" style="background-image:url('${safe(p.img)}')"></span><b>${safe(p.name)}</b><span>${p.price} EGP</span>${p.old_price>p.price?`<s class="old">${p.old_price}</s>`:""}</button>`).join("");
+ const hasImages=!!document.getElementById("big-sale-track")?.children.length;
+ section.hidden=!bigSaleEnabledOnHome||!bigSaleAllowedByLayout||(!hasImages&&!items.length);
+}
+function renderBigSale(images,enabled=true) {
+ const track=document.getElementById("big-sale-track");
+ const urls=Array.isArray(images)?images.filter(u=>typeof u==="string"&&u.trim()):[];
+ bigSaleEnabledOnHome=enabled!==false;
+ track.replaceChildren();
+ if(urls.length){
+  const cardWidth=window.innerWidth>=900?300:190;
+  const copies=Math.max(2,Math.ceil(window.innerWidth/cardWidth/urls.length)+1);
+  const base=Array.from({length:copies*urls.length},(_,i)=>urls[i%urls.length]);
+  [...base,...base].forEach((url,i)=>{
+   const card=document.createElement("div");card.className="big-sale-card";card.setAttribute("aria-hidden",i>=base.length?"true":"false");
+   const img=document.createElement("img");img.src=url;img.alt="BIG SALE";img.loading="lazy";img.decoding="async";
+   card.appendChild(img);track.appendChild(card);
+  });
+  track.style.animationDuration=Math.max(28,base.length*4)+"s";
+ }
+ renderBigSaleProducts();
+}
+function renderWideImages(products=[]){
+ const stage=document.getElementById("wide-spin-stage");if(!stage)return;
+ const valid=(Array.isArray(products)?products:[]).filter(item=>item&&typeof item.video==="string"&&item.video).slice(0,3);
+ stage.style.setProperty("--wide-count",String(Math.max(1,valid.length)));stage.replaceChildren();
+ valid.forEach(product=>{
+  const card=document.createElement("div"),video=document.createElement("video");card.className="wide-spin-item";
+  video.src=product.video;video.muted=true;video.loop=true;video.autoplay=true;video.playsInline=true;video.preload="metadata";video.controls=false;
+  video.setAttribute("aria-label","اسحب يميناً أو يساراً للتحكم في دوران المنتج 360 درجة");card.appendChild(video);stage.appendChild(card);
+  let dragging=false,lastX=0;const duration=()=>Number.isFinite(video.duration)&&video.duration>0?video.duration:0;
+  const end=()=>{if(!dragging)return;dragging=false;card.classList.remove("is-dragging");video.play().catch(()=>{})};
+  card.addEventListener("pointerdown",ev=>{if(!duration())return;dragging=true;lastX=ev.clientX;video.pause();card.classList.add("is-dragging");try{card.setPointerCapture(ev.pointerId)}catch{}});
+  card.addEventListener("pointermove",ev=>{if(!dragging)return;const d=duration();if(!d)return;const dx=ev.clientX-lastX;lastX=ev.clientX;video.currentTime=Math.max(0,Math.min(d-.01,video.currentTime+dx/Math.max(160,card.clientWidth)*d*2))});
+  card.addEventListener("pointerup",end);card.addEventListener("pointercancel",end);card.addEventListener("lostpointercapture",end);
+  video.addEventListener("loadedmetadata",()=>video.play().catch(()=>{}));
+ });
+ const section=document.getElementById("wide");if(section)section.hidden=valid.length===0;
+}
+function applyHomeSections(settings={},legacyEnabled=true,legacyPosition="hero") {
+ const flow=document.getElementById("home-flow");
+ const sections={hero:document.getElementById("hero-banner"),bigSale:document.getElementById("big-sale"),collage:document.querySelector(".collage"),catalog:document.getElementById("catalog-area"),sale:document.getElementById("sale"),wide:document.getElementById("wide"),arrivals:document.getElementById("arrivals"),categories:document.getElementById("home-categories")};
+ const defaults={hero:1,bigSale:2,collage:3,catalog:4,sale:5,wide:6,arrivals:7,categories:8};
+ const legacyOrder={hero:2,collage:4,wide:7,beforeArrivals:7,afterArrivals:8,categories:9};
+ const config=settings&&typeof settings==="object"?settings:{};
+ const ordered=Object.keys(sections).map(key=>{
+  const saved=config[key]&&typeof config[key]==="object"?config[key]:{};
+  const order=Number.isFinite(Number(saved.order))&&Number(saved.order)>0?Number(saved.order):(key==="bigSale"?(legacyOrder[legacyPosition]||2):defaults[key]);
+  const enabled=key==="catalog"?true:(typeof saved.enabled==="boolean"?saved.enabled:(key==="bigSale"?legacyEnabled!==false:true));
+  const node=sections[key];
+  if(node&&key!=="catalog"){
+   if(key==="wide")node.hidden=!enabled||!node.querySelector("#wide-spin-stage")?.children.length;
+   else if(key==="bigSale"){bigSaleAllowedByLayout=enabled;node.hidden=!enabled||(!document.getElementById("big-sale-track")?.children.length&&!document.getElementById("big-sale-products")?.children.length);}
+   else node.hidden=!enabled;
+  }
+  return {node,order,defaultOrder:defaults[key]};
+ }).filter(item=>item.node);
+ ordered.sort((a,b)=>a.order-b.order||a.defaultOrder-b.defaultOrder);
+ ordered.forEach(item=>flow.appendChild(item.node));
+}
+
 function renderAll() {
   renderArrivals();
 renderSale();
+renderBigSaleProducts();
   document.querySelector(".section-bar").style.display = state.category || state.sizeFilter ? "" : "none";
   document.querySelector(".products-wrap").style.display = state.products.length || state.category ? "" : "none";
   applyDevMode();
@@ -1939,18 +2045,21 @@ route();
 // Luxe hero: model photo instead of HERO_COVER_IMAGE
 document.getElementById("hero-banner").style.backgroundImage = `linear-gradient(180deg,#11091900 45%,#110919 100%),url("${PHOTOS[1]}")`;
 db.from("site_settings").select("data").eq("id", 1).maybeSingle().then(({ data }) => {
-const d = data?.data;
-if (!d) return;
-if (d.wide) { const w = document.getElementById("wide"); w.querySelector("img").src = d.wide; w.hidden = false; }
+const d = data?.data||{};
+renderBigSale(d.bigSaleImages||[],d.bigSaleEnabled!==false);
+if (!data?.data) { applyHomeSections({},true,"hero"); return; }
+const wideProducts=Array.isArray(d.wideProducts)?d.wideProducts:[];renderWideImages(wideProducts);
 (d.photos || []).forEach((u, i) => { if (u) PHOTOS[i] = u; });
 const hero = d.hero || d.photos?.[1];
 if (hero) document.getElementById("hero-banner").style.backgroundImage = `linear-gradient(180deg,#11091900 45%,#110919 100%),url("${hero}")`;
 document.querySelectorAll(".st-cat").forEach((b, i) => { const u = d.banners?.[i]; if (u) b.style.backgroundImage = `url("${u}")`; });
 drawCollage();
+applyHomeSections(d.homeSections||{},d.bigSaleEnabled!==false,d.bigSalePosition||"hero");
 });
 document.getElementById("brand-logo").onclick = () => { closeOverlays(); goHome(); window.scrollTo(0, 0); };
 </script>
 <style>
+#home-flow,#catalog-area{display:contents}
 #pdp .add-btn{display:none}
 body.product-page #pdp{padding-bottom:120px}
 .buybar{position:fixed;z-index:35;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:540px;margin:auto;display:flex;gap:8px;background:#fff;padding:10px;border-radius:999px;box-shadow:0 6px 28px #0003;direction:rtl}
