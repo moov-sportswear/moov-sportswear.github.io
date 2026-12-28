@@ -49,7 +49,7 @@ a.btn{border:1px solid #bfe5cc;border-radius:12px;background:#e7f7ed;color:#146a
 <select id="cat"></select>
 <input id="price" type="number" min="0" placeholder="السعر" required>
 <input id="old" type="number" min="0" placeholder="السعر قبل الخصم (اختياري)">
-<label><input id="isnew" type="checkbox" checked> يظهر في "وصل حديثاً"</label>
+<label for="featured" style="font-weight:700">مكان ظهور المنتج</label><select id="featured"><option value="arrivals" selected>وصل حديثاً</option><option value="big_sale">BIG SALE</option><option value="sale">التخفيضات</option><option value="none">عدم عرضه في الأقسام الثلاثة</option></select>
 <b>الألوان والصور</b><div id="colors"></div><button type="button" id="addc">+ لون</button>
 <button class="main">حفظ المنتج</button><button type="button" id="clear">إلغاء</button></form></section>
 <section id="orders"></section>
@@ -93,16 +93,79 @@ function reset(){editId=null;$("pf").reset();colors=[blank()];drawColors();$("ca
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{$("msg").textContent="";if(b.dataset.t==="add")reset();show(b.dataset.t)});
 $("clear").onclick=reset;
 let site={photos:[],banners:[]};
-const GROUPS=[["صورة الهيرو (أعلى الصفحة)",["hero"]],["الـ 6 صور",[0,1,2,3,4,5].map(i=>"photos."+i)],["الصورة العريضة (فوق وصل حديثاً)",["wide"]],["بانرات الأقسام: الأندية، الترينجات، الهوديز",[0,1,2].map(i=>"banners."+i)]];
+const GROUPS=[["صورة الهيرو (أعلى الصفحة)",["hero"]],["الـ 6 صور",[0,1,2,3,4,5].map(i=>"photos."+i)],["بانرات الأقسام: الأندية، الترينجات، الهوديز",[0,1,2].map(i=>"banners."+i)]];
+const HOME_SECTIONS=[["hero","الصورة الرئيسية",1],["bigSale","BIG SALE",2],["collage","الصور الستة المتحركة",3],["catalog","قسم المنتجات والتصنيفات",4],["sale","التخفيضات",5],["wide","الصورة العريضة",6],["arrivals","وصل حديثاً",7],["categories","تسوق حسب القسم",8]];
+function ensureHomeSections(){
+ const saved=site.homeSections&&typeof site.homeSections==="object"?site.homeSections:{};
+ const legacy={hero:2,collage:4,wide:7,beforeArrivals:7,afterArrivals:8,categories:9};
+ site.homeSections=Object.fromEntries(HOME_SECTIONS.map(([key,label,order])=>{
+  const old=saved[key]&&typeof saved[key]==="object"?saved[key]:{};
+  return [key,{enabled:key==="catalog"?true:(typeof old.enabled==="boolean"?old.enabled:(key==="bigSale"?site.bigSaleEnabled!==false:true)),order:Number.isFinite(Number(old.order))&&Number(old.order)>0?Number(old.order):(key==="bigSale"?(legacy[site.bigSalePosition]||2):order)}];
+ }));
+}
 const getv=k=>{const [a,i]=k.split(".");return i===undefined?site[a]:site[a]?.[i]};
 function setv(k,v){const [a,i]=k.split(".");if(i===undefined)site[a]=v;else (site[a]=site[a]||[])[i]=v}
-function drawFront(){$("front").innerHTML=GROUPS.map(([t,keys])=>`<h3>${t}</h3><div class="slots">${keys.map(k=>`<div class="slot"><label>${getv(k)?`<img src="${esc(getv(k))}" alt="">`:k==="wide"?"مفيش صورة":"الصورة الأصلية"}<br>تغيير<input type="file" accept="image/*" data-s="${k}"></label>${getv(k)?`<br><button data-back="${k}">${k==="wide"?"شيل الصورة":"رجّع الأصلية"}</button>`:""}</div>`).join("")}</div>`).join("")}
-async function saveSite(){if(await done(db.from("site_settings").upsert({id:1,data:site}),"اتحفظ ✅"))drawFront()}
-$("front").onchange=async e=>{const k=e.target.dataset.s;if(!k)return;try{setv(k,await shrink(e.target.files[0]))}catch{$("msg").textContent="الصورة دي مش مدعومة";return}await saveSite();scrollTo(0,0)};
-$("front").onclick=e=>{const k=e.target.dataset.back;if(k){setv(k,null);saveSite()}};
+function drawFront(){
+ ensureHomeSections();
+ const groups=GROUPS.map(([t,keys])=>"<h3>"+t+"</h3><div class=\"slots\">"+keys.map(k=>"<div class=\"slot\">"+(getv(k)?"<img src=\""+esc(getv(k))+"\" alt=\"\">":(k==="wide"?"مفيش صورة":"الصورة الأصلية"))+"<br>تغيير<input type=\"file\" accept=\"image/*\" data-s=\""+k+"\">"+(getv(k)?"<br><button data-back=\""+k+"\">"+(k==="wide"?"شيل الصورة":"رجّع الأصلية")+"</button>":"")+"</div>").join("")+"</div>").join("");
+ const controls=HOME_SECTIONS.map(([key,label])=>{const cfg=site.homeSections[key];return "<div class=\"card home-control\"><b>"+label+"</b><label>"+(key==="catalog"?"قسم أساسي":"<input type='checkbox' data-home-enabled='"+key+"' "+(cfg.enabled?"checked":"")+"> إظهار القسم")+"</label><label>ترتيب العرض<select data-home-order=\""+key+"\">"+Array.from({length:9},(_,i)=>"<option value=\""+(i+1)+"\" "+(cfg.order===i+1?"selected":"")+">"+(i+1)+"</option>").join("")+"</select></label></div>"}).join("");
+ const images=Array.isArray(site.bigSaleImages)?site.bigSaleImages:[];
+ const wideProducts=Array.isArray(site.wideProducts)?site.wideProducts:[];
+ const wideMarkup="<h3>الصورة العريضة · فيديو 360°</h3><p class=\"muted\">ارفع فيديو 360° لكل منتج: MP4 للفيديو العادي، أو WebM (VP9 مع Alpha) إذا كان الفيديو مُصدّراً بخلفية شفافة فعلًا. العميل يقدر يسحب يمين وشمال للتحكم في زاوية الدوران. يفضّل حجم أقل من 40MB لتحميل أسرع على الموبايل.</p><div class=\"slots\">"+Array.from({length:3},(_,i)=>{const item=wideProducts[i],video=item?.video;return "<div class=\"slot\">"+(video?"<video src=\""+esc(video)+"\" muted playsinline controls preload=\"metadata\" style=\"width:100%;max-height:150px;object-fit:contain\"></video>":"مفيش فيديو")+"<br>المنتج "+(i+1)+(video?"<br>تم رفع الفيديو":"")+"<label>رفع فيديو 360° (MP4)<input type=\"file\" accept=\"video/mp4,.mp4,video/webm,.webm\" data-wide-video=\""+i+"\"></label>"+(video?"<br><button type=\"button\" data-wide-video-remove=\""+i+"\">حذف الفيديو</button>":"")+"</div>"}).join("")+"</div>";
+ const saleMarkup="<h3>BIG SALE · الصور</h3><p class=\"muted\">ارفع حتى 6 صور. هتتحرك تلقائياً ناحية اليمين في المتجر.</p><div class=\"slots\">"+Array.from({length:6},(_,i)=>"<div class=\"slot\">"+(images[i]?"<img src=\""+esc(images[i])+"\" alt=\"BIG SALE\">":"مفيش صورة")+"<br>صورة "+(i+1)+"<label>تغيير<input type=\"file\" accept=\"image/*\" data-big-sale-image=\""+i+"\"></label>"+(images[i]?"<br><button type=\"button\" data-big-sale-remove=\""+i+"\">حذف الصورة</button>":"")+"</div>").join("")+"</div>";
+ $("front").innerHTML=groups+wideMarkup+"<h3>التحكم في أقسام الواجهة</h3><p class=\"muted\">فعّل أو أخفِ أي قسم، وحدد ترتيبه. قسم المنتجات يظل متاحاً دائماً.</p>"+controls+saleMarkup;
+}
+async function saveSite(){const ok=await done(db.from("site_settings").upsert({id:1,data:site}),"اتحفظ ✅");if(ok)drawFront();return ok}
+$("front").onchange=async e=>{
+ const enabledKey=e.target.dataset.homeEnabled;
+ if(enabledKey){ensureHomeSections();site.homeSections[enabledKey].enabled=e.target.checked;if(enabledKey==="bigSale")site.bigSaleEnabled=e.target.checked;await saveSite();return}
+ const orderKey=e.target.dataset.homeOrder;
+ if(orderKey){ensureHomeSections();site.homeSections[orderKey].order=Number(e.target.value);await saveSite();return}
+ const saleIndex=e.target.dataset.bigSaleImage;
+ const k=e.target.dataset.s;
+ const videoIndex=e.target.dataset.wideVideo;
+ if(videoIndex!==undefined){
+  const file=e.target.files?.[0];if(!file)return;
+  const fileName=file.name.toLowerCase(),isMp4=file.type==="video/mp4"||fileName.endsWith(".mp4"),isWebm=file.type==="video/webm"||fileName.endsWith(".webm");
+  if(!isMp4&&!isWebm){$("msg").textContent="ارفع فيديو MP4 أو WebM فقط.";e.target.value="";return}
+  if(file.size>45*1024*1024){$("msg").textContent="حجم الفيديو أكبر من 45MB. اضغطه إلى أقل من 40MB لتحميل أسرع.";e.target.value="";return}
+  const slot=Number(videoIndex),old=Array.isArray(site.wideProducts)?site.wideProducts[slot]:null,extension=isWebm?"webm":"mp4",mimeType=isWebm?"video/webm":"video/mp4",path="wide360/product-"+(slot+1)+"-"+Date.now()+"."+extension;
+  try{
+   $("msg").textContent="جاري رفع فيديو 360°...";
+   const {data:uploaded,error:uploadError}=await db.storage.from("moov-products").upload(path,file,{cacheControl:"31536000",contentType:mimeType,upsert:false});
+   if(uploadError)throw uploadError;
+   const {data:publicData}=db.storage.from("moov-products").getPublicUrl(uploaded.path);
+   site.wideProducts=Array.isArray(site.wideProducts)?site.wideProducts:[];site.wideProducts[slot]={video:publicData.publicUrl,storagePath:uploaded.path,fileName:file.name};
+   if(await saveSite()){$("msg").textContent="تم رفع فيديو المنتج "+(slot+1)+" وحفظه بنجاح.";if(old?.storagePath)db.storage.from("moov-products").remove([old.storagePath]).then(({error})=>{if(error)console.warn("Old 360 video cleanup failed:",error)})}
+   else{site.wideProducts[slot]=old||null;db.storage.from("moov-products").remove([uploaded.path]).then(({error})=>{if(error)console.warn("Uncommitted 360 video cleanup failed:",error)});$("msg").textContent="الفيديو اترفع لكن إعدادات المتجر لم تُحفظ؛ أعد المحاولة."}
+  }catch(error){$("msg").textContent="فشل رفع الفيديو: "+(error?.message||"خطأ غير معروف")+" — الفيديو السابق لم يتغير."}
+  finally{e.target.value=""}return;
+ }
+ if(saleIndex!==undefined){
+  try{site.bigSaleImages=Array.isArray(site.bigSaleImages)?site.bigSaleImages:[];site.bigSaleImages[Number(saleIndex)]=await shrink(e.target.files[0])}
+  catch{$("msg").textContent="الصورة دي مش مدعومة";return}
+  await saveSite();return;
+ }
+ if(!k)return;
+ try{setv(k,await shrink(e.target.files[0]))}catch{$("msg").textContent="الصورة دي مش مدعومة";return}
+ await saveSite();scrollTo(0,0)
+};
+$("front").onclick=e=>{
+ const videoIndex=e.target.dataset.wideVideoRemove;
+ if(videoIndex!==undefined){const slot=Number(videoIndex),old=Array.isArray(site.wideProducts)?site.wideProducts[slot]:null;if(!old)return;site.wideProducts[slot]=null;saveSite().then(ok=>{if(ok&&old.storagePath)db.storage.from("moov-products").remove([old.storagePath]).then(({error})=>{if(error)console.warn("360 video delete failed:",error)});else if(!ok)site.wideProducts[slot]=old});return}
+ const saleIndex=e.target.dataset.bigSaleRemove;
+ if(saleIndex!==undefined){site.bigSaleImages=Array.isArray(site.bigSaleImages)?site.bigSaleImages:[];site.bigSaleImages[Number(saleIndex)]=null;saveSite();return}
+ const k=e.target.dataset.back;if(k){setv(k,null);saveSite()}
+};
 async function load(){
  const st=await db.from("site_settings").select("data").eq("id",1).maybeSingle();
- if(st.data)site=st.data.data;
+ if(st.data)site=st.data.data||{};
+ site=site&&typeof site==="object"?site:{};
+ site.photos=Array.isArray(site.photos)?site.photos:[];
+ site.banners=Array.isArray(site.banners)?site.banners:[];
+ site.bigSaleImages=Array.isArray(site.bigSaleImages)?site.bigSaleImages:[];
+ site.wideImages=Array.isArray(site.wideImages)?site.wideImages:(site.wide?[site.wide]:[]);
+ ensureHomeSections();
  drawFront();
  const p=await db.from("products").select("*").order("id",{ascending:false});
  const o=await db.from("orders").select("*").order("id",{ascending:false});
@@ -140,7 +203,7 @@ function list(){
   const sizes=sizesFor(p.category),total=sizes.reduce((a,z)=>a+num(p.stock?.[z]),0);
   return `<article class="item">
   <div class="row"><img src="${esc(p.img)}" alt=""><div class="grow"><b>${esc(p.name)}</b><div class="muted">${esc(AR[p.category]||p.category)}</div><span class="price">${num(p.price)} ج.م</span></div><span class="pill ${total===0?"no":total<=3?"low":"ok"}">${total?total+" قطعة":"خلص"}</span></div>
-  <div class="block">${variants(p).map(([n,s])=>`${n?`<div class="muted"><i class="sw" style="background:${esc(p.colors.find(c=>c.name===n)?.hex)}"></i>${esc(n)}</div>`:""}<div class="chips" dir="ltr">${sizes.map(z=>`<span class="chip ${num(s[z])===0?"zero":num(s[z])<=2?"low":""}">${z==="One Size"?"الكمية":z}: <b>${num(s[z])}</b></span>`).join("")}</div>`).join("")}</div>
+  <div class="block">${variants(p).map(([n,s])=>`${n?`<div class="muted"><i class="sw" style="background:${esc(p.colors.find(c=>c.name===n)?.hex)}"></i>${esc(n)}${p.colors.find(c=>c.name===n)?.product_name?` · ${esc(p.colors.find(c=>c.name===n).product_name)}`:""}</div>`:""}<div class="chips" dir="ltr">${sizes.map(z=>`<span class="chip ${num(s[z])===0?"zero":num(s[z])<=2?"low":""}">${z==="One Size"?"الكمية":z}: <b>${num(s[z])}</b></span>`).join("")}</div>`).join("")}</div>
   <div class="row"><button data-edit="${p.id}">✏️ تعديل</button><button data-del="${p.id}">🗑️ حذف</button></div></article>`}).join("")||"مفيش منتجات";
 }
 $("q").oninput=list;
@@ -152,7 +215,7 @@ async function done(query,text){
 $("list").onclick=e=>{
  const {edit,del}=e.target.dataset;
  if(del&&confirm("تحذف المنتج؟"))done(db.from("products").delete().eq("id",del),"اتحذف");
- if(edit){const p=products.find(x=>String(x.id)===edit);reset();editId=p.id;$("msg").textContent="";$("name").value=p.name;$("cat").value=p.category;$("price").value=p.price;$("old").value=p.old_price||"";$("isnew").checked=p.is_new!==false;colors=p.colors?.length?JSON.parse(JSON.stringify(p.colors)):[{...blank(),name:"أساسي",imgs:p.img?[p.img]:[]}];if(colors.length===1&&!colors[0].stock)colors[0].stock={...p.stock};else if(!colors.some(c=>c.stock))$("msg").textContent="وزّع الكمية على الألوان. القديم: "+sizesFor(p.category).map(z=>z+"="+(Number(p.stock?.[z])||0)).join("، ");drawColors();show("add");scrollTo(0,0)}
+ if(edit){const p=products.find(x=>String(x.id)===edit);reset();editId=p.id;$("msg").textContent="";$("name").value=p.name;$("cat").value=p.category;$("price").value=p.price;$("old").value=p.old_price||"";$("featured").value=p.featured_section||(p.is_new!==false?"arrivals":p.old_price>p.price?"sale":"none");colors=p.colors?.length?JSON.parse(JSON.stringify(p.colors)):[{...blank(),name:"أساسي",imgs:p.img?[p.img]:[]}];if(colors.length===1&&!colors[0].stock)colors[0].stock={...p.stock};else if(!colors.some(c=>c.stock))$("msg").textContent="وزّع الكمية على الألوان. القديم: "+sizesFor(p.category).map(z=>z+"="+(Number(p.stock?.[z])||0)).join("، ");drawColors();show("add");scrollTo(0,0)}
 };
 $("orders").onchange=async e=>{
  const id=e.target.dataset.st;
@@ -171,10 +234,10 @@ function csv(){const q=v=>{v=String(v??"");if(/^[=+\-@]/.test(v))v="'"+v;return 
 $("orders").onclick=e=>{if(e.target.id==="csv")return csv();if(e.target.dataset.f){flt=e.target.dataset.f;return drawOrders()}const id=e.target.dataset.paid;if(id)done(db.from("orders").update({shipping_paid:true}).eq("id",id),"اتأكد الدفع")};
 let colors=[];
 const blank=()=>({name:"",hex:"#000000",imgs:[]});
-function drawColors(){$("colors").innerHTML=colors.map((c,k)=>`<div class="card"><input data-n="${k}" placeholder="اسم اللون" value="${esc(c.name)}" class="col" required><input type="color" data-h="${k}" value="${esc(c.hex)}" style="width:60px;height:46px;padding:4px"><button type="button" data-x="${k}">✕</button><div style="width:100%;display:flex;gap:6px;flex-wrap:wrap">${c.imgs.map((u,n)=>`<img src="${esc(u)}" data-r="${k}:${n}" alt="صورة اللون ${k+1} رقم ${n+1}" title="دوس للحذف">`).join("")}</div><label>صور اللون <input type="file" accept="image/*" multiple data-f="${k}"></label><b style="width:100%">كمية اللون ده</b>${sizeInputs(c,k)}</div>`).join("")}
+function drawColors(){$("colors").innerHTML=colors.map((c,k)=>`<div class="card"><input data-n="${k}" placeholder="اسم اللون" value="${esc(c.name)}" class="col" required><input type="color" data-h="${k}" value="${esc(c.hex)}" style="width:60px;height:46px;padding:4px"><button type="button" data-x="${k}">✕</button><input data-pn="${k}" placeholder="اسم المنتج لهذا اللون (اختياري)" value="${esc(c.product_name||"")}" style="width:100%"><small style="width:100%">اتركه فارغًا لاستخدام اسم المنتج الأساسي.</small><div style="width:100%;display:flex;gap:6px;flex-wrap:wrap">${c.imgs.map((u,n)=>`<img src="${esc(u)}" data-r="${k}:${n}" alt="صورة اللون ${k+1} رقم ${n+1}" title="دوس للحذف">`).join("")}</div><label>صور اللون <input type="file" accept="image/*" multiple data-f="${k}"></label><b style="width:100%">كمية اللون ده</b>${sizeInputs(c,k)}</div>`).join("")}
 async function shrink(f){const b=await createImageBitmap(f),k=Math.min(1,700/b.width),c=document.createElement("canvas");c.width=b.width*k;c.height=b.height*k;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.7)}
 $("addc").onclick=()=>{colors.push(blank());drawColors()};
-$("colors").oninput=e=>{const {n,h,cs,z}=e.target.dataset;if(cs!==undefined)(colors[cs].stock=colors[cs].stock||{})[z]=e.target.value;if(n)delete colors[n].auto;if(h)delete colors[h].auto;if(n)colors[n].name=e.target.value.replace(/[<>"'&\\]/g,"");if(h)colors[h].hex=e.target.value};
+$("colors").oninput=e=>{const {n,h,cs,z,pn}=e.target.dataset;if(pn!==undefined){colors[pn].product_name=e.target.value;if(!e.target.value.trim())colors[pn].product_name="";}if(cs!==undefined)(colors[cs].stock=colors[cs].stock||{})[z]=e.target.value;if(n)delete colors[n].auto;if(h)delete colors[h].auto;if(n)colors[n].name=e.target.value.replace(/[<>"'&\\]/g,"");if(h)colors[h].hex=e.target.value};
 $("colors").onclick=e=>{const {x,r}=e.target.dataset;if(x){colors.splice(x,1);drawColors()}if(r){const [k,n]=r.split(":");colors[k].imgs.splice(n,1);drawColors()}};
 $("colors").onchange=async e=>{const k=e.target.dataset.f;if(k===undefined)return;const c=colors[k];for(const f of e.target.files){try{c.imgs.push(await shrink(f))}catch{$("msg").textContent="فيه صورة مش مدعومة"}}if(c.imgs.length&&(!c.name.trim()||c.auto))try{await detect(c)}catch{}drawColors()};
 const PALETTE=[["أسود","#151515"],["أبيض","#f4f4f4"],["رمادي","#8a8a8e"],["رمادي غامق","#48484c"],["أحمر","#c62828"],["نبيتي","#6d1a2a"],["وردي","#e88aa8"],["برتقالي","#ef7d1a"],["أصفر","#f2d21f"],["بيج","#d3bf9c"],["بني","#6e5142"],["زيتي","#5c6236"],["أخضر","#2e8b47"],["لبني","#8ec5ea"],["أزرق","#1f5fc4"],["كحلي","#1a2547"],["موف","#6f42a8"]];
@@ -207,8 +270,9 @@ $("pf").onsubmit=async e=>{
  e.preventDefault();
  if(!colors.length||colors.some(c=>!c.name.trim()||!c.imgs.length)){$("msg").textContent="كل لون محتاج اسم وصورة على الأقل";scrollTo(0,0);return}
  if(new Set(colors.map(c=>c.name.trim())).size<colors.length){$("msg").textContent="فيه لونين بنفس الاسم";scrollTo(0,0);return}
- const stock={};colors.forEach(c=>{delete c.auto;c.name=c.name.trim();c.stock=Object.fromEntries(sizesFor($("cat").value).map(z=>{const n=Math.max(0,Math.floor(+c.stock?.[z]||0));stock[z]=(stock[z]||0)+n;return[z,n]}))});
- const row={name:$("name").value.trim(),category:$("cat").value,price:+$("price").value,old_price:+$("old").value||null,is_new:$("isnew").checked,img:colors[0].imgs[0],colors,stock};
+ if($("featured").value==="sale"&&(!(Number($("old").value)>Number($("price").value)))){$("msg").textContent="عشان المنتج يظهر في التخفيضات، لازم السعر قبل الخصم يكون أكبر من السعر الحالي";scrollTo(0,0);return}
+ const stock={};colors.forEach(c=>{delete c.auto;c.name=c.name.trim();c.product_name=String(c.product_name||"").trim();if(!c.product_name)delete c.product_name;c.stock=Object.fromEntries(sizesFor($("cat").value).map(z=>{const n=Math.max(0,Math.floor(+c.stock?.[z]||0));stock[z]=(stock[z]||0)+n;return[z,n]}))});
+ const row={name:$("name").value.trim(),category:$("cat").value,price:+$("price").value,old_price:+$("old").value||null,is_new:$("featured").value==="arrivals",featured_section:$("featured").value,img:colors[0].imgs[0],colors,stock};
  if(await done(editId?db.from("products").update(row).eq("id",editId):db.from("products").insert(row),"اتحفظ ✅")){reset();show("products")}
 };
 async function start(){
@@ -223,6 +287,7 @@ $("pvx").onclick=()=>{$("pvbox").hidden=true;$("pvf").src="about:blank"};
 $("out").onclick=async()=>{await db.auth.signOut();location.reload()};
 start();
 </script><style>
+.home-control{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}.home-control b{grid-column:1/-1}.home-control label{display:flex;align-items:center;gap:6px;font-size:13px}.home-control input[type=checkbox]{width:18px;height:18px}.home-control select{min-width:62px;padding:8px}
 #colors .shot{position:relative}
 #colors .shot img{width:140px;height:180px;object-fit:contain;cursor:crosshair}
 #colors .shot button{position:absolute;top:4px;left:4px;padding:2px 9px;border-radius:999px;font-size:12px}
