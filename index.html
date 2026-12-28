@@ -1871,6 +1871,13 @@ function validateCustomerInfo() {
 let sending = false;
 async function placeOrder(paidNotice, isShippingTransferNotice = false) {
   if (new URLSearchParams(location.search).has("preview")) { alert("دي معاينة، الطلب مش هيتسجل"); return; }
+  if (!user) {
+    promoMsg.textContent = "سجل دخولك أو اعمل حساب الأول عشان نقدر نسجل طلبك وتتابعه.";
+    closeOverlays();
+    authModal.classList.add("show");
+    backdrop.classList.add("show");
+    return;
+  }
   if (sending || !state.cart.length) return;
   const cust = validateCustomerInfo();
   if (!cust) return;
