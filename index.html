@@ -842,6 +842,7 @@ let state = savedRaw ? {
   promoCode: savedRaw.promoCode || "",
   paymentMethod: ["InstaPay", "Vodafone Cash", "COD"].includes(savedRaw.paymentMethod) ? savedRaw.paymentMethod : "InstaPay",
   shippingMethod: ["InstaPay", "Vodafone Cash"].includes(savedRaw.shippingMethod) ? savedRaw.shippingMethod : "InstaPay",
+  zone: SHIPPING_ZONES[savedRaw.zone] ? savedRaw.zone : "",
   orders: Array.isArray(savedRaw.orders) ? savedRaw.orders : [],
   favorites: Array.isArray(savedRaw.favorites) ? savedRaw.favorites : [],
   products: []
@@ -2013,8 +2014,7 @@ document.getElementById("search-open").onclick = () => {
   else if (state.search) { state.search = ""; save(); }
 };
 
-document.getElementById("cust-zone").onchange = e => { state.zone = e.target.value; save(); };
-state.zone = savedRaw?.zone || "";
+document.getElementById("cust-zone").onchange = e => { state.zone = SHIPPING_ZONES[e.target.value] ? e.target.value : ""; save(); };
 initCategorySelect();
 pCategorySelect.onchange = () => renderStockInputs();
 renderStockInputs();
